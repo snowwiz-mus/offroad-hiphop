@@ -1,0 +1,11 @@
+# Only the website goes in this repo. Never add research data, backups or audio clips.
+*.bak*
+*.csv
+*.m4a
+*.wav
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# Old data file from tools\build_public_data.ps1; the pages use orhh-data.json
+site_albums.public.json

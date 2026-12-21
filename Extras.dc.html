@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off Road Hip Hop · Radio, features, downloads, shop</title>
+<link rel="icon" href="media/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Permanent+Marker&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#c9c7ad}
+a{color:#2b2420;text-decoration-color:#8a3f22}a:hover{color:#8a3f22}
+@keyframes dpspin{to{transform:rotate(360deg)}}
+.h2{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:48px;line-height:.95;text-transform:uppercase;border-bottom:3px solid #2b2420;padding-bottom:4px}
+.sub{margin:0;font-size:18px;color:#5b4a3f}
+.card{background:#dbd4c9;border:1px solid #c5bbaf;display:flex;flex-direction:column}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:2px solid #2b2420;background:transparent;color:#2b2420;font-family:'IBM Plex Mono',monospace;font-size:14px;text-decoration:none;cursor:pointer}
+.b:hover{border-color:#8a3f22}
+</style>
+<style>body{margin:0}
+.hmenu{display:none}
+.thsh{display:none}
+@media (max-width:359px){.thbtn{padding:0 8px!important;gap:6px!important}#getlost{padding:0 10px!important}.thsh{display:inline}.thtx{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media (min-width:701px) and (max-width:1100px){.thbtn{width:44px;padding:0!important;justify-content:center}.thtx{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media (max-width:700px){.hmenu{display:inline-flex!important}.hnav{width:100%}.hnav .hl{display:none!important}.hnav.open .hl{display:flex!important}.hnav.open .hl.hs{display:inline-flex!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&amp;family=IBM+Plex+Mono:wght@400;600&amp;family=Permanent+Marker&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+<link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="orhh-dc.js" defer></script>
+</head>
+<body>
+<div id="root" data-page="Extras"></div>
+<noscript>This site needs JavaScript to show the archive.</noscript>
+<template data-dc="Extras">
+<div style="min-height: 100vh; background: #c9c7ad; color: #2b2420; font-family: 'Archivo', sans-serif; display: flex; flex-direction: column">
+  <dc-import name="SiteHeader" polish="1" variant="2" active="extras" hint-size="100%,118px"></dc-import>
+  <main style="flex: 1; max-width: 1360px; width: 100%; margin: 0 auto; padding: 32px 24px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
+    <section id="radio" aria-labelledby="xr" style="display: flex; flex-direction: column; gap: 14px">
+      <h1 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #43462f">Plate IX · Extras</h1>
+      <h2 id="xr" class="h2">Off Road Radio</h2>
+      <p class="sub">Press play and roll the windows down.</p>
+      <p style="margin: 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span style="font-family: 'Permanent Marker', cursive; background: #8a3f22; color: #dbd4c9; padding: 2px 10px">New season</span><span style="font-size: 16px">The podcast comes back with the site. Season 2, episode 1 is on the way.</span></p>
+      <div style="border: 12px solid #826e61; border-radius: 14px 14px 4px 4px; overflow: hidden">
+        <div style="position: relative; height: 220px"><div style="position: absolute; inset: 0"><img src="media/radio-banner.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block"></div></div>
+        <dc-import name="DashPlayer" polish="1" tone="dirt" hint-size="100%,104px"></dc-import>
+      </div>
+      <p style="margin: 0; font-size: 16px; color: #5b4a3f">Hosted by Johnny Bishop. Episodes will be listed here.</p>
+    </section>
+
+    <section id="features" aria-labelledby="xf" style="display: flex; flex-direction: column; gap: 14px">
+      <h2 id="xf" class="h2">Artist features</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px">
+        <sc-for list="{{features}}" as="f" hint-placeholder-count="3">
+          <a class="card" href="{{f.href}}" style="text-decoration: none; color: #2b2420">
+            <sc-if value="{{f.cover}}" hint-placeholder-val="{{ true }}"><img src="{{f.cover}}" alt="" style="width: 100%; height: 200px; object-fit: cover; display: block"></sc-if>
+            <span style="padding: 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5b4a3f">Feature · {{f.era}} territory</span><span style="font-size: 24px; font-weight: 800">{{f.artist}}</span><span style="font-size: 16px; color: #5b4a3f">On {{f.title}}</span></span>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <sc-if value="{{showDownloads}}" hint-placeholder-val="{{ false }}">
+    <section id="downloads" aria-labelledby="xd" style="display: flex; flex-direction: column; gap: 14px">
+      <h2 id="xd" class="h2">Downloads</h2>
+      <p class="sub">Take a piece of the wilderness home. Free desktop wallpapers, one for every territory and three more for the road.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px">
+        <sc-for list="{{walls}}" as="w" hint-placeholder-count="7">
+          <div class="card">
+            <img src="{{w.thumb}}" alt="{{w.alt}}" loading="lazy" decoding="async" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
+            <div style="padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 24px; ">{{w.name}}</span><a class="b" href="{{w.full}}" download="{{w.file}}" aria-label="{{w.label}}">{{w.btn}}</a></div>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    </sc-if>
+
+    <sc-if value="{{showShop}}" hint-placeholder-val="{{ false }}">
+    <section id="shop" aria-labelledby="xs" style="display: flex; flex-direction: column; gap: 14px">
+      <h2 id="xs" class="h2">Shop</h2>
+      <p class="sub">Rep the trail.</p>
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px">
+        <sc-for list="{{shop}}" as="p" hint-placeholder-count="4">
+          <div class="card" style="padding: 14px; gap: 10px">
+            <div style="{{p.box}}"><dc-import name="AnimalMark" animal="{{p.key}}" variant="{{p.variant}}" ink="{{p.ink}}" paper="#dbd4c9" bg="{{p.bg}}" hint-size="100%,170px"></dc-import></div>
+            <span style="font-size: 20px; font-weight: 800">{{p.name}}</span>
+            <span style="font-family: 'IBM Plex Mono', monospace; font-size: 14px; color: #5b4a3f">Mockup · not for sale · {{p.note}}</span>
+          </div>
+        </sc-for>
+      </div>
+    </section>
+    </sc-if>
+
+    <section aria-labelledby="x404" style="border: 2px dashed #826e61; padding: 24px; display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+      <span style="width: 200px; height: 130px; display: block"><dc-import name="AnimalMark" animal="armadillo" variant="stamp" ink="#8a3f22" paper="#dbd4c9" bg="#221c18" caption="404 · OFF THE MAP" hint-size="200px,130px"></dc-import></span>
+      <div style="display: flex; flex-direction: column; gap: 8px"><h2 id="x404" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 36px; text-transform: uppercase">404 page</h2><p style="margin: 0; font-size: 18px">You went a little too far off road. <a href="Home-2-FieldGuide.dc.html">Head back to the trailhead.</a></p></div>
+    </section>
+  </main>
+  <dc-import name="SiteFooter" polish="1" variant="2" hint-size="100%,300px"></dc-import>
+</div>
+</template>
+<script type="text/x-dc" data-dc="Extras" data-props='{"$preview":{"width":1440,"height":2600}}'>
+const DATA_URL = 'orhh-data.json';
+const TERR = { Bison: 'plains', Coyote: 'canyon', Bear: 'forest', Wolf: 'ridge', Armadillo: 'scrub', Rhino: 'badlands', Eagle: 'peaks' };
+const WALL = {
+  Bison: [0, 'wall-bison.jpg', 'wall-bison-thumb.jpg', '1600×900', 'open plains'],
+  Coyote: [0, 'wall-coyote.jpg', 'wall-coyote-thumb.jpg', '1600×900', 'a red rock canyon'],
+  Bear: [0, 'wall-bear.jpg', 'wall-bear-thumb.jpg', '2000×1125', 'a forest trail'],
+  Wolf: [0, 'wall-wolf.jpg', 'wall-wolf-thumb.jpg', '2000×1125', 'a desert road'],
+  Armadillo: [0, 'wall-armadillo.jpg', 'wall-armadillo-thumb.jpg', '1600×900', 'desert brush and saguaro'],
+  Rhino: [0, 'wall-rhino.jpg', 'wall-rhino-thumb.jpg', '2000×1125', 'badlands hills'],
+  Eagle: [0, 'wall-eagle.jpg', 'wall-eagle-thumb.jpg', '2000×1125', 'snowy mountain peaks']
+};
+const EXTRA_WALLS = [
+  { name: 'Flamingo', full: 'media/wall-flamingo-swamp.jpg', thumb: 'media/flamingo-thumb.jpg', size: '2000×1125', file: 'off-road-hip-hop-flamingo.jpg', alt: 'Off Road Hip Hop flamingo logo in a cypress swamp' },
+  { name: 'Flamingo Pair', full: 'media/wall-flamingo-pair.jpg', thumb: 'media/flamingo-pair-thumb.jpg', size: '2000×1125', file: 'off-road-hip-hop-flamingo-pair.jpg', alt: 'Two pink flamingos, necks forming a heart, lettered Off Road and Hip Hop, in a misty forest swamp' },
+  { name: 'Off Road', full: 'media/wall-jeep.jpg', thumb: 'media/jeep-thumb.jpg', size: '2000×1125', file: 'off-road-hip-hop-trail.jpg', alt: 'Off Road Hip Hop lettering on a muddy four-wheel drive on a forest trail' }
+].map(w => ({ ...w, btn: 'Download ' + w.size, label: 'Download the ' + w.name + ' wallpaper, ' + w.size.replace('×', ' by ') }));
+// switched off until they are real; set to true to bring them back
+const SHOW_DOWNLOADS = true, SHOW_SHOP = false;
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { albums: [], eras: [] }; }
+  componentDidMount() { fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [], eras: d.eras || [] })).catch(() => {}); }
+  renderVals() {
+    const A = this.state.albums, pick = id => A.find(a => a.id === id) || {};
+    return {
+      showDownloads: SHOW_DOWNLOADS, showShop: SHOW_SHOP,
+      features: ['braille-native-lungs', 'mars-ill-backbreakanomics', 'corey-red-precise-the-prologue'].map(pick).filter(a => a.id).map(a => ({ ...a, href: 'Detail-2-FieldGuide.dc.html#' + encodeURIComponent(a.id) })),
+      walls: this.state.eras.filter(e => WALL[e.name]).map(e => { const w = WALL[e.name]; return { name: e.name, thumb: 'media/' + w[2], full: 'media/' + w[1], size: w[3], btn: 'Download ' + w[3], file: 'off-road-hip-hop-' + e.name.toLowerCase() + '.jpg', alt: 'Off Road Hip Hop ' + e.name.toLowerCase() + ' logo over ' + w[4], label: 'Download the ' + e.name + ' wallpaper, ' + w[3].replace('×', ' by ') }; }).concat(this.state.eras.length ? EXTRA_WALLS : []),
+      shop: [
+        { name: 'Bison tee', key: 'bison', variant: 'flat', ink: '#826e61', bg: '#c5bbaf', note: 'stone on dirt brown' },
+        { name: 'Wolf patch', key: 'wolf', variant: 'patch', ink: '#4d5459', bg: '#dbd4c9', note: 'iron-on, 3 in' },
+        { name: 'Eagle sticker', key: 'eagle', variant: 'stamp', ink: '#8a3f22', bg: '#dbd4c9', note: 'die-cut vinyl' },
+        { name: 'Love-songs pin', key: 'lovebirds', variant: 'grain', ink: '#b9776a', bg: '#c5bbaf', note: 'The Art of Hip Hop Love' }
+      ].map(p => ({ ...p, box: { height: '170px', background: p.bg, padding: '8px', boxSizing: 'border-box' } }))
+    };
+  }
+}
+</script>
+<template data-dc="SiteHeader">
+<header style="{{s.root}}">
+  <div style="max-width: 1360px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; justify-content: space-between">
+    <a href="{{f.home}}" style="display: flex; align-items: center; gap: 14px; text-decoration: none">
+      <img src="media/logo.png" alt="Off Road Hip Hop" style="{{s.logo}}">
+      <span style="{{s.tag}}">{{tagText}}</span>
+    </a>
+    <nav aria-label="Main" class="{{navCls}}" style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center">
+      <button type="button" class="hmenu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="{{s.menu}}">{{menuText}}</button>
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="6"><a class="hl" href="{{n.href}}" style="{{n.style}}" aria-current="{{n.cur}}">{{n.label}}</a></sc-for>
+      <sc-if value="{{pol}}" hint-placeholder-val="{{ false }}"><a class="hl hs" href="{{f.search}}" aria-label="Search" title="Search the archive" style="{{s.search}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></a></sc-if>
+      <sc-if value="{{hasTheme}}" hint-placeholder-val="{{ true }}"><button type="button" class="thbtn" onClick="{{toggleTheme}}" title="{{thTitle}}" style="{{s.theme}}"><sc-if value="{{thPlaying}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" fill="currentColor"></rect><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"></rect></svg></sc-if><sc-if value="{{thIdle}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"></path></svg></sc-if><span class="thtx">{{thText}}</span><span class="thsh" aria-hidden="true">{{thShort}}</span></button></sc-if>
+      <button type="button" id="getlost" onClick="{{getLost}}" title="Take an unmarked trail. We'll pick a record." style="{{s.lost}}" aria-busy="{{lostBusy}}">{{lostLabel}}</button>
+    </nav>
+  </div>
+  <sc-if value="{{hasNav2}}" hint-placeholder-val="{{ true }}"><div style="{{s.sub}}">
+    <div style="max-width: 1360px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; min-height: 36px">
+      <sc-for list="{{nav2}}" as="n" hint-placeholder-count="4"><a href="{{n.href}}" style="{{s.small}}">{{n.label}}</a></sc-for>
+    </div>
+  </div></sc-if>
+  <p aria-live="polite" aria-atomic="true" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0">{{lostLive}}</p>
+  <sc-if value="{{showLost}}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="Get Lost pick" class="lostcard" style="{{s.lostCard}}">
+      <span style="{{s.brush}}">You ended up here. Good spot.</span>
+      <div style="display: flex; gap: 14px; align-items: center">
+        <sc-if value="{{pick.cover}}" hint-placeholder-val="{{ true }}"><img src="{{pick.cover}}" alt="" style="width: 96px; height: 96px; object-fit: cover; display: block; flex: none"></sc-if>
+        <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+          <span style="font-size: 20px; font-weight: 700; line-height: 1.1">{{pick.title}}</span>
+          <span style="font-size: 15px; opacity: .85">{{pick.artist}} · {{pick.releaseYear}}</span>
+          <span style="font-size: 13px; opacity: .75">{{pick.era}} territory</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <a id="lostopen" href="{{lostHref}}" onClick="{{lostOpen}}" style="{{s.lost}}">Open the record</a>
+        <button type="button" onClick="{{getLost}}" style="{{s.ghost}}">Spin again</button>
+        <button type="button" onClick="{{close}}" style="{{s.ghost}}" aria-label="Close">Close</button>
+      </div>
+    </div>
+  </sc-if>
+</header>
+</template>
+<script type="text/x-dc" data-dc="SiteHeader" data-props='{"polish":{"editor":"enum","options":["0","1"],"default":"0"},"variant":{"editor":"enum","options":["1","2","3","4","5"],"default":"1"},"dj":{"editor":"enum","options":["0","1"],"default":"0"},"from":{"editor":"enum","options":["0","1"],"default":"1"},"active":{"editor":"enum","options":["home","timeline","guide","trail","love","dj","featured","about","search","extras"],"default":"home"},"$preview":{"width":1440,"height":150}}'>
+const DATA_URL = 'orhh-data.json';
+const THEME_URL = 'media/theme.mp3';
+const THEME_KEY = 'orhh-theme';
+function themeBox() { const w = window; if (!w.__orhhTheme) {
+  const a = new Audio(); a.preload = 'none'; a.src = THEME_URL; const box = { a, subs: new Set(), loading: false };
+  const tell = () => box.subs.forEach(fn => fn());
+  const save = () => { try { sessionStorage.setItem(THEME_KEY, JSON.stringify({ t: a.ended ? 0 : a.currentTime, on: !a.paused && !a.ended })); } catch (e) {} };
+  const ms = () => { try { if (!('mediaSession' in navigator)) return; if (window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: 'Off Road theme', artist: 'Off Road Hip Hop' }); navigator.mediaSession.setActionHandler('play', () => { a.play().catch(() => {}); }); navigator.mediaSession.setActionHandler('pause', () => a.pause()); } catch (e) {} };
+  a.addEventListener('play', () => { ms(); document.querySelectorAll('audio, video').forEach(m => { if (m !== a && !m.paused) m.pause(); }); });
+  document.addEventListener('play', e => { const m = e.target; if (m !== a && m && (m.tagName === 'AUDIO' || m.tagName === 'VIDEO') && !a.paused) a.pause(); }, true);
+  a.addEventListener('waiting', () => { if (!a.paused) { box.loading = true; tell(); } });
+  ['playing', 'canplaythrough'].forEach(ev => a.addEventListener(ev, () => { if (box.loading && (ev === 'playing' || a.paused)) { box.loading = false; tell(); } }));
+  ['play', 'pause', 'ended', 'error'].forEach(ev => a.addEventListener(ev, () => { if (ev !== 'play') box.loading = false; save(); tell(); }));
+  a.addEventListener('timeupdate', save); w.__orhhTheme = box; } return w.__orhhTheme; }
+const DIRS = { 1: 'Windshield', 2: 'FieldGuide', 3: 'TrailKit', 4: 'DriversSeat', 5: 'Territory' };
+const TH = {
+  1: { bg: '#4a3c33', sub: '#3f322a', line: '#6b5a4e', text: '#efe9df', muted: '#ddd3c6', acc: '#d9a35c', accT: '#2a211b', head: "'Archivo', sans-serif" },
+  2: { bg: '#4a4f3c', sub: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#c46a43', accT: '#2b2420', head: "'Barlow Condensed', sans-serif" },
+  3: { bg: '#4d5459', sub: '#41474b', line: '#6d757a', text: '#eeebe5', muted: '#dcd8d1', acc: '#e0a77f', accT: '#141210', head: "'Oswald', sans-serif" },
+  4: { bg: '#5b4a3f', sub: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#e0a96a', accT: '#2a211b', head: "'Big Shoulders Display', sans-serif" },
+  5: { bg: '#5b4a3f', sub: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#d9a35c', accT: '#2a211b', head: "'Rubik', sans-serif" }
+};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { albums: [], pick: null, menu: false, lostLive: '', th: 0 }; this.recent = []; }
+  shut() { this.setState({ pick: null, lostLive: '' }); setTimeout(() => { const b = document.getElementById('getlost'); if (b) b.focus(); }, 50); }
+  componentWillUnmount() { if (this.thSub) themeBox().subs.delete(this.thSub); document.removeEventListener('keydown', this.onKey); document.removeEventListener('pointerdown', this.onDown); }
+  componentDidMount() {
+    if (String(this.props.variant || '1') === '2' && this.props.from !== '0') { const act = this.props.active || 'home', P = { home: ['Home-2-FieldGuide.dc.html', 'the Archive'], timeline: ['Timeline-2-Stretch.dc.html', 'the Timeline'], guide: ['Guide-2-FieldGuide.dc.html', 'the Field guide'], trail: ['Trail-2-FieldGuide.dc.html', 'the Trail map'], love: ['Love-1-Grounded.dc.html', 'the Love page'], dj: ['DJ-1-Tailgate.dc.html', 'The DJ page'], featured: ['Featured-2-Wild.dc.html', 'the Featured artist page'], about: ['Bio-2-FieldGuide.dc.html', 'the About page'], search: ['Search-2-FieldGuide.dc.html', 'Search'], extras: ['Extras.dc.html', 'Extras'] }[act]; if (P) { try { sessionStorage.setItem('orhh-from', JSON.stringify({ href: P[0], label: P[1] })); } catch (e) {} } }
+    this.thSub = () => this.setState({ th: (this.state.th || 0) + 1 }); themeBox().subs.add(this.thSub); this.thSub();
+    this.onKey = e => { if (e.key !== 'Escape') return; if (this.state.pick) this.shut(); else if (this.state.menu) this.setState({ menu: false }); };
+    this.onDown = e => { if (this.state.pick && !(e.target.closest && (e.target.closest('.lostcard') || e.target.closest('#getlost')))) this.setState({ pick: null, lostLive: '' }); };
+    document.addEventListener('keydown', this.onKey); document.addEventListener('pointerdown', this.onDown);
+    fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [], wait: false }, () => { if (this.pending) { this.pending = false; const b = document.getElementById('getlost'); if (b) b.click(); } })).catch(() => { const w = this.pending; this.pending = false; this.setState({ wait: false, loadFail: true, lostLive: w ? "The records didn't load, so Get Lost can't pick one right now." : '' }); }); }
+  renderVals() {
+    const n = String(this.props.variant || '1'), D = DIRS[n] || DIRS[1], t = TH[n] || TH[1];
+    const act = this.props.active || 'home';
+    const p = r => (r === 'Home' && n === '1') ? 'Main.dc.html' : r + '-' + n + '-' + D + '.dc.html';
+    const f = { home: p('Home'), timeline: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline'), detail: p('Detail'), search: p('Search'), about: p('Bio'), guide: p('Guide'), trail: p('Trail'), love: 'Love-1-Grounded.dc.html', featured: 'Featured-2-Wild.dc.html', extras: 'Extras.dc.html', dj: 'DJ-1-Tailgate.dc.html' };
+    const pol = this.props.polish === '1';
+    const link = (key, label) => ({ label, href: f[key], cur: act === key ? 'page' : 'false',
+      style: { display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0 12px', textDecoration: 'none', fontFamily: t.head, fontWeight: 700, fontSize: '16px', letterSpacing: '.06em', textTransform: 'uppercase', color: act === key ? t.accT : t.text, background: act === key ? t.acc : 'transparent', borderRadius: n === '3' ? '4px' : '0' } });
+    const A = this.state.albums, s = this.state;
+    const btn = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: '44px', padding: '0 16px', border: '2px solid ' + t.acc, background: t.acc, color: t.accT, fontFamily: "'Permanent Marker', cursive", fontSize: '17px', cursor: 'pointer', textDecoration: 'none' };
+    const quiet = x => pol ? { ...x, style: { ...x.style, fontWeight: 500, fontSize: '18px', letterSpacing: 0, textTransform: 'none', padding: '0 10px', color: t.text, background: 'transparent', boxShadow: x.cur === 'page' ? 'inset 0 -3px 0 ' + t.acc : 'none' } } : x;
+    return {
+      f, pol, hasNav2: !pol, tagText: pol ? 'Leaving the mainstream in the dust' : 'Leaving the mainstream in the dust.',
+      nav: [link('home', 'Archive'), link('timeline', 'Timeline'), link('guide', 'Field guide'), link('trail', 'Trail map'), link('love', 'Love')].concat((this.props.dj === '1' || (n === '2' && this.props.dj !== '0')) ? [link('dj', 'The DJ')] : []).concat([link('about', 'About')]).concat(pol ? [link('extras', 'Extras')] : []).map(quiet),
+      nav2: [{ label: 'Off Road Radio', href: 'Extras.dc.html#radio' }, { label: 'Features', href: 'Extras.dc.html#features' }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'Search', href: f.search }],
+      showLost: !!s.pick, pick: s.pick || {}, lostLive: s.lostLive || '',
+      lostHref: f.detail + (s.pick ? '#' + s.pick.id : ''), lostOpen: () => { const id = s.pick && s.pick.id; if (id) { try { localStorage.setItem('orhh-album', id); } catch (e) {} try { window.dispatchEvent(new CustomEvent('orhh-pick', { detail: id })); } catch (e) {} } setTimeout(() => this.setState({ pick: null, lostLive: '' }), 0); },
+      lostLabel: s.wait ? 'Loading…' : 'Get Lost', lostBusy: s.wait ? 'true' : 'false',
+      getLost: () => { if (!A.length) { if (s.loadFail) { this.setState({ lostLive: "The records didn't load, so Get Lost can't pick one right now." }); return; } this.pending = true; this.setState({ wait: true, lostLive: 'Loading the records. Get Lost will pick one in a moment.' }); return; } const C = A.filter(a => !a.eraContext && !a.underReview && a.why !== 'Pop / Commercial'), L = C.length ? C : A; if (!L.length) return; const was = !!s.pick, rnd = x => x[Math.floor(Math.random() * x.length)];
+        const by = {}; L.forEach(a => { (by[a.era] = by[a.era] || []).push(a); }); const fresh = x => x.filter(a => this.recent.indexOf(a.id) < 0 && !(s.pick && a.id === s.pick.id));
+        const eras = Object.keys(by).filter(e => fresh(by[e]).length); const box = eras.length ? fresh(by[rnd(eras)]) : L, p = rnd(box);
+        this.recent = [p.id].concat(this.recent).slice(0, 20);
+        this.setState({ pick: p, lostLive: 'Picked ' + p.title + ' by ' + p.artist + ', ' + p.releaseYear + ', ' + p.era + ' territory.' }); if (!was) setTimeout(() => { const a = document.getElementById('lostopen'); if (a) a.focus(); }, 60); },
+      close: () => this.shut(),
+      ...(() => { const box = themeBox(), a = box.a; let saved = null; try { saved = JSON.parse(sessionStorage.getItem(THEME_KEY) || "null"); } catch (e) {}
+        const err = !!a.error, playing = !a.paused && !a.ended && !err, loading = playing && (box.loading || a.readyState < 3), resume = !playing && !err && ((a.currentTime > 0 && !a.ended) || (a.currentTime === 0 && saved && saved.t > 0));
+        const st = err ? ['Retry theme', 'Retry', "The theme didn't load. Click to try again."] : loading ? ['Loading theme', 'Loading', 'Loading the Off Road theme'] : playing ? ['Pause theme', 'Pause', 'Pause the Off Road theme'] : resume ? ['Resume theme', 'Resume', 'Resume the Off Road theme'] : ['Play the theme', 'Theme', 'Play the Off Road theme (1:12)'];
+        return { thPlaying: playing, thIdle: !playing, thText: st[0], thShort: st[1], thTitle: st[2],
+          toggleTheme: () => { if (playing) { a.pause(); return; } if (err) { a.load(); } let saved = null; try { saved = JSON.parse(sessionStorage.getItem(THEME_KEY) || "null"); } catch (e) {} if (a.currentTime === 0 && saved && saved.t > 0 && !a.ended) { const go = () => { try { a.currentTime = saved.t; } catch (e) {} }; if (a.readyState >= 1) go(); else a.addEventListener("loadedmetadata", go, { once: true }); } if (a.ended) a.currentTime = 0; box.loading = a.readyState < 3; a.play().catch(() => { box.loading = false; box.subs.forEach(fn => fn()); }); } }; })(),
+      hasTheme: n === "2",
+      navCls: s.menu ? 'hnav open' : 'hnav', menuOpen: s.menu ? 'true' : 'false', menuText: s.menu ? 'Close menu' : 'Menu', toggleMenu: () => this.setState({ menu: !s.menu }),
+      s: {
+        root: { position: 'relative', background: t.bg, color: t.text, borderBottom: '1px solid ' + t.line, fontFamily: t.head, zIndex: 20 },
+        logo: { height: '64px', width: 'auto', display: 'block' },
+        tag: { fontFamily: "'Permanent Marker', cursive", fontSize: '16px', color: t.muted, maxWidth: '190px', lineHeight: 1.2 },
+        sub: { background: t.sub, borderTop: '1px solid ' + t.line },
+        small: { display: 'flex', alignItems: 'center', minHeight: '36px', color: t.muted, textDecoration: 'none', fontFamily: "'IBM Plex Mono', monospace", fontSize: '12px', letterSpacing: '.1em', textTransform: 'uppercase' },
+        lost: btn,
+        theme: { display: 'inline-flex', alignItems: 'center', gap: '8px', minHeight: '44px', padding: '0 14px', border: '2px solid ' + t.line, background: 'transparent', color: t.text, fontFamily: t.head, fontWeight: 600, fontSize: '16px', letterSpacing: '.04em', cursor: 'pointer', whiteSpace: 'nowrap' },
+        menu: { alignItems: 'center', minHeight: '44px', padding: '0 14px', border: '2px solid ' + t.line, background: 'transparent', color: t.text, fontFamily: t.head, fontWeight: 600, fontSize: '18px', cursor: 'pointer' },
+        search: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '44px', height: '44px', color: t.text, textDecoration: 'none' },
+        ghost: { ...btn, background: 'transparent', color: t.text, borderColor: t.line },
+        brush: { fontFamily: "'Permanent Marker', cursive", fontSize: '22px', color: t.acc },
+        lostCard: { position: 'absolute', right: '24px', top: '100%', marginTop: '8px', width: '380px', maxWidth: 'calc(100% - 48px)', boxSizing: 'border-box', background: t.bg, color: t.text, border: '2px solid ' + t.acc, padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px', boxShadow: '0 12px 30px rgba(0,0,0,.45)' }
+      }
+    };
+  }
+}
+</script>
+<template data-dc="DashPlayer">
+<section aria-label="Off Road Radio and podcast player" style="{{s.root}}">
+  <div style="max-width: 1360px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
+    <div style="display: flex; align-items: center; gap: 12px; flex: 1 1 300px; min-width: 0">
+      <div style="{{s.slot}}">
+        <div style="{{s.disc}}">
+          <sc-if value="{{showCover}}" hint-placeholder-val="{{ true }}"><img src="{{cur.cover}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%"></sc-if>
+          <span style="position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #efe9df; border: 2px solid #826e61"></span>
+        </div>
+      </div>
+      <div style="{{s.lcd}}" aria-live="polite">
+        <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="{{s.badge}}">New season</span><span style="font-size: 12px">{{station}}</span></span>
+        <span style="font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{readout}}</span>
+      </div>
+    </div>
+    <div role="tablist" aria-label="Player source" style="display: flex; gap: 4px">
+      <button type="button" role="tab" aria-selected="{{isPod}}" onClick="{{toPod}}" style="{{s.tabPod}}">Podcast</button>
+      <button type="button" role="tab" aria-selected="{{isRadio}}" onClick="{{toRadio}}" style="{{s.tabRadio}}">Radio</button>
+    </div>
+    <div style="display: flex; gap: 8px; align-items: center">
+      <button type="button" onClick="{{prev}}" aria-label="Previous" style="{{s.btn}}">|◀</button>
+      <button type="button" onClick="{{toggle}}" aria-label="{{playLabel}}" style="{{s.play}}">{{playIcon}}</button>
+      <button type="button" onClick="{{next}}" aria-label="Next" style="{{s.btn}}">▶|</button>
+    </div>
+  </div>
+</section>
+</template>
+<script type="text/x-dc" data-dc="DashPlayer" data-props='{"polish":{"editor":"enum","options":["0","1"],"default":"0"},"tone":{"editor":"enum","options":["dirt","olive","slate","night","clay"],"default":"dirt"},"$preview":{"width":1440,"height":110}}'>
+const DATA_URL = 'orhh-data.json';
+const TONES = {
+  dirt: { bg: '#d4c8b8', line: '#a89786', acc: '#8a3f22', lcd: '#efe9df', ink: '#2b2420' },
+  olive: { bg: '#c3c4a6', line: '#8c9072', acc: '#7d3b20', lcd: '#eeede2', ink: '#262a1d' },
+  slate: { bg: '#cfccc4', line: '#9ba0a2', acc: '#8a4428', lcd: '#f0eee9', ink: '#25292b' },
+  night: { bg: '#cdbfac', line: '#a39282', acc: '#8f4a24', lcd: '#f3eee6', ink: '#2a211b' },
+  clay: { bg: '#c9b49c', line: '#9b8577', acc: '#7a3a20', lcd: '#f1ebe1', ink: '#2a211b' }
+};
+const EPISODES = ['S2 · Ep 1 · Back on the trail', 'S2 · Ep 2 · Coming soon', 'S2 · Ep 3 · Coming soon'];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { albums: [], i: 0, ep: 0, playing: false, mode: 'pod' }; }
+  componentDidMount() { fetch(DATA_URL).then(r => r.json()).then(d => { const al = (d.albums || []).filter(a => a.cover); this.setState({ albums: al, i: Math.floor(Math.random() * Math.max(al.length, 1)) }); }).catch(() => {}); }
+  renderVals() {
+    const s = this.state, A = s.albums, n = A.length, cur = A[s.i] || {}, t = TONES[this.props.tone] || TONES.dirt, pod = s.mode === 'pod';
+    const btn = { minWidth: '46px', minHeight: '46px', borderRadius: '50%', border: '2px solid ' + t.line, background: t.lcd, color: t.ink, fontSize: '14px', cursor: 'pointer' };
+    const tab = on => ({ minHeight: '40px', padding: '0 12px', border: '2px solid ' + (on ? t.acc : t.line), background: on ? t.acc : 'transparent', color: on ? '#dbd4c9' : t.ink, fontFamily: "'IBM Plex Mono', monospace", fontSize: '12px', textTransform: this.props.polish === '1' ? 'none' : 'uppercase', cursor: 'pointer' });
+    return {
+      cur, showCover: !pod && !!cur.cover, isPod: pod, isRadio: !pod,
+      station: pod ? 'Off Road Hip Hop podcast · with Johnny Bishop' : (this.props.polish === '1' ? 'Off Road Radio' : 'Off Road Radio · 88.5'),
+      readout: pod ? EPISODES[s.ep] : (s.playing && cur.title ? 'Now spinning: ' + cur.title + ' — ' + cur.artist : 'Off Road Radio — press play and roll the windows down.'),
+      playIcon: s.playing ? '❚❚' : '▶', playLabel: s.playing ? 'Pause' : 'Play',
+      toggle: () => this.setState({ playing: !s.playing }), toPod: () => this.setState({ mode: 'pod' }), toRadio: () => this.setState({ mode: 'radio' }),
+      prev: () => pod ? this.setState({ ep: (s.ep + EPISODES.length - 1) % EPISODES.length }) : n && this.setState({ i: (s.i - 1 + n) % n }),
+      next: () => pod ? this.setState({ ep: (s.ep + 1) % EPISODES.length }) : n && this.setState({ i: (s.i + 1) % n }),
+      s: {
+        root: { background: t.bg, borderTop: '3px solid ' + t.line, color: t.ink, fontFamily: "'Archivo', sans-serif" },
+        slot: { width: '72px', height: '72px', flex: 'none', borderRadius: '50%', background: t.lcd, border: '3px solid ' + t.line, display: 'flex', alignItems: 'center', justifyContent: 'center' },
+        disc: { position: 'relative', width: '60px', height: '60px', borderRadius: '50%', background: pod ? '#6f7350' : '#826e61', overflow: 'hidden', animation: s.playing ? 'dpspin 2.4s linear infinite' : 'none' },
+        lcd: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '3px', background: t.lcd, border: '1px solid ' + t.line, borderRadius: '6px', padding: '8px 12px', fontFamily: "'IBM Plex Mono', monospace", color: t.ink },
+        badge: { fontFamily: "'Permanent Marker', cursive", fontSize: '13px', background: t.acc, color: '#dbd4c9', padding: '1px 8px' },
+        tabPod: tab(pod), tabRadio: tab(!pod),
+        btn, play: { ...btn, minWidth: '56px', minHeight: '56px', background: t.acc, color: '#dbd4c9', borderColor: t.acc, fontSize: '17px' }
+      }
+    };
+  }
+}
+</script>
+<template data-dc="AnimalMark">
+<div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: 'Permanent Marker', cursive; color: #826e61">
+<svg viewBox="0 0 200 130" role="img" aria-label="{{label}}" style="width: 100%; height: 100%; display: block; overflow: visible">
+  <defs>
+    <filter id="{{id.rough}}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="{{roughFreq}}" numOctaves="2" seed="{{seed}}" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="{{roughScale}}" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap></filter>
+    <filter id="{{id.grit}}"><feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="{{seed}}" result="t"></feTurbulence><feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.4 1.25" result="m"></feColorMatrix><feComposite in="SourceGraphic" in2="m" operator="in"></feComposite></filter>
+    <clipPath id="{{id.clip}}"><path d="{{a.d}}"></path></clipPath>
+    <pattern id="{{id.grain}}" width="200" height="14" patternUnits="userSpaceOnUse"><path d="M0 4 C40 1 70 8 110 4 S170 1 200 5 M0 10 C30 13 80 7 120 11 S180 13 200 9" fill="none" stroke="{{c.dark}}" stroke-width="1.1" opacity=".55"></path></pattern>
+    <pattern id="{{id.hatch}}" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)"><line x1="0" y1="0" x2="0" y2="4" stroke="{{c.ink}}" stroke-width="1.4"></line></pattern>
+    <path id="{{id.ring}}" d="M100 65 m-60 0 a60 60 0 1 1 120 0 a60 60 0 1 1 -120 0"></path>
+  </defs>
+
+  <sc-if value="{{isPatch}}" hint-placeholder-val="{{ false }}">
+    <g filter="url(#{{id.rough}})">
+      <circle cx="100" cy="65" r="64" fill="{{c.ink}}"></circle>
+      <circle cx="100" cy="65" r="58" fill="{{c.paper}}"></circle>
+      <circle cx="100" cy="65" r="61" fill="none" stroke="{{c.paper}}" stroke-width="1.4" stroke-dasharray="3 3"></circle>
+    </g>
+    <sc-if value="{{ring.bison}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">BISON &#183; 1979&#8211;1991 &#183; PIONEERS &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.coyote}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">COYOTE &#183; 1992&#8211;1997 &#183; WEST COAST &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.bear}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">BEAR &#183; 1998&#8211;2003 &#183; CREWS &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.wolf}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">WOLF &#183; 2004&#8211;2008 &#183; INDIE PEAK &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.armadillo}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">ARMADILLO &#183; 2009&#8211;2013 &#183; BLOG ERA &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.rhino}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">RHINO &#183; 2014&#8211;2019 &#183; HOLDOUTS &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.eagle}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">EAGLE &#183; 2020&#8211;NOW &#183; REVIVAL &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.love}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">THE ART OF HIP HOP LOVE &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.map}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">404 &#183; OFF THE MAP &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if>
+  </sc-if>
+  <sc-if value="{{isStamp}}" hint-placeholder-val="{{ false }}">
+    <rect x="4" y="8" width="192" height="116" rx="6" fill="{{c.ink}}" filter="url(#{{id.rough}})"></rect>
+  </sc-if>
+
+  <g transform="{{bodyTransform}}">
+    <g filter="url(#{{id.rough}})">
+      <path d="{{a.d}}" fill="{{bodyFill}}"></path>
+      <sc-if value="{{isGrain}}" hint-placeholder-val="{{ false }}"><path d="{{a.d}}" fill="url(#{{id.grain}})"></path></sc-if>
+      <sc-if value="{{isEngrave}}" hint-placeholder-val="{{ false }}"><path d="{{a.d}}" fill="url(#{{id.hatch}})"></path><path d="{{a.d}}" fill="none" stroke="{{c.ink}}" stroke-width="2.2"></path></sc-if>
+    </g>
+    <g clip-path="url(#{{id.clip}})" filter="url(#{{id.rough}})">
+      <rect x="0" y="0" width="200" height="130" fill="transparent"></rect>
+      <text x="{{a.l1.x}}" y="{{a.l1.y}}" transform="rotate({{a.l1.r}} {{a.l1.x}} {{a.l1.y}})" text-anchor="middle" font-family="'Permanent Marker', cursive" font-size="{{a.l1.s}}" textLength="{{a.l1.w}}" lengthAdjust="spacingAndGlyphs" fill="{{letterFill}}" stroke="{{letterStroke}}" stroke-width="{{letterStrokeW}}" paint-order="stroke">OFFROAD</text>
+      <text x="{{a.l2.x}}" y="{{a.l2.y}}" transform="rotate({{a.l2.r}} {{a.l2.x}} {{a.l2.y}})" text-anchor="middle" font-family="'Permanent Marker', cursive" font-size="{{a.l2.s}}" textLength="{{a.l2.w}}" lengthAdjust="spacingAndGlyphs" fill="{{letterFill}}" stroke="{{letterStroke}}" stroke-width="{{letterStrokeW}}" paint-order="stroke">HiPHOP</text>
+    </g>
+    <sc-if value="{{isGrit}}" hint-placeholder-val="{{ false }}"><path d="{{a.d}}" fill="{{c.bg}}" filter="url(#{{id.grit}})" opacity=".55"></path></sc-if>
+  </g>
+  <sc-if value="{{isStamp}}" hint-placeholder-val="{{ false }}">
+    <sc-if value="{{ring.bison}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">BISON &#183; 1979&#8211;1991 &#183; PIONEERS &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.coyote}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">COYOTE &#183; 1992&#8211;1997 &#183; WEST COAST &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.bear}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">BEAR &#183; 1998&#8211;2003 &#183; CREWS &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.wolf}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">WOLF &#183; 2004&#8211;2008 &#183; INDIE PEAK &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.armadillo}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">ARMADILLO &#183; 2009&#8211;2013 &#183; BLOG ERA &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.rhino}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">RHINO &#183; 2014&#8211;2019 &#183; HOLDOUTS &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.eagle}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">EAGLE &#183; 2020&#8211;NOW &#183; REVIVAL &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.love}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">THE ART OF HIP HOP LOVE &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.map}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">404 &#183; OFF THE MAP &#183; OFF ROAD HIP HOP &#183;</text></sc-if>
+  </sc-if>
+</svg>
+</div>
+</template>
+<script type="text/x-dc" data-dc="AnimalMark" data-props='{"animal":{"editor":"enum","options":["bison","coyote","bear","wolf","armadillo","rhino","eagle","flamingo","lovebirds"],"default":"bison"},"variant":{"editor":"enum","options":["flat","grain","patch","engrave","stamp"],"default":"flat"},"ink":{"editor":"color","default":"#826e61","options":["#826e61","#5b4a3f","#6f7350","#8a3f22"]},"paper":{"editor":"color","default":"#dbd4c9"},"bg":{"editor":null,"default":"#2b2420"},"caption":{"editor":null,"default":""},"$preview":{"width":400,"height":260}}'>
+const ANIMALS = {
+  bison: { d: 'M18 74 C12 64 14 50 24 45 C26 38 30 34 36 35 L38 28 C40 22 46 22 46 28 L48 32 C58 22 76 14 96 16 C116 18 128 26 138 30 C154 30 170 36 178 46 C186 56 188 66 184 76 L190 88 L183 88 L178 80 L176 110 L166 110 L164 84 C150 88 136 88 124 86 L120 110 L110 110 L108 88 C96 92 84 92 74 90 L70 110 L60 110 L58 90 C52 94 46 96 42 96 L40 110 L30 110 L30 92 C24 92 20 86 18 80 Z',
+    l1: { x: 112, y: 58, w: 104, s: 22, r: -3 }, l2: { x: 116, y: 80, w: 88, s: 20, r: -3 } },
+  coyote: { d: 'M10 48 L28 42 L32 26 L38 38 L44 24 L48 40 C56 44 60 50 66 52 C92 50 122 50 142 50 C154 48 162 50 168 56 C178 62 188 76 194 94 C186 92 178 84 170 76 L168 80 L170 110 L162 110 L158 84 C148 86 138 86 130 84 L132 110 L124 110 L120 86 C108 88 96 88 86 86 L84 110 L76 110 L74 86 C68 84 62 80 60 74 L56 110 L48 110 L50 72 C46 66 44 60 42 56 C32 56 22 56 14 54 Z',
+    l1: { x: 114, y: 66, w: 84, s: 17, r: 0 }, l2: { x: 112, y: 82, w: 70, s: 15, r: 0 } },
+  bear: { d: 'M12 66 C12 56 18 50 28 48 L32 38 C34 33 40 33 42 38 C50 34 60 32 70 30 C92 20 124 20 144 28 C164 30 180 42 186 58 C190 72 188 84 182 90 L182 110 L168 110 L166 92 C154 94 142 94 132 92 L130 110 L116 110 L114 92 C100 92 88 90 78 88 L76 110 L62 110 L60 88 C54 86 50 84 46 80 L44 110 L30 110 L30 80 C24 76 18 74 14 72 Z',
+    l1: { x: 112, y: 58, w: 112, s: 24, r: 0 }, l2: { x: 114, y: 82, w: 96, s: 22, r: 0 } },
+  wolf: { d: 'M8 50 L26 44 L30 26 L36 38 L42 24 L46 40 C54 42 60 48 66 50 C94 44 126 44 148 46 C160 46 168 50 174 56 C186 58 194 72 196 92 C188 92 180 84 174 78 L170 84 L172 110 L163 110 L160 88 C150 90 140 90 130 88 L132 110 L123 110 L120 90 C108 92 96 92 86 90 L84 110 L75 110 L73 88 C67 86 61 82 59 76 L57 110 L48 110 L48 76 C44 70 42 62 40 58 C32 58 22 58 14 56 Z',
+    l1: { x: 114, y: 64, w: 90, s: 18, r: 0 }, l2: { x: 112, y: 82, w: 74, s: 16, r: 0 } },
+  armadillo: { d: 'M10 92 C12 84 18 80 24 80 L26 70 L32 77 C36 70 42 68 48 70 C56 46 84 34 110 34 C142 34 164 50 172 76 C180 78 190 84 198 94 C188 96 178 94 168 92 L166 108 L157 108 L155 96 L140 98 L138 108 L129 108 L127 98 L84 98 L82 108 L73 108 L71 98 L60 98 L58 108 L49 108 L49 96 C38 98 28 98 20 98 C14 98 10 96 10 92 Z',
+    l1: { x: 110, y: 62, w: 96, s: 20, r: 0 }, l2: { x: 110, y: 84, w: 84, s: 19, r: 0 } },
+  rhino: { d: 'M6 78 L10 50 L20 68 C24 62 28 58 34 56 L38 46 C40 40 45 40 47 46 L49 52 C62 40 80 30 104 30 C136 30 162 36 176 50 C188 62 190 76 186 88 L186 110 L172 110 L170 94 C158 96 146 96 136 94 L134 110 L120 110 L118 96 C102 98 88 98 76 96 L74 110 L60 110 L58 94 C52 92 46 90 42 88 L40 110 L26 110 L26 88 C20 88 14 86 10 84 Z',
+    l1: { x: 116, y: 60, w: 112, s: 24, r: 0 }, l2: { x: 118, y: 84, w: 96, s: 22, r: 0 } },
+  eagle: { d: 'M20 40 C20 30 30 20 44 18 C56 16 66 24 70 32 C94 36 124 48 146 64 C162 76 176 92 194 112 L174 110 L182 120 L154 110 C138 108 122 104 108 100 L104 118 L97 118 L97 102 L88 118 L82 118 L88 98 C76 92 68 82 64 70 C60 60 58 52 56 46 C50 44 44 44 40 46 L34 54 C30 52 26 50 24 48 C22 46 20 44 20 40 Z',
+    l1: { x: 118, y: 70, w: 82, s: 17, r: 30 }, l2: { x: 112, y: 88, w: 70, s: 15, r: 30 } },
+  flamingo: { d: 'M96 40 C110 28 144 28 156 44 C164 56 156 68 138 72 L124 74 L122 124 L117 124 L117 74 C104 72 92 66 90 58 C88 50 80 44 74 38 C66 30 72 18 62 13 C55 9 46 14 46 21 L38 32 L46 28 C52 22 58 25 58 31 C58 40 68 46 76 52 C84 56 90 50 96 40 Z M117 92 L100 104 L102 108 L117 98 Z',
+    l1: { x: 124, y: 46, w: 54, s: 12, r: 0 }, l2: { x: 124, y: 60, w: 46, s: 11, r: 0 } },
+  lovebirds: { d: 'M26 72 C26 50 42 36 62 36 C74 36 82 42 86 50 L98 55 L86 60 C84 76 72 86 54 86 L34 100 L38 84 C30 82 26 78 26 72 Z M174 72 C174 50 158 36 138 36 C126 36 118 42 114 50 L102 55 L114 60 C116 76 128 86 146 86 L166 100 L162 84 C170 82 174 78 174 72 Z M8 104 L192 104 L192 110 L8 110 Z',
+    l1: { x: 56, y: 66, w: 50, s: 13, r: -8 }, l2: { x: 144, y: 66, w: 46, s: 13, r: 8 } }
+};
+const ERAS = { bison: 'BISON · 1979–1991 · PIONEERS', coyote: 'COYOTE · 1992–1997 · WEST COAST', bear: 'BEAR · 1998–2003 · CREWS', wolf: 'WOLF · 2004–2008 · INDIE PEAK', armadillo: 'ARMADILLO · 2009–2013 · BLOG ERA', rhino: 'RHINO · 2014–2019 · HOLDOUTS', eagle: 'EAGLE · 2020–NOW · REVIVAL', flamingo: 'THE ART OF HIP HOP LOVE', lovebirds: 'THE ART OF HIP HOP LOVE' };
+let SEQ = 0;
+// Text holes draw nothing inside SVG, so the ring words are written out in the template; this picks which one shows.
+function ringFlags(caption, animal) { const c = String(caption || '').toUpperCase(); const k = c.includes('404') ? 'map' : c.includes('LOVE') || animal === 'flamingo' || animal === 'lovebirds' ? 'love' : animal; const f = {}; for (const n of ['bison','coyote','bear','wolf','armadillo','rhino','eagle','love','map']) f[n] = n === k; return f; }
+class Component extends DCLogic {
+  constructor(props) { super(props); this.uid = 'am' + (++SEQ) + Math.random().toString(36).slice(2, 6); }
+  renderVals() {
+    const animal = ANIMALS[this.props.animal] ? this.props.animal : 'bison';
+    const v = this.props.variant || 'flat';
+    const ink = this.props.ink || '#826e61', paper = this.props.paper || '#dbd4c9', bg = this.props.bg || '#2b2420';
+    const u = this.uid;
+    const patch = v === 'patch', stamp = v === 'stamp', engrave = v === 'engrave';
+    const seed = (animal.length * 7 + v.length * 3) % 50 + 1;
+    return {
+      a: ANIMALS[animal], id: { rough: u + 'r', grit: u + 'g', clip: u + 'c', grain: u + 'w', hatch: u + 'h', ring: u + 'p' },
+      c: { ink, paper, bg, dark: '#3a2f28' }, seed,
+      roughFreq: engrave ? '0.03' : '0.05', roughScale: engrave ? 1.5 : 3.2,
+      isPatch: patch, isStamp: stamp, isGrain: v === 'grain', isEngrave: engrave, isGrit: v === 'flat',
+      bodyTransform: patch ? 'translate(28 22) scale(0.72)' : 'translate(0 0)',
+      bodyFill: stamp ? paper : engrave ? paper : ink,
+      letterFill: stamp ? ink : engrave ? ink : paper,
+      letterStroke: engrave ? paper : 'none', letterStrokeW: engrave ? 3 : 0,
+      ring: ringFlags(this.props.caption, animal),
+      label: 'Off Road Hip Hop ' + animal + ' mark, ' + v + ' style'
+    };
+  }
+}
+</script>
+<template data-dc="SiteFooter">
+<footer style="{{s.root}}">
+  <div style="max-width: 1360px; margin: 0 auto; padding: 36px 24px 28px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+      <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px">
+        <img src="media/logo.png" alt="Off Road Hip Hop" style="width: 150px; height: auto; display: block">
+      </div>
+      <dl style="flex: 3 1 640px; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px">
+        <div><dt style="{{s.term}}">boom bap</dt><dd style="{{s.def}}">The sound of the drums. Boom is the kick, bap is the snare. Everything else is built on top.</dd></div>
+        <div><dt style="{{s.term}}">old school</dt><dd style="{{s.def}}">Made the long way, by hand, with skill nobody could fake. The ground the rest of us still walk on.</dd></div>
+        <div><dt style="{{s.term}}">off road</dt><dd style="{{s.def}}">Leaving the paved route on purpose. Fewer people out here, better views, and every turn is somebody's own.</dd></div>
+      </dl>
+    </div>
+    <div style="{{s.bar}}">
+      <span>{{barText}}</span>
+      <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 4px 18px">
+        <sc-for list="{{links}}" as="l" hint-placeholder-count="6"><a href="{{l.href}}" style="{{s.link}}" aria-current="{{l.cur}}">{{l.label}}</a></sc-for>
+      </nav>
+    </div>
+  </div>
+</footer>
+</template>
+<script type="text/x-dc" data-dc="SiteFooter" data-props='{"polish":{"editor":"enum","options":["0","1"],"default":"0"},"variant":{"editor":"enum","options":["1","2","3","4","5"],"default":"1"},"$preview":{"width":1440,"height":300}}'>
+const DIRS = { 1: 'Windshield', 2: 'FieldGuide', 3: 'TrailKit', 4: 'DriversSeat', 5: 'Territory' };
+const TH = {
+  1: { bg: '#4a3c33', line: '#6b5a4e', text: '#efe9df', muted: '#ddd3c6', acc: '#e6b878', head: "'Archivo', sans-serif" },
+  2: { bg: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#c46a43', head: "'Barlow Condensed', sans-serif" },
+  3: { bg: '#41474b', line: '#6d757a', text: '#eeebe5', muted: '#dcd8d1', acc: '#e0a77f', head: "'Oswald', sans-serif" },
+  4: { bg: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#e0a96a', head: "'Big Shoulders Display', sans-serif" },
+  5: { bg: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#e6b878', head: "'Rubik', sans-serif" }
+};
+class Component extends DCLogic {
+  renderVals() {
+    const n = String(this.props.variant || '1'), D = DIRS[n] || DIRS[1], t = TH[n] || TH[1];
+    const p = r => (r === 'Home' && n === '1') ? 'Main.dc.html' : r + '-' + n + '-' + D + '.dc.html';
+    const pol = this.props.polish === '1';
+    return {
+      barText: 'Off Road Hip Hop · Leaving the mainstream in the dust · Built by hand' + (pol ? '' : '.'),
+      links: (pol ? [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Love', href: 'Love-1-Grounded.dc.html' }, { label: 'The DJ', href: 'DJ-1-Tailgate.dc.html' }, { label: 'About', href: p('Bio') }, { label: 'Extras', href: 'Extras.dc.html' }, { label: 'Search', href: p('Search') }] : [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'About', href: p('Bio') }]).map(l => { let cur = 'false'; try { cur = decodeURIComponent(location.pathname).split('/').pop() === l.href ? 'page' : 'false'; } catch (e) {} return { ...l, cur }; }),
+      s: {
+        root: { background: t.bg, color: t.text, borderTop: '1px solid ' + t.line, fontFamily: t.head },
+        term: { fontFamily: "'Permanent Marker', cursive", fontSize: '22px', color: t.acc, margin: '0 0 6px' },
+        def: { margin: 0, fontFamily: "'Archivo', sans-serif", fontSize: '15px', lineHeight: 1.55, color: t.muted },
+        bar: { display: 'flex', flexWrap: 'wrap', gap: '12px 24px', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid ' + t.line, paddingTop: '18px', fontFamily: "'IBM Plex Mono', monospace", fontSize: '13px', color: t.muted },
+        link: { color: t.text, textDecoration: 'underline', textUnderlineOffset: '3px', minHeight: '44px', display: 'inline-flex', alignItems: 'center' }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>

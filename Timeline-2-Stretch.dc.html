@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off Road Hip Hop · Timeline, stretch ruler</title>
+<link rel="icon" href="media/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#c9c7ad}
+a{color:#2b2420;text-decoration-color:#8a3f22}a:hover{color:#8a3f22}
+.b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 12px;border:2px solid #8c9072;background:#b5b497;color:#2b2420;font-family:'Barlow Condensed',sans-serif;font-weight: 600;font-size:18px;cursor:pointer;text-decoration:none;box-sizing:border-box}
+.b:hover{border-color:#2b2420}
+.t{position:absolute;padding:0;border:0;cursor:pointer;box-sizing:border-box;overflow:hidden;background:#dbd4c9}
+.t:hover,.t:focus-visible{outline:3px solid #c46a43;z-index:5}
+.t img{width:100%;height:100%;object-fit:cover;display:block}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 10px;border:1px solid #8c9072;background:#dbd4c9;color:#2b2420;font-family:'Archivo',sans-serif;font-size:14px;cursor:pointer}
+.chip:hover{border-color:#2b2420}
+.pin a:focus-visible,.pin button:focus-visible{outline:3px solid #2b2420;outline-offset:-3px}
+html,body{overflow-x:hidden}
+@media (max-width:700px){.tlstage{height:300px!important;touch-action:pan-y!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Permanent+Marker&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}
+.hmenu{display:none}
+.thsh{display:none}
+@media (max-width:359px){.thbtn{padding:0 8px!important;gap:6px!important}#getlost{padding:0 10px!important}.thsh{display:inline}.thtx{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media (min-width:701px) and (max-width:1100px){.thbtn{width:44px;padding:0!important;justify-content:center}.thtx{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media (max-width:700px){.hmenu{display:inline-flex!important}.hnav{width:100%}.hnav .hl{display:none!important}.hnav.open .hl{display:flex!important}.hnav.open .hl.hs{display:inline-flex!important}}
+</style>
+<style>body{margin:0}</style>
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="orhh-dc.js" defer></script>
+</head>
+<body>
+<div id="root" data-page="Timeline-2-Stretch"></div>
+<noscript>This site needs JavaScript to show the archive.</noscript>
+<template data-dc="Timeline-2-Stretch">
+<div style="min-height: 100vh; background: #c9c7ad; color: #2b2420; font-family: 'Archivo', sans-serif; display: flex; flex-direction: column">
+  <dc-import name="SiteHeader" polish="1" variant="2" active="timeline" hint-size="100%,118px"></dc-import>
+  <main style="flex: 1; max-width: 1360px; width: 100%; margin: 0 auto; padding: 28px 24px 48px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: flex-end">
+      <div style="display: flex; flex-direction: column; gap: 14px">      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #43462f">Plate II · The timeline</span><h1 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(32px, 4.6vw, 64px); line-height: .9; text-transform: uppercase">The trail<br><span style="font-size: 28px; color: #43462f">{{rangeLabel}}</span></h1></div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
+        <button type="button" class="b" onClick="{{zoomOut}}" aria-label="Zoom out">−</button>
+        <button type="button" class="b" onClick="{{zoomIn}}" aria-label="Zoom in">+</button>
+        <button type="button" class="b" onClick="{{back}}" aria-label="Earlier years">◀</button>
+        <button type="button" class="b" onClick="{{fwd}}" aria-label="Later years">▶</button>
+        <button type="button" class="b" onClick="{{reset}}">All years</button>
+      </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px" aria-label="Jump to a territory">
+      <sc-for list="{{jumps}}" as="j" hint-placeholder-count="7"><button type="button" class="b" style="{{j.style}}" onClick="{{j.go}}">{{j.label}}</button></sc-for>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+      <label for="tl-q" style="font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 18px; ">Track an artist</label>
+      <input id="tl-q" type="search" value="{{q}}" onInput="{{setQ}}" placeholder="Name or album" style="min-height: 44px; flex: 1 1 220px; max-width: 360px; padding: 0 12px; border: 2px solid #8c9072; background: #dbd4c9; color: #2b2420; font-family: 'Archivo', sans-serif; font-size: 16px; box-sizing: border-box">
+      <sc-for list="{{shows}}" as="f" hint-placeholder-count="3"><button type="button" class="b" style="{{f.style}}" aria-pressed="{{f.on}}" onClick="{{f.go}}">{{f.label}}</button></sc-for>
+      <sc-if value="{{hasMatches}}" hint-placeholder-val="{{ false }}"><button type="button" class="b" onClick="{{fitMatches}}">Fit to their years</button></sc-if>
+    </div>
+    <section class="tlstage" aria-label="Stretchable album timeline. Ctrl and scroll, or pinch, to stretch the years; drag to move." ref="{{stageRef}}" onPointerDown="{{pDown}}" onPointerMove="{{pMove}}" onPointerUp="{{pUp}}" onPointerCancel="{{pUp}}" onPointerLeave="{{pUp}}" onClick="{{stageClick}}" style="position: relative; height: 486px; background: #b5b497; border: 3px solid #dbd4c9; overflow: hidden; touch-action: pan-y; cursor: grab; user-select: none">
+      <sc-for list="{{bands}}" as="e" hint-placeholder-count="7"><div style="{{e.style}}"><span style="{{e.labelStyle}}">{{e.name}}<span style="display: block; font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 400">{{e.years}}</span></span></div></sc-for>
+      <sc-for list="{{counts}}" as="c" hint-placeholder-count="10"><span style="{{c.style}}">{{c.n}}</span></sc-for>
+      <sc-for list="{{tiles}}" as="c" hint-placeholder-count="24">
+        <button type="button" class="t" data-id="{{c.id}}" style="{{c.style}}" aria-label="{{c.label}}" tabindex="{{c.tab}}" onClick="{{c.pick}}" onMouseEnter="{{c.enter}}" onMouseLeave="{{leave}}" onFocus="{{c.enter}}" onBlur="{{leave}}"><sc-if value="{{c.showCover}}" hint-placeholder-val="{{ false }}"><img src="{{c.cover}}" alt="" loading="lazy" draggable="false"></sc-if></button>
+      </sc-for>
+      <div style="position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: #dbd4c9"></div>
+      <sc-for list="{{ticks}}" as="t" hint-placeholder-count="10"><span style="{{t.style}}">{{t.label}}</span></sc-for>
+      <sc-if value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+        <div class="pin" onPointerDown="{{stopDrag}}" style="position: absolute; top: 10px; right: 10px; z-index: 8; width: 460px; max-width: calc(100% - 20px); display: flex; align-items: stretch; background: #dbd4c9; border: 2px solid #2b2420; box-shadow: 0 2px 10px rgba(0,0,0,.35); cursor: auto; user-select: text">
+          <a id="tl-pin" href="{{selHref}}" onClick="{{selOpen}}" style="flex: 1; min-width: 0; display: flex; gap: 12px; align-items: center; padding: 10px; color: #2b2420; text-decoration: none">
+            <sc-if value="{{sel.hasArt}}" hint-placeholder-val="{{ true }}"><img src="{{sel.cover}}" alt="" style="width: 72px; height: 72px; object-fit: cover; display: block; flex: none"></sc-if>
+            <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; color: #5b4a3f">{{selYear}} · {{sel.era}}</span><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.05; overflow-wrap: anywhere">{{sel.title}}</span><span style="font-size: 15px">{{sel.artist}}</span><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 18px; font-weight: 600; color: #8a3f22; text-decoration: underline; text-underline-offset: 3px">Open the record</span></span>
+          </a>
+          <button type="button" onClick="{{unpin}}" aria-label="Close" title="Close" style="flex: none; width: 44px; min-height: 44px; border: 0; border-left: 1px solid #c5bbaf; background: transparent; color: #2b2420; cursor: pointer; display: flex; align-items: flex-start; justify-content: center; padding-top: 12px"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" fill="none"/></svg></button>
+        </div>
+      </sc-if>
+    </section>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+      <label for="tl-pos" style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; ">Slide the years</label>
+      <input id="tl-pos" type="range" min="0" max="{{posMax}}" value="{{pos}}" onInput="{{setPos}}" style="flex: 1 1 300px; accent-color: #8a3f22; min-height: 44px">
+      <span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #43462f">Ctrl + scroll or pinch to stretch it · drag to move along it</span>
+      <sc-if value="{{stretched}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{reset}}" style="min-height: 44px; padding: 0 4px; border: 0; background: none; cursor: pointer; font-family: inherit; font-size: 16px; color: #2b2420; text-decoration: underline; text-decoration-color: #8a3f22; text-underline-offset: 3px">Back to all years</button></sc-if>
+    </div>
+    <p style="margin: 0; font-size: 16px; line-height: 1.5; color: #43462f; min-height: 22px">{{readout}}</p>
+    <p aria-live="polite" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0">{{liveText}}</p>
+    <sc-if value="{{hasList}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px"><h2 style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 18px">{{listHead}}</h2><ol style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0 20px"><sc-for list="{{matchList}}" as="m" hint-placeholder-count="6"><li style="border-bottom: 1px solid #b5b497"><a href="{{m.href}}" onClick="{{m.open}}" style="display: flex; gap: 10px; align-items: baseline; min-height: 44px; padding: 6px 0; box-sizing: border-box; text-decoration: none"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5b4a3f; flex: none">{{m.year}}</span><span><strong style="text-decoration: underline; text-decoration-color: #8a3f22">{{m.title}}</strong> <span style="color: #43462f">{{m.artist}}</span></span></a></li></sc-for></ol><sc-if value="{{moreMatches}}" hint-placeholder-val="{{ false }}"><a href="Search-2-FieldGuide.dc.html" onClick="{{toSearch}}" style="display: inline-flex; align-items: center; min-height: 44px; font-weight: 700">{{moreMatches}}</a></sc-if></div></sc-if>
+        <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; text-transform: uppercase; color: #5b4a3f">Specimen · {{sel.releaseYear}} · {{sel.era}}</span><span style="font-family: 'Barlow Condensed', sans-serif; font-size: 28px; font-weight: 700; line-height: 1">{{sel.title}}</span><span>{{sel.artist}} · open the record</span></span>
+      </a>
+    </sc-if>
+    <sc-if value="{{hasUndated}}" hint-placeholder-val="{{ true }}">
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 18px; margin-right: 6px">Undated finds</span>
+        <sc-for list="{{undated}}" as="u" hint-placeholder-count="4"><button type="button" class="chip" onClick="{{u.pick}}">{{u.artist}} · {{u.title}}</button></sc-for>
+      </div>
+    </sc-if>
+  </main>
+  <dc-import name="SiteFooter" polish="1" variant="2" hint-size="100%,300px"></dc-import>
+</div>
+</template>
+<script type="text/x-dc" data-dc="Timeline-2-Stretch" data-props='{"$preview":{"width":1440,"height":1400}}'>
+const DATA_URL = 'orhh-data.json';
+const LO = 1979, HI = 2026, N = HI - LO + 1, FLOOR = 30; let H = 420; // H follows the stage height (486px desktop, 300px on phones) minus 66
+const FILL = { Bison: '#55583f', Coyote: '#5c4d39', Bear: '#46503d', Wolf: '#4f5656', Armadillo: '#5a5a3d', Rhino: '#5d4a3c', Eagle: '#4a4f55' };
+const norm = t => ' ' + String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' and ').replace(/[.'\u2019]/g, '').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+let HAY = null, HAYFOR = null;
+const openRec = id => () => { try { localStorage.setItem('orhh-album', id); } catch (e) {} };
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { albums: [], eras: [], w: 1200, k: 0, off: 0, q: '', show: 'all', sel: null, hover: null };
+    this.ptrs = new Map(); this.moved = 0;
+    this.onWheel = (e) => {
+      const side = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+      if (!e.ctrlKey && side) { e.preventDefault(); this.pan(e.deltaX); return; }
+      // a plain wheel scrolls the page; Ctrl/Cmd + wheel (or a trackpad pinch, which arrives as ctrl + wheel) stretches the trail
+      if (!e.ctrlKey && !e.metaKey) return;
+      e.preventDefault();
+      const r = this.el.getBoundingClientRect();
+      const dy = e.deltaMode === 1 ? e.deltaY * 40 : e.deltaY;
+      this.zoomAt(e.clientX - r.left, Math.exp(-dy * (e.ctrlKey ? 0.01 : 0.002)));
+    };
+    this.stageRef = (el) => {
+      if (this.el === el) return;
+      if (this.el) { this.el.removeEventListener('wheel', this.onWheel); if (this.ro) this.ro.disconnect(); }
+      this.el = el;
+      if (!el) return;
+      el.addEventListener('wheel', this.onWheel, { passive: false });
+      if (window.ResizeObserver) { this.ro = new ResizeObserver(() => this.measure()); this.ro.observe(el); }
+      this.measure();
+    };
+    this.pDown = (e) => { this.ptrs.set(e.pointerId, { x: e.clientX }); this.moved = 0; this.pinch = null; };
+    this.pMove = (e) => {
+      const p = this.ptrs.get(e.pointerId); if (!p) return;
+      if (this.ptrs.size === 2) {
+        const [a, b] = [...this.ptrs.values()]; p.x = e.clientX;
+        const d = Math.abs(a.x - b.x) || 1, r = this.el.getBoundingClientRect();
+        if (this.pinch) this.zoomAt((a.x + b.x) / 2 - r.left, d / this.pinch);
+        this.pinch = d; this.moved = 99; return;
+      }
+      const dx = e.clientX - p.x; p.x = e.clientX; this.moved += Math.abs(dx);
+      if (this.moved > 4) this.pan(-dx);
+    };
+    this.pUp = (e) => { this.ptrs.delete(e.pointerId); this.pinch = null; };
+  }
+  // pin a record: the card sits inside the timeline, so bring the timeline into view if it is off screen; keyboard picks move focus to the card
+  pin(id, kb) { this.setState({ sel: id }); setTimeout(() => { const el = this.el; if (el && el.getBoundingClientRect) { const r = el.getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight - 160) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } if (kb) { const a = document.getElementById('tl-pin'); if (a) a.focus(); } }, 40); }
+  componentDidMount() { fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [], eras: d.eras || [] })).catch(() => {}); }
+  componentWillUnmount() { this.stageRef(null); }
+  measure() { const w = this.el && this.el.clientWidth; if (!w) return; if (this.el.clientHeight > 120) H = this.el.clientHeight - 66; const s = this.state, b = w / N, all = !s.k || s.k <= s.w / N + 0.01; this.setState(this.fit(all ? b : Math.max(b, s.k), s.off, w)); }
+  componentDidUpdate() { const cw = this.el && this.el.clientWidth; if (cw && Math.abs(cw - this.state.w) > 1) this.measure(); }
+  fit(k, off, w) { w = w || this.state.w; const b = w / N; k = Math.max(b, Math.min(w / 1.5, k)); off = Math.max(0, Math.min(N * k - w, off)); return { w, k, off }; }
+  zoomAt(x, f) { const s = this.state, k0 = s.k || s.w / N, yr = (x + s.off) / k0, k = k0 * f; this.setState(this.fit(k, yr * k - x)); }
+  pan(dx) { const s = this.state; this.setState(this.fit(s.k, s.off + dx)); }
+  goYears(a, b) { const s = this.state, k = s.w / (b - a + 1); this.setState(this.fit(k, (a - LO) * k)); }
+  renderVals() {
+    const s = this.state, w = s.w, k = s.k || w / N, off = s.off, q = s.q.trim().toLowerCase();
+    const A = s.albums.filter(a => s.show === 'all' || (s.show === 'core' ? !a.eraContext : a.eraContext));
+    if (HAYFOR !== s.albums) { HAYFOR = s.albums; HAY = new Map(s.albums.map(a => [a, norm([a.title, a.artist, ...(a.features || []), ...(a.producers || [])].join(' '))])); }
+    const qc = norm(s.q).replace(/ /g, ''), re = qc ? new RegExp(' ' + qc.split('').join(' ?')) : null;
+    const hit = a => !re || re.test(HAY.get(a));
+    const by = {}, undated = [];
+    A.forEach(a => { if (a.releaseYear >= LO) (by[a.releaseYear] = by[a.releaseYear] || []).push(a); else undated.push(a); });
+    const xOf = y => (y - LO) * k - off, vis = y => xOf(y) + k > 0 && xOf(y) < w;
+    const years = Object.keys(by).map(Number).filter(vis);
+    years.forEach(y => by[y].sort((a, b) => a.artist.localeCompare(b.artist) || a.title.localeCompare(b.title)));
+    const maxN = Math.max(1, ...years.map(y => by[y].length)), inner = Math.max(3, k - 4);
+    let sz = 3;
+    for (let t = Math.min(150, Math.floor(inner)); t >= 3; t--) { if (Math.ceil(maxN / Math.max(1, Math.floor(inner / t))) * t <= H - 24) { sz = t; break; } }
+    const cols = Math.max(1, Math.floor(inner / sz)), cover = sz >= 24;
+    const tiles = [], counts = [];
+    years.forEach(y => {
+      const l = by[y], x0 = xOf(y) + 2 + (inner - cols * sz) / 2;
+      l.forEach((a, i) => {
+        const on = hit(a), selected = a.id === s.sel;
+        tiles.push({ ...a, label: a.releaseYear + ': ' + a.title + ' by ' + a.artist, tab: cover ? '0' : '-1', showCover: cover && a.hasArt, pick: (e) => { if (this.moved > 4) return; this.pin(a.id, e && e.detail === 0); }, enter: () => this.setState({ hover: a.id }),
+          style: { left: (x0 + (i % cols) * sz) + 'px', bottom: (FLOOR + Math.floor(i / cols) * sz) + 'px', width: Math.max(2, sz - (sz > 6 ? 2 : 1)) + 'px', height: Math.max(2, sz - (sz > 6 ? 2 : 1)) + 'px',
+            borderRadius: cover ? '1px' : '50%', background: q && on ? '#c46a43' : a.eraContext ? '#b9ae9e' : '#dbd4c9', opacity: q && !on ? 0.22 : 1,
+            boxShadow: selected ? '0 0 0 3px #c46a43' : 'none', zIndex: selected ? 4 : 1 } });
+      });
+      if (k >= 22) counts.push({ n: l.length, style: { position: 'absolute', left: (xOf(y) + k / 2) + 'px', bottom: (FLOOR + Math.ceil(l.length / cols) * sz + 4) + 'px', transform: 'translateX(-50%)', fontFamily: "'IBM Plex Mono', monospace", fontSize: '12px', color: '#dbd4c9' } });
+    });
+    const bands = s.eras.map(e => {
+      const from = e.name === 'Bison' ? LO : e.from, x = xOf(from), bw = (e.to - from + 1) * k;
+      if (x + bw < 0 || x > w) return null;
+      const seen = Math.min(w, x + bw) - Math.max(0, x);
+      return { name: e.name, years: e.from + '–' + e.to,
+        style: { position: 'absolute', top: 0, bottom: '28px', left: x + 'px', width: bw + 'px', background: FILL[e.name], borderRight: '1px dashed #dbd4c9', boxSizing: 'border-box' },
+        labelStyle: { position: 'absolute', top: '8px', left: (Math.max(0, -x) + 10) + 'px', whiteSpace: 'nowrap', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 500, fontSize: '18px', color: '#dbd4c9', opacity: seen > 120 ? 1 : 0 } };
+    }).filter(Boolean);
+    const step = k < 18 ? 10 : k < 36 ? 5 : k < 70 ? 2 : 1, ticks = [];
+    for (let y = LO; y <= HI; y++) if (y % step === 0 && vis(y) && xOf(y) + k / 2 > 18) ticks.push({ label: y, style: { position: 'absolute', bottom: '6px', left: (xOf(y) + k / 2) + 'px', transform: 'translateX(-50%)', fontFamily: "'IBM Plex Mono', monospace", fontSize: '12px', color: '#2b2420' } });
+    const a0 = Math.max(LO, Math.round(LO + off / k)), a1 = Math.min(HI, Math.round(LO + (off + w) / k) - 1);
+    const matches = q ? A.filter(hit) : [], my = matches.map(a => a.releaseYear).filter(y => y >= LO);
+    const hov = s.albums.find(a => a.id === s.hover), sa = s.albums.find(a => a.id === s.sel);
+    const y0 = my.length ? Math.min(...my) : 0, y1 = my.length ? Math.max(...my) : 0;
+    const matchText = !q ? '' : matches.length + (matches.length === 1 ? ' record matches' : ' records match') + ' “' + s.q.trim() + '”' + (my.length ? (y0 === y1 ? ', ' + y0 : ', ' + y0 + '–' + y1) : '') + '.';
+    const sorted = matches.slice().sort((a, b) => (a.releaseYear || 9999) - (b.releaseYear || 9999) || a.title.localeCompare(b.title));
+    const total = A.length, shown = years.reduce((n, y) => n + by[y].length, 0);
+    return { stageRef: this.stageRef,
+      rangeLabel: a0 + '–' + a1 + ' · ' + shown + ' of ' + total + ' records',
+      zoomIn: () => this.zoomAt(w / 2, 1.6), zoomOut: () => this.zoomAt(w / 2, 1 / 1.6),
+      back: () => this.pan(-w / 2), fwd: () => this.pan(w / 2), reset: () => this.setState(this.fit(w / N, 0)),
+      jumps: s.eras.map(e => ({ label: e.name + ' ' + String(e.from).slice(2) + '–' + String(e.to).slice(2), go: () => this.goYears(e.from, e.to), style: { background: FILL[e.name], color: '#dbd4c9', borderColor: FILL[e.name] } })),
+      q: s.q, setQ: (e) => this.setState({ q: e.target.value }),
+      shows: [['all', 'All'], ['core', 'Boom bap'], ['context', 'Era context']].map(([v, label]) => ({ label, on: s.show === v, go: () => this.setState({ show: v }), style: s.show === v ? { background: '#2b2420', color: '#dbd4c9', borderColor: '#2b2420' } : {} })),
+      hasMatches: my.length > 0, fitMatches: () => this.goYears(Math.min(...my), Math.max(...my)),
+      bands, tiles, counts, ticks,
+      posMax: Math.max(0, Math.round(N * k - w)), stretched: N * k - w > 1, pos: Math.round(off), setPos: (e) => this.setState(this.fit(k, Number(e.target.value))),
+      readout: hov ? 'Specimen sighted: ' + hov.title + ', ' + hov.artist + ', ' + (hov.releaseYear || 'undated') + ' (' + hov.era + ' territory).'
+        : q ? matchText
+        : (typeof matchMedia === 'function' && matchMedia('(hover: none)').matches ? 'Tap a record to pin it, then open it from the card. Drag sideways to move, pinch to stretch.' : 'Hover a record to identify it. Click it to pin it, then open it from the card.'),
+      leave: () => this.setState({ hover: null }),
+      liveText: q ? matchText : (sa ? 'Pinned: ' + sa.title + ', ' + sa.artist + ', ' + (sa.releaseYear || 'undated') + '.' : ''),
+      hasList: matches.length > 0, listHead: matches.length > 20 ? 'The first 20, by year' : 'Open a record',
+      matchList: sorted.slice(0, 20).map(a => ({ year: a.releaseYear || '—', title: a.title, artist: a.artist, href: 'Detail-2-FieldGuide.dc.html#' + a.id, open: openRec(a.id) })),
+      moreMatches: matches.length > 20 ? 'See all ' + matches.length + ' on Search →' : '',
+      toSearch: () => { try { sessionStorage.setItem('orhh-search', JSON.stringify({ q: s.q, era: [], why: [], sort: 'releaseYear', dir: 1 })); } catch (e) {} },
+      hasSel: !!sa, sel: sa || {}, selYear: sa ? (sa.releaseYear || 'Undated') : '', unpin: () => this.setState({ sel: null }), stopDrag: (e) => e.stopPropagation(),
+      stageClick: (e) => { if (this.moved > 4 || !this.el) return; const t = e.target; if (t.closest && t.closest('button, a, .pin')) return; let best = null, bd = 16; this.el.querySelectorAll('.t').forEach(b => { const r = b.getBoundingClientRect(); if (!r.width) return; const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2)); if (d < bd) { bd = d; best = b; } }); if (best) this.pin(best.getAttribute('data-id'), false); }, selHref: 'Detail-2-FieldGuide.dc.html' + (sa ? '#' + sa.id : ''), selOpen: openRec(sa ? sa.id : ''),
+      hasUndated: undated.length > 0, undated: undated.map(a => ({ ...a, pick: (e) => this.pin(a.id, e && e.detail === 0) }))
+    };
+  }
+}
+</script>
+<template data-dc="SiteHeader">
+<header style="{{s.root}}">
+  <div style="max-width: 1360px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; justify-content: space-between">
+    <a href="{{f.home}}" style="display: flex; align-items: center; gap: 14px; text-decoration: none">
+      <img src="media/logo.png" alt="Off Road Hip Hop" style="{{s.logo}}">
+      <span style="{{s.tag}}">{{tagText}}</span>
+    </a>
+    <nav aria-label="Main" class="{{navCls}}" style="display: flex; flex-wrap: wrap; gap: 4px; align-items: center">
+      <button type="button" class="hmenu" aria-expanded="{{menuOpen}}" onClick="{{toggleMenu}}" style="{{s.menu}}">{{menuText}}</button>
+      <sc-for list="{{nav}}" as="n" hint-placeholder-count="6"><a class="hl" href="{{n.href}}" style="{{n.style}}" aria-current="{{n.cur}}">{{n.label}}</a></sc-for>
+      <sc-if value="{{pol}}" hint-placeholder-val="{{ false }}"><a class="hl hs" href="{{f.search}}" aria-label="Search" title="Search the archive" style="{{s.search}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg></a></sc-if>
+      <sc-if value="{{hasTheme}}" hint-placeholder-val="{{ true }}"><button type="button" class="thbtn" onClick="{{toggleTheme}}" title="{{thTitle}}" style="{{s.theme}}"><sc-if value="{{thPlaying}}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" fill="currentColor"></rect><rect x="9.5" y="2" width="3.5" height="12" fill="currentColor"></rect></svg></sc-if><sc-if value="{{thIdle}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z" fill="currentColor"></path></svg></sc-if><span class="thtx">{{thText}}</span><span class="thsh" aria-hidden="true">{{thShort}}</span></button></sc-if>
+      <button type="button" id="getlost" onClick="{{getLost}}" title="Take an unmarked trail. We'll pick a record." style="{{s.lost}}" aria-busy="{{lostBusy}}">{{lostLabel}}</button>
+    </nav>
+  </div>
+  <sc-if value="{{hasNav2}}" hint-placeholder-val="{{ true }}"><div style="{{s.sub}}">
+    <div style="max-width: 1360px; margin: 0 auto; padding: 0 24px; display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; min-height: 36px">
+      <sc-for list="{{nav2}}" as="n" hint-placeholder-count="4"><a href="{{n.href}}" style="{{s.small}}">{{n.label}}</a></sc-for>
+    </div>
+  </div></sc-if>
+  <p aria-live="polite" aria-atomic="true" style="position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0">{{lostLive}}</p>
+  <sc-if value="{{showLost}}" hint-placeholder-val="{{ false }}">
+    <div role="dialog" aria-label="Get Lost pick" class="lostcard" style="{{s.lostCard}}">
+      <span style="{{s.brush}}">You ended up here. Good spot.</span>
+      <div style="display: flex; gap: 14px; align-items: center">
+        <sc-if value="{{pick.cover}}" hint-placeholder-val="{{ true }}"><img src="{{pick.cover}}" alt="" style="width: 96px; height: 96px; object-fit: cover; display: block; flex: none"></sc-if>
+        <div style="display: flex; flex-direction: column; gap: 3px; min-width: 0">
+          <span style="font-size: 20px; font-weight: 700; line-height: 1.1">{{pick.title}}</span>
+          <span style="font-size: 15px; opacity: .85">{{pick.artist}} · {{pick.releaseYear}}</span>
+          <span style="font-size: 13px; opacity: .75">{{pick.era}} territory</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap">
+        <a id="lostopen" href="{{lostHref}}" onClick="{{lostOpen}}" style="{{s.lost}}">Open the record</a>
+        <button type="button" onClick="{{getLost}}" style="{{s.ghost}}">Spin again</button>
+        <button type="button" onClick="{{close}}" style="{{s.ghost}}" aria-label="Close">Close</button>
+      </div>
+    </div>
+  </sc-if>
+</header>
+</template>
+<script type="text/x-dc" data-dc="SiteHeader" data-props='{"polish":{"editor":"enum","options":["0","1"],"default":"0"},"variant":{"editor":"enum","options":["1","2","3","4","5"],"default":"1"},"dj":{"editor":"enum","options":["0","1"],"default":"0"},"from":{"editor":"enum","options":["0","1"],"default":"1"},"active":{"editor":"enum","options":["home","timeline","guide","trail","love","dj","featured","about","search","extras"],"default":"home"},"$preview":{"width":1440,"height":150}}'>
+const DATA_URL = 'orhh-data.json';
+const THEME_URL = 'media/theme.mp3';
+const THEME_KEY = 'orhh-theme';
+function themeBox() { const w = window; if (!w.__orhhTheme) {
+  const a = new Audio(); a.preload = 'none'; a.src = THEME_URL; const box = { a, subs: new Set(), loading: false };
+  const tell = () => box.subs.forEach(fn => fn());
+  const save = () => { try { sessionStorage.setItem(THEME_KEY, JSON.stringify({ t: a.ended ? 0 : a.currentTime, on: !a.paused && !a.ended })); } catch (e) {} };
+  const ms = () => { try { if (!('mediaSession' in navigator)) return; if (window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: 'Off Road theme', artist: 'Off Road Hip Hop' }); navigator.mediaSession.setActionHandler('play', () => { a.play().catch(() => {}); }); navigator.mediaSession.setActionHandler('pause', () => a.pause()); } catch (e) {} };
+  a.addEventListener('play', () => { ms(); document.querySelectorAll('audio, video').forEach(m => { if (m !== a && !m.paused) m.pause(); }); });
+  document.addEventListener('play', e => { const m = e.target; if (m !== a && m && (m.tagName === 'AUDIO' || m.tagName === 'VIDEO') && !a.paused) a.pause(); }, true);
+  a.addEventListener('waiting', () => { if (!a.paused) { box.loading = true; tell(); } });
+  ['playing', 'canplaythrough'].forEach(ev => a.addEventListener(ev, () => { if (box.loading && (ev === 'playing' || a.paused)) { box.loading = false; tell(); } }));
+  ['play', 'pause', 'ended', 'error'].forEach(ev => a.addEventListener(ev, () => { if (ev !== 'play') box.loading = false; save(); tell(); }));
+  a.addEventListener('timeupdate', save); w.__orhhTheme = box; } return w.__orhhTheme; }
+const DIRS = { 1: 'Windshield', 2: 'FieldGuide', 3: 'TrailKit', 4: 'DriversSeat', 5: 'Territory' };
+const TH = {
+  1: { bg: '#4a3c33', sub: '#3f322a', line: '#6b5a4e', text: '#efe9df', muted: '#ddd3c6', acc: '#d9a35c', accT: '#2a211b', head: "'Archivo', sans-serif" },
+  2: { bg: '#4a4f3c', sub: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#c46a43', accT: '#2b2420', head: "'Barlow Condensed', sans-serif" },
+  3: { bg: '#4d5459', sub: '#41474b', line: '#6d757a', text: '#eeebe5', muted: '#dcd8d1', acc: '#e0a77f', accT: '#141210', head: "'Oswald', sans-serif" },
+  4: { bg: '#5b4a3f', sub: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#e0a96a', accT: '#2a211b', head: "'Big Shoulders Display', sans-serif" },
+  5: { bg: '#5b4a3f', sub: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#d9a35c', accT: '#2a211b', head: "'Rubik', sans-serif" }
+};
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { albums: [], pick: null, menu: false, lostLive: '', th: 0 }; this.recent = []; }
+  shut() { this.setState({ pick: null, lostLive: '' }); setTimeout(() => { const b = document.getElementById('getlost'); if (b) b.focus(); }, 50); }
+  componentWillUnmount() { if (this.thSub) themeBox().subs.delete(this.thSub); document.removeEventListener('keydown', this.onKey); document.removeEventListener('pointerdown', this.onDown); }
+  componentDidMount() {
+    if (String(this.props.variant || '1') === '2' && this.props.from !== '0') { const act = this.props.active || 'home', P = { home: ['Home-2-FieldGuide.dc.html', 'the Archive'], timeline: ['Timeline-2-Stretch.dc.html', 'the Timeline'], guide: ['Guide-2-FieldGuide.dc.html', 'the Field guide'], trail: ['Trail-2-FieldGuide.dc.html', 'the Trail map'], love: ['Love-1-Grounded.dc.html', 'the Love page'], dj: ['DJ-1-Tailgate.dc.html', 'The DJ page'], featured: ['Featured-2-Wild.dc.html', 'the Featured artist page'], about: ['Bio-2-FieldGuide.dc.html', 'the About page'], search: ['Search-2-FieldGuide.dc.html', 'Search'], extras: ['Extras.dc.html', 'Extras'] }[act]; if (P) { try { sessionStorage.setItem('orhh-from', JSON.stringify({ href: P[0], label: P[1] })); } catch (e) {} } }
+    this.thSub = () => this.setState({ th: (this.state.th || 0) + 1 }); themeBox().subs.add(this.thSub); this.thSub();
+    this.onKey = e => { if (e.key !== 'Escape') return; if (this.state.pick) this.shut(); else if (this.state.menu) this.setState({ menu: false }); };
+    this.onDown = e => { if (this.state.pick && !(e.target.closest && (e.target.closest('.lostcard') || e.target.closest('#getlost')))) this.setState({ pick: null, lostLive: '' }); };
+    document.addEventListener('keydown', this.onKey); document.addEventListener('pointerdown', this.onDown);
+    fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [], wait: false }, () => { if (this.pending) { this.pending = false; const b = document.getElementById('getlost'); if (b) b.click(); } })).catch(() => { const w = this.pending; this.pending = false; this.setState({ wait: false, loadFail: true, lostLive: w ? "The records didn't load, so Get Lost can't pick one right now." : '' }); }); }
+  renderVals() {
+    const n = String(this.props.variant || '1'), D = DIRS[n] || DIRS[1], t = TH[n] || TH[1];
+    const act = this.props.active || 'home';
+    const p = r => (r === 'Home' && n === '1') ? 'Main.dc.html' : r + '-' + n + '-' + D + '.dc.html';
+    const f = { home: p('Home'), timeline: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline'), detail: p('Detail'), search: p('Search'), about: p('Bio'), guide: p('Guide'), trail: p('Trail'), love: 'Love-1-Grounded.dc.html', featured: 'Featured-2-Wild.dc.html', extras: 'Extras.dc.html', dj: 'DJ-1-Tailgate.dc.html' };
+    const pol = this.props.polish === '1';
+    const link = (key, label) => ({ label, href: f[key], cur: act === key ? 'page' : 'false',
+      style: { display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0 12px', textDecoration: 'none', fontFamily: t.head, fontWeight: 700, fontSize: '16px', letterSpacing: '.06em', textTransform: 'uppercase', color: act === key ? t.accT : t.text, background: act === key ? t.acc : 'transparent', borderRadius: n === '3' ? '4px' : '0' } });
+    const A = this.state.albums, s = this.state;
+    const btn = { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', minHeight: '44px', padding: '0 16px', border: '2px solid ' + t.acc, background: t.acc, color: t.accT, fontFamily: "'Permanent Marker', cursive", fontSize: '17px', cursor: 'pointer', textDecoration: 'none' };
+    const quiet = x => pol ? { ...x, style: { ...x.style, fontWeight: 500, fontSize: '18px', letterSpacing: 0, textTransform: 'none', padding: '0 10px', color: t.text, background: 'transparent', boxShadow: x.cur === 'page' ? 'inset 0 -3px 0 ' + t.acc : 'none' } } : x;
+    return {
+      f, pol, hasNav2: !pol, tagText: pol ? 'Leaving the mainstream in the dust' : 'Leaving the mainstream in the dust.',
+      nav: [link('home', 'Archive'), link('timeline', 'Timeline'), link('guide', 'Field guide'), link('trail', 'Trail map'), link('love', 'Love')].concat((this.props.dj === '1' || (n === '2' && this.props.dj !== '0')) ? [link('dj', 'The DJ')] : []).concat([link('about', 'About')]).concat(pol ? [link('extras', 'Extras')] : []).map(quiet),
+      nav2: [{ label: 'Off Road Radio', href: 'Extras.dc.html#radio' }, { label: 'Features', href: 'Extras.dc.html#features' }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'Search', href: f.search }],
+      showLost: !!s.pick, pick: s.pick || {}, lostLive: s.lostLive || '',
+      lostHref: f.detail + (s.pick ? '#' + s.pick.id : ''), lostOpen: () => { const id = s.pick && s.pick.id; if (id) { try { localStorage.setItem('orhh-album', id); } catch (e) {} try { window.dispatchEvent(new CustomEvent('orhh-pick', { detail: id })); } catch (e) {} } setTimeout(() => this.setState({ pick: null, lostLive: '' }), 0); },
+      lostLabel: s.wait ? 'Loading…' : 'Get Lost', lostBusy: s.wait ? 'true' : 'false',
+      getLost: () => { if (!A.length) { if (s.loadFail) { this.setState({ lostLive: "The records didn't load, so Get Lost can't pick one right now." }); return; } this.pending = true; this.setState({ wait: true, lostLive: 'Loading the records. Get Lost will pick one in a moment.' }); return; } const C = A.filter(a => !a.eraContext && !a.underReview && a.why !== 'Pop / Commercial'), L = C.length ? C : A; if (!L.length) return; const was = !!s.pick, rnd = x => x[Math.floor(Math.random() * x.length)];
+        const by = {}; L.forEach(a => { (by[a.era] = by[a.era] || []).push(a); }); const fresh = x => x.filter(a => this.recent.indexOf(a.id) < 0 && !(s.pick && a.id === s.pick.id));
+        const eras = Object.keys(by).filter(e => fresh(by[e]).length); const box = eras.length ? fresh(by[rnd(eras)]) : L, p = rnd(box);
+        this.recent = [p.id].concat(this.recent).slice(0, 20);
+        this.setState({ pick: p, lostLive: 'Picked ' + p.title + ' by ' + p.artist + ', ' + p.releaseYear + ', ' + p.era + ' territory.' }); if (!was) setTimeout(() => { const a = document.getElementById('lostopen'); if (a) a.focus(); }, 60); },
+      close: () => this.shut(),
+      ...(() => { const box = themeBox(), a = box.a; let saved = null; try { saved = JSON.parse(sessionStorage.getItem(THEME_KEY) || "null"); } catch (e) {}
+        const err = !!a.error, playing = !a.paused && !a.ended && !err, loading = playing && (box.loading || a.readyState < 3), resume = !playing && !err && ((a.currentTime > 0 && !a.ended) || (a.currentTime === 0 && saved && saved.t > 0));
+        const st = err ? ['Retry theme', 'Retry', "The theme didn't load. Click to try again."] : loading ? ['Loading theme', 'Loading', 'Loading the Off Road theme'] : playing ? ['Pause theme', 'Pause', 'Pause the Off Road theme'] : resume ? ['Resume theme', 'Resume', 'Resume the Off Road theme'] : ['Play the theme', 'Theme', 'Play the Off Road theme (1:12)'];
+        return { thPlaying: playing, thIdle: !playing, thText: st[0], thShort: st[1], thTitle: st[2],
+          toggleTheme: () => { if (playing) { a.pause(); return; } if (err) { a.load(); } let saved = null; try { saved = JSON.parse(sessionStorage.getItem(THEME_KEY) || "null"); } catch (e) {} if (a.currentTime === 0 && saved && saved.t > 0 && !a.ended) { const go = () => { try { a.currentTime = saved.t; } catch (e) {} }; if (a.readyState >= 1) go(); else a.addEventListener("loadedmetadata", go, { once: true }); } if (a.ended) a.currentTime = 0; box.loading = a.readyState < 3; a.play().catch(() => { box.loading = false; box.subs.forEach(fn => fn()); }); } }; })(),
+      hasTheme: n === "2",
+      navCls: s.menu ? 'hnav open' : 'hnav', menuOpen: s.menu ? 'true' : 'false', menuText: s.menu ? 'Close menu' : 'Menu', toggleMenu: () => this.setState({ menu: !s.menu }),
+      s: {
+        root: { position: 'relative', background: t.bg, color: t.text, borderBottom: '1px solid ' + t.line, fontFamily: t.head, zIndex: 20 },
+        logo: { height: '64px', width: 'auto', display: 'block' },
+        tag: { fontFamily: "'Permanent Marker', cursive", fontSize: '16px', color: t.muted, maxWidth: '190px', lineHeight: 1.2 },
+        sub: { background: t.sub, borderTop: '1px solid ' + t.line },
+        small: { display: 'flex', alignItems: 'center', minHeight: '36px', color: t.muted, textDecoration: 'none', fontFamily: "'IBM Plex Mono', monospace", fontSize: '12px', letterSpacing: '.1em', textTransform: 'uppercase' },
+        lost: btn,
+        theme: { display: 'inline-flex', alignItems: 'center', gap: '8px', minHeight: '44px', padding: '0 14px', border: '2px solid ' + t.line, background: 'transparent', color: t.text, fontFamily: t.head, fontWeight: 600, fontSize: '16px', letterSpacing: '.04em', cursor: 'pointer', whiteSpace: 'nowrap' },
+        menu: { alignItems: 'center', minHeight: '44px', padding: '0 14px', border: '2px solid ' + t.line, background: 'transparent', color: t.text, fontFamily: t.head, fontWeight: 600, fontSize: '18px', cursor: 'pointer' },
+        search: { display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: '44px', height: '44px', color: t.text, textDecoration: 'none' },
+        ghost: { ...btn, background: 'transparent', color: t.text, borderColor: t.line },
+        brush: { fontFamily: "'Permanent Marker', cursive", fontSize: '22px', color: t.acc },
+        lostCard: { position: 'absolute', right: '24px', top: '100%', marginTop: '8px', width: '380px', maxWidth: 'calc(100% - 48px)', boxSizing: 'border-box', background: t.bg, color: t.text, border: '2px solid ' + t.acc, padding: '16px', display: 'flex', flexDirection: 'column', gap: '12px', boxShadow: '0 12px 30px rgba(0,0,0,.45)' }
+      }
+    };
+  }
+}
+</script>
+<template data-dc="SiteFooter">
+<footer style="{{s.root}}">
+  <div style="max-width: 1360px; margin: 0 auto; padding: 36px 24px 28px; display: flex; flex-direction: column; gap: 28px">
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start">
+      <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px">
+        <img src="media/logo.png" alt="Off Road Hip Hop" style="width: 150px; height: auto; display: block">
+      </div>
+      <dl style="flex: 3 1 640px; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px">
+        <div><dt style="{{s.term}}">boom bap</dt><dd style="{{s.def}}">The sound of the drums. Boom is the kick, bap is the snare. Everything else is built on top.</dd></div>
+        <div><dt style="{{s.term}}">old school</dt><dd style="{{s.def}}">Made the long way, by hand, with skill nobody could fake. The ground the rest of us still walk on.</dd></div>
+        <div><dt style="{{s.term}}">off road</dt><dd style="{{s.def}}">Leaving the paved route on purpose. Fewer people out here, better views, and every turn is somebody's own.</dd></div>
+      </dl>
+    </div>
+    <div style="{{s.bar}}">
+      <span>{{barText}}</span>
+      <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 4px 18px">
+        <sc-for list="{{links}}" as="l" hint-placeholder-count="6"><a href="{{l.href}}" style="{{s.link}}" aria-current="{{l.cur}}">{{l.label}}</a></sc-for>
+      </nav>
+    </div>
+  </div>
+</footer>
+</template>
+<script type="text/x-dc" data-dc="SiteFooter" data-props='{"polish":{"editor":"enum","options":["0","1"],"default":"0"},"variant":{"editor":"enum","options":["1","2","3","4","5"],"default":"1"},"$preview":{"width":1440,"height":300}}'>
+const DIRS = { 1: 'Windshield', 2: 'FieldGuide', 3: 'TrailKit', 4: 'DriversSeat', 5: 'Territory' };
+const TH = {
+  1: { bg: '#4a3c33', line: '#6b5a4e', text: '#efe9df', muted: '#ddd3c6', acc: '#e6b878', head: "'Archivo', sans-serif" },
+  2: { bg: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#c46a43', head: "'Barlow Condensed', sans-serif" },
+  3: { bg: '#41474b', line: '#6d757a', text: '#eeebe5', muted: '#dcd8d1', acc: '#e0a77f', head: "'Oswald', sans-serif" },
+  4: { bg: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#e0a96a', head: "'Big Shoulders Display', sans-serif" },
+  5: { bg: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#e6b878', head: "'Rubik', sans-serif" }
+};
+class Component extends DCLogic {
+  renderVals() {
+    const n = String(this.props.variant || '1'), D = DIRS[n] || DIRS[1], t = TH[n] || TH[1];
+    const p = r => (r === 'Home' && n === '1') ? 'Main.dc.html' : r + '-' + n + '-' + D + '.dc.html';
+    const pol = this.props.polish === '1';
+    return {
+      barText: 'Off Road Hip Hop · Leaving the mainstream in the dust · Built by hand' + (pol ? '' : '.'),
+      links: (pol ? [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Love', href: 'Love-1-Grounded.dc.html' }, { label: 'The DJ', href: 'DJ-1-Tailgate.dc.html' }, { label: 'About', href: p('Bio') }, { label: 'Extras', href: 'Extras.dc.html' }, { label: 'Search', href: p('Search') }] : [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'About', href: p('Bio') }]).map(l => { let cur = 'false'; try { cur = decodeURIComponent(location.pathname).split('/').pop() === l.href ? 'page' : 'false'; } catch (e) {} return { ...l, cur }; }),
+      s: {
+        root: { background: t.bg, color: t.text, borderTop: '1px solid ' + t.line, fontFamily: t.head },
+        term: { fontFamily: "'Permanent Marker', cursive", fontSize: '22px', color: t.acc, margin: '0 0 6px' },
+        def: { margin: 0, fontFamily: "'Archivo', sans-serif", fontSize: '15px', lineHeight: 1.55, color: t.muted },
+        bar: { display: 'flex', flexWrap: 'wrap', gap: '12px 24px', justifyContent: 'space-between', alignItems: 'center', borderTop: '1px solid ' + t.line, paddingTop: '18px', fontFamily: "'IBM Plex Mono', monospace", fontSize: '13px', color: t.muted },
+        link: { color: t.text, textDecoration: 'underline', textUnderlineOffset: '3px', minHeight: '44px', display: 'inline-flex', alignItems: 'center' }
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
