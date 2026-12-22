@@ -1,8 +1,8 @@
 # Off Road Hip Hop
 
-An archive of boom bap Christian hip hop albums.
+An archive of boom bap Christian hip hop albums, live at https://offroadhiphop.com.
 
-This folder is the whole website: static files with no build step. Cloudflare Pages serves it as-is.
+This folder is the whole website: static files with no build step. Cloudflare serves it as-is.
 
 - `index.html` (the Archive) and the other `*.dc.html` pages, run by `orhh-dc.js`
 - `orhh-data.json`: album and artist data; `dj-page.json`: the DJ page
