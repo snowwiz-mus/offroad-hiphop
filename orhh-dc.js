@@ -79,11 +79,12 @@
     for (var i = 0; i < nodes.length; i++) { var f = compileNode(nodes[i], svg); if (f) fns.push(f); }
     return function (scope) {
       var out = [];
-      for (var i = 0; i < fns.length; i++) { var r = fns[i](scope, i); if (Array.isArray(r)) out.push.apply(out, r); else if (r != null && r !== '') out.push(r); }
+      for (var i = 0; i < fns.length; i++) { var r = fns[i](scope, i); out.push(r == null || r === '' ? null : r); } // null holds the slot, so siblings keep their place
       return out;
     };
   }
-  function keyed(list, prefix) { return list.map(function (c, i) { return (c && typeof c === 'object' && c.key == null) ? React.cloneElement(c, { key: prefix + i }) : c; }); }
+  // every sc-if, sc-for and loop item gets its own Fragment, so keys inside it can never clash with keys outside it
+  function frag(key, list) { return h.apply(null, [React.Fragment, key == null ? null : { key: key }].concat(list)); }
   function compileNode(n, svg) {
     if (n.nodeType === 3) {
       var t = n.nodeValue; if (t.indexOf('{{') < 0) return function () { return t; };
@@ -94,7 +95,7 @@
     var tag = n.localName, inSvg = svg || tag === 'svg';
     if (tag === 'sc-if') {
       var cond = whole(n.getAttribute('value') || '') || '', kids = compileChildren(n.childNodes, svg);
-      return function (scope, i) { return lookup(cond, scope) ? keyed(kids(scope), 'if' + i + '_') : null; };
+      return function (scope, i) { return lookup(cond, scope) ? frag('if' + i, kids(scope)) : null; };
     }
     if (tag === 'sc-for') {
       var lp = whole(n.getAttribute('list') || '') || '', as = n.getAttribute('as') || 'item', body = compileChildren(n.childNodes, svg);
@@ -104,9 +105,9 @@
         for (var k = 0; k < list.length; k++) {
           var s = Object.create(scope); s[as] = list[k]; s.$index = k;
           var it = list[k], key = (it && typeof it === 'object' && (it.id != null ? it.id : it.key != null ? it.key : null));
-          out.push(h(React.Fragment, { key: 'f' + i + '_' + (key != null ? key + '_' + k : k) }, keyed(body(s), 'c')));
+          out.push(frag(key != null ? key + '_' + k : k, body(s)));
         }
-        return out;
+        return frag('for' + i, out);
       };
     }
     if (tag === 'dc-import') {
@@ -156,7 +157,7 @@
       var vals = this.renderVals() || {}, scope = Object.create(this.props || {});
       for (var k in vals) scope[k] = vals[k];
       var out = this.constructor.__tpl(scope);
-      return out.length === 1 ? out[0] : h(React.Fragment, null, keyed(out, 'r'));
+      return out.length === 1 ? out[0] : frag(null, out);
     }
   }
   window.DCLogic = DCLogic;
