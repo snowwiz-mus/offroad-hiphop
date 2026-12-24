@@ -33,6 +33,7 @@ body{margin:0;background:#2b2420}
 .lay .mono{display:block;color:#ddd8ca}
 .tog{margin-top:18px;min-height:44px;padding:0 16px;border:2px solid #c46a43;background:#c46a43;color:#1a1512;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;cursor:pointer}
 .spin{margin:18px 0 0 10px;min-height:44px;padding:0 14px;border:2px solid #6a6e58;background:transparent;color:#dbd4c9;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;cursor:pointer}.spin:hover{border-color:#e0a77f}.spin:focus-visible{outline:3px solid #e0a77f;outline-offset:2px}
+.hear{display:inline-flex;align-items:center;vertical-align:top;box-sizing:border-box;margin:18px 0 0 10px;min-height:44px;padding:0 14px;border:2px solid #dbd4c9;background:#dbd4c9;color:#2b2420;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;text-decoration:none}.hear:hover{background:#e0a77f;border-color:#e0a77f;color:#1a1512}.hear:focus-visible{outline:3px solid #e0a77f;outline-offset:2px}
 .tog:hover{background:#e0a77f;border-color:#e0a77f}
 .stage{--s:366px;--g:122px;--t:18px;position:relative;height:740px}
 .stage.shut{--g:19px}
@@ -160,7 +161,7 @@ body{margin:0;background:#2b2420}
             <li><button type="button" class="{{l.cls}}" style="{{l.vars}}" onClick="{{l.open}}" onMouseEnter="{{l.over}}" onMouseLeave="{{out}}" onFocus="{{l.over}}" onBlur="{{out}}"><span class="num" aria-hidden="true">{{l.n}}</span><span><b>{{l.name}}</b><span class="mono">{{l.sub}}</span></span><span aria-hidden="true">→</span></button></li>
           </sc-for>
         </ol>
-        <button type="button" class="tog" onClick="{{toggle}}">{{togText}}</button><button type="button" class="spin" onClick="{{spin}}">{{spinText}}</button>
+        <button type="button" class="tog" onClick="{{toggle}}">{{togText}}</button><button type="button" class="spin" onClick="{{spin}}">{{spinText}}</button><sc-if value="{{hasHear}}"><a class="hear" href="{{hearHref}}" target="_blank" rel="noopener noreferrer" aria-label="{{hearLabel}}">Listen ↗</a></sc-if>
       </div>
       <div class="{{stageCls}}" aria-hidden="true">
         <div class="stack">
@@ -236,7 +237,7 @@ class Component extends DCLogic {
     if (a.id) try { sessionStorage.setItem('orhh-from', JSON.stringify({ href: 'Classics.dc.html#' + a.id, label: 'the dig' })); } catch (e) {}
     const more = s.digs.filter(x => x.id !== d.id).map(x => { const r = card(x.id); return r && { ...r, title: x.title || r.title, artist: x.name, href: '#' + r.id }; }).filter(Boolean);
     return { d, a, era, sl, go, hov, on, title, more, hasMore: more.length > 0, hasBefore: !!(d.crew.before || []).length, hasAfter: !!(d.crew.after || []).length, afterHead: d.crew.afterHead || 'After it', hasRiders: !!(d.boards.riders || []).length,
-      hasRoll: !!d.crew.roll, roll: Object.keys(roll).sort((x, y) => x.localeCompare(y)).map(n => ({ name: n, songs: roll[n].join(', ') })), hole: true, mcls: 'mdisc' + (s.still ? ' still' : ''), spin: () => this.setState({ still: !s.still }), spinText: s.still ? 'Spin the disc' : 'Stop the disc',
+      hasRoll: !!d.crew.roll, roll: Object.keys(roll).sort((x, y) => x.localeCompare(y)).map(n => ({ name: n, songs: roll[n].join(', ') })), hole: true, mcls: 'mdisc' + (s.still ? ' still' : ''), spin: () => this.setState({ still: !s.still }), hasHear: !!d.listen, hearHref: d.listen || undefined, hearLabel: 'Listen to ' + title + (/spotify/.test(d.listen || '') ? ' on Spotify' : /youtu/.test(d.listen || '') ? ' on YouTube' : '') + ' (opens in a new tab)', spinText: s.still ? 'Spin the disc' : 'Stop the disc',
       ground: GROUND[ek] ? 'media/' + GROUND[ek] : undefined, mark: MARK[ek] ? 'media/' + MARK[ek] : undefined, markAlt: (a.era || '') + ' mark', moreSame: year.length > 10 ? (year.length - 10) + ' more from ' + a.releaseYear + ' in the archive.' : '', cover: a.cover || undefined, eyebrow: a.id ? 'Landmark record · ' + a.era + ' territory' : s.fail ? "The dig didn't load. Try again in a minute." : 'Loading the dig…',
       recLine: a.id ? title + ' · ' + d.name + ' · ' + a.releaseYear : '', intro: d.intro || '', recHref: 'Detail-2-FieldGuide.dc.html#' + (a.id || ''), foot: a.label ? a.label + ' · ' + a.releaseYear : '',
       out: () => this.setState({ hot: null }), stageCls: 'stage' + (s.shut ? ' shut' : '') + (s.still ? ' still' : ''), toggle: () => this.setState({ shut: !s.shut }), togText: s.shut ? 'Dig it up' : 'Put it back together',
