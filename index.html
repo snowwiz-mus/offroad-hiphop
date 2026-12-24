@@ -26,7 +26,7 @@ html,body{overflow-x:hidden;max-width:100%}
 .hmenu{display:none}
 .thsh{display:none}
 @media (max-width:359px){.thbtn{padding:0 8px!important;gap:6px!important}#getlost{padding:0 10px!important}.thsh{display:inline}.thtx{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
-@media (min-width:701px) and (max-width:1100px){.thbtn{width:44px;padding:0!important;justify-content:center}.thtx{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+@media (min-width:701px) and (max-width:1340px){.thbtn{width:44px;padding:0!important;justify-content:center}.thtx{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 @media (max-width:700px){.hmenu{display:inline-flex!important}.hnav{width:100%}.hnav .hl{display:none!important}.hnav.open .hl{display:flex!important}.hnav.open .hl.hs{display:inline-flex!important}}
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
@@ -171,7 +171,7 @@ class Component extends DCLogic {
   </sc-if>
 </header>
 </template>
-<script type="text/x-dc" data-dc="SiteHeader" data-props='{"polish":{"editor":"enum","options":["0","1"],"default":"0"},"variant":{"editor":"enum","options":["1","2","3","4","5"],"default":"1"},"dj":{"editor":"enum","options":["0","1"],"default":"0"},"from":{"editor":"enum","options":["0","1"],"default":"1"},"active":{"editor":"enum","options":["home","timeline","guide","trail","love","dj","featured","about","search","extras"],"default":"home"},"$preview":{"width":1440,"height":150}}'>
+<script type="text/x-dc" data-dc="SiteHeader" data-props='{"polish":{"editor":"enum","options":["0","1"],"default":"0"},"variant":{"editor":"enum","options":["1","2","3","4","5"],"default":"1"},"dj":{"editor":"enum","options":["0","1"],"default":"0"},"from":{"editor":"enum","options":["0","1"],"default":"1"},"active":{"editor":"enum","options":["home","timeline","classics","guide","trail","love","dj","featured","about","search","extras"],"default":"home"},"$preview":{"width":1440,"height":150}}'>
 const DATA_URL = 'orhh-data.json';
 const THEME_URL = 'media/theme.mp3';
 const THEME_KEY = 'orhh-theme';
@@ -209,7 +209,7 @@ class Component extends DCLogic {
     const n = String(this.props.variant || '1'), D = DIRS[n] || DIRS[1], t = TH[n] || TH[1];
     const act = this.props.active || 'home';
     const p = r => (r === 'Home' && n === '1') ? 'Main.dc.html' : r + '-' + n + '-' + D + '.dc.html';
-    const f = { home: p('Home'), timeline: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline'), detail: p('Detail'), search: p('Search'), about: p('Bio'), guide: p('Guide'), trail: p('Trail'), love: 'Love-1-Grounded.dc.html', featured: 'Featured-2-Wild.dc.html', extras: 'Extras.dc.html', dj: 'DJ-1-Tailgate.dc.html' };
+    const f = { home: p('Home'), timeline: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline'), detail: p('Detail'), search: p('Search'), about: p('Bio'), guide: p('Guide'), trail: p('Trail'), love: 'Love-1-Grounded.dc.html', featured: 'Featured-2-Wild.dc.html', extras: 'Extras.dc.html', dj: 'DJ-1-Tailgate.dc.html', classics: 'Classics.dc.html' };
     const pol = this.props.polish === '1';
     const link = (key, label) => ({ label, href: f[key], cur: act === key ? 'page' : 'false',
       style: { display: 'flex', alignItems: 'center', minHeight: '44px', padding: '0 12px', textDecoration: 'none', fontFamily: t.head, fontWeight: 700, fontSize: '16px', letterSpacing: '.06em', textTransform: 'uppercase', color: act === key ? t.accT : t.text, background: act === key ? t.acc : 'transparent', borderRadius: n === '3' ? '4px' : '0' } });
@@ -218,7 +218,7 @@ class Component extends DCLogic {
     const quiet = x => pol ? { ...x, style: { ...x.style, fontWeight: 500, fontSize: '18px', letterSpacing: 0, textTransform: 'none', padding: '0 10px', color: t.text, background: 'transparent', boxShadow: x.cur === 'page' ? 'inset 0 -3px 0 ' + t.acc : 'none' } } : x;
     return {
       f, pol, hasNav2: !pol, tagText: pol ? 'Leaving the mainstream in the dust' : 'Leaving the mainstream in the dust.',
-      nav: [link('home', 'Archive'), link('timeline', 'Timeline'), link('guide', 'Field guide'), link('trail', 'Trail map'), link('love', 'Love')].concat((this.props.dj === '1' || (n === '2' && this.props.dj !== '0')) ? [link('dj', 'The DJ')] : []).concat([link('about', 'About')]).concat(pol ? [link('extras', 'Extras')] : []).map(quiet),
+      nav: [link('home', 'Archive'), link('timeline', 'Timeline'), link('classics', 'Classics'), link('guide', 'Field guide'), link('trail', 'Trail map'), link('love', 'Love')].concat((this.props.dj === '1' || (n === '2' && this.props.dj !== '0')) ? [link('dj', 'The DJ')] : []).concat([link('about', 'About')]).concat(pol ? [link('extras', 'Extras')] : []).map(quiet),
       nav2: [{ label: 'Off Road Radio', href: 'Extras.dc.html#radio' }, { label: 'Features', href: 'Extras.dc.html#features' }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'Search', href: f.search }],
       showLost: !!s.pick, pick: s.pick || {}, lostLive: s.lostLive || '',
       lostHref: f.detail + (s.pick ? '#' + s.pick.id : ''), lostOpen: () => { const id = s.pick && s.pick.id; if (id) { try { localStorage.setItem('orhh-album', id); } catch (e) {} try { window.dispatchEvent(new CustomEvent('orhh-pick', { detail: id })); } catch (e) {} } setTimeout(() => this.setState({ pick: null, lostLive: '' }), 0); },
@@ -384,7 +384,7 @@ class Component extends DCLogic {
     const pol = this.props.polish === '1';
     return {
       barText: 'Off Road Hip Hop · Leaving the mainstream in the dust · Built by hand' + (pol ? '' : '.'),
-      links: (pol ? [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Love', href: 'Love-1-Grounded.dc.html' }, { label: 'The DJ', href: 'DJ-1-Tailgate.dc.html' }, { label: 'About', href: p('Bio') }, { label: 'Extras', href: 'Extras.dc.html' }, { label: 'Search', href: p('Search') }] : [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'About', href: p('Bio') }]).map(l => { let cur = 'false'; try { cur = decodeURIComponent(location.pathname).split('/').pop() === l.href ? 'page' : 'false'; } catch (e) {} return { ...l, cur }; }),
+      links: (pol ? [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Love', href: 'Love-1-Grounded.dc.html' }, { label: 'The DJ', href: 'DJ-1-Tailgate.dc.html' }, { label: 'Classics', href: 'Classics.dc.html' }, { label: 'About', href: p('Bio') }, { label: 'Extras', href: 'Extras.dc.html' }, { label: 'Search', href: p('Search') }] : [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'About', href: p('Bio') }]).map(l => { let cur = 'false'; try { cur = decodeURIComponent(location.pathname).split('/').pop() === l.href ? 'page' : 'false'; } catch (e) {} return { ...l, cur }; }),
       s: {
         root: { background: t.bg, color: t.text, borderTop: '1px solid ' + t.line, fontFamily: t.head },
         term: { fontFamily: "'Permanent Marker', cursive", fontSize: '22px', color: t.acc, margin: '0 0 6px' },
