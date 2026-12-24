@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Off Road Hip Hop · Album detail</title>
+<meta name="description" content="Tracklist, credits, features and listening links for an album in the Off Road Hip Hop archive.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Off Road Hip Hop">
+<meta property="og:title" content="Off Road Hip Hop · Album record">
+<meta property="og:description" content="Tracklist, credits, features and listening links for an album in the Off Road Hip Hop archive.">
+<meta property="og:image" content="https://offroadhiphop.com/media/logo.png">
 <link rel="icon" href="media/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
@@ -12,7 +18,7 @@ body{margin:0;background:#c9c7ad}
 a{color:#2b2420;text-decoration-color:#8a3f22}a:hover{color:#8a3f22}
 @keyframes dpspin{to{transform:rotate(360deg)}}
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;border:2px solid #2b2420;background:#dbd4c9;color:#2b2420;font-family:'Barlow Condensed',sans-serif;font-weight: 600;font-size:18px;cursor:pointer;text-decoration:none}
-.b:hover{background:#c46a43}
+.b:hover{background:#c46a43;color:#1a1512}
 .h{margin:0 0 6px;font-family:'Barlow Condensed',sans-serif;font-weight: 500;font-size:20px;color:#5b4a3f;border-bottom:2px solid #2b2420;padding-bottom:2px}
 .tr{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:4px 0;border-bottom:1px solid #c5bbaf;font-size:16px}
 .who{display:block;font-size:14px;color:#5b4a3f;line-height:1.4}.who a{color:#2b2420}.who a:hover{color:#8a3f22}
@@ -52,7 +58,7 @@ a{color:#2b2420;text-decoration-color:#8a3f22}a:hover{color:#8a3f22}
           <div class="dmark" aria-hidden="true" style="height: 120px; display: flex; justify-content: center; align-items: center"><img class="dmimg" src="{{markSrc}}" alt=""></div>
         </div>
         <div style="flex: 999 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-          <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #5b4a3f">Specimen {{no}} · {{a.era}} territory<sc-if value="{{a.why}}" hint-placeholder-val="{{ true }}"> · <span title="Why it is here" style="background: #2b2420; color: #dbd4c9; padding: 0 4px">{{a.why}}</span></sc-if><sc-if value="{{hasDig}}" hint-placeholder-val="{{ false }}"> · <a href="{{digHref}}" title="See this landmark record taken apart" style="background: #c46a43; color: #2b2420; padding: 0 4px">Landmark: see the dig</a></sc-if><sc-if value="{{plainMark}}" hint-placeholder-val="{{ true }}"> · <span title="A landmark record" style="background: #c46a43; color: #2b2420; padding: 0 4px">Landmark</span></sc-if></span><span style="display: flex; gap: 6px"><button type="button" class="b" onClick="{{prev}}" aria-label="Previous record"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M11 1.5v11L2 7z" fill="currentColor"></path></svg></button><button type="button" class="b" onClick="{{next}}" aria-label="Next record"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11L12 7z" fill="currentColor"></path></svg></button><a class="b" href="{{closeHref}}" aria-label="{{closeLabel}}" title="{{closeLabel}}">Close</a></span></div>
+          <div style="display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #5b4a3f">Specimen {{no}} · {{a.era}} territory<sc-if value="{{a.why}}" hint-placeholder-val="{{ true }}"> · <span title="Why it is here" style="background: #2b2420; color: #dbd4c9; padding: 0 4px">{{a.why}}</span></sc-if><sc-if value="{{hasDig}}" hint-placeholder-val="{{ false }}"> · <a href="{{digHref}}" title="See this landmark record taken apart" style="background: #c46a43; color: #1a1512; padding: 0 4px">Landmark: see the dig</a></sc-if><sc-if value="{{plainMark}}" hint-placeholder-val="{{ true }}"> · <span title="A landmark record" style="background: #c46a43; color: #1a1512; padding: 0 4px">Landmark</span></sc-if></span><span style="display: flex; gap: 6px"><button type="button" class="b" onClick="{{prev}}" aria-label="Previous record"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M11 1.5v11L2 7z" fill="currentColor"></path></svg></button><button type="button" class="b" onClick="{{next}}" aria-label="Next record"><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11L12 7z" fill="currentColor"></path></svg></button><a class="b" href="{{closeHref}}" aria-label="{{closeLabel}}" title="{{closeLabel}}">Close</a></span></div>
           <h2 id="dt2" style="margin: 0; font-family: 'Barlow Condensed', sans-serif; font-size: clamp(32px, 4.6vw, 64px); line-height: .9; text-transform: uppercase; overflow-wrap: anywhere; hyphens: auto">{{a.title}}</h2>
           <span style="font-size: 24px">{{a.artist}} · {{yearText}}{{labelText}}</span>
           <sc-if value="{{hasSeries}}" hint-placeholder-val="{{ false }}"><nav class="ser" aria-label="{{seriesName}} series"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5b4a3f; margin-right: 6px">{{seriesName}} series · {{seriesLabel}}</span><sc-for list="{{seriesItems}}" as="v" hint-placeholder-count="5"><button type="button" class="{{v.cls}}" onClick="{{v.go}}" title="{{v.title}}" aria-current="{{v.cur}}">{{v.n}}</button></sc-for></nav></sc-if>
@@ -183,7 +189,7 @@ function themeBox() { const w = window; if (!w.__orhhTheme) {
 const DIRS = { 1: 'Windshield', 2: 'FieldGuide', 3: 'TrailKit', 4: 'DriversSeat', 5: 'Territory' };
 const TH = {
   1: { bg: '#4a3c33', sub: '#3f322a', line: '#6b5a4e', text: '#efe9df', muted: '#ddd3c6', acc: '#d9a35c', accT: '#2a211b', head: "'Archivo', sans-serif" },
-  2: { bg: '#4a4f3c', sub: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#c46a43', accT: '#2b2420', head: "'Barlow Condensed', sans-serif" },
+  2: { bg: '#4a4f3c', sub: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#c46a43', accT: '#1a1512', head: "'Barlow Condensed', sans-serif" },
   3: { bg: '#4d5459', sub: '#41474b', line: '#6d757a', text: '#eeebe5', muted: '#dcd8d1', acc: '#e0a77f', accT: '#141210', head: "'Oswald', sans-serif" },
   4: { bg: '#5b4a3f', sub: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#e0a96a', accT: '#2a211b', head: "'Big Shoulders Display', sans-serif" },
   5: { bg: '#5b4a3f', sub: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#d9a35c', accT: '#2a211b', head: "'Rubik', sans-serif" }
@@ -212,7 +218,7 @@ class Component extends DCLogic {
     const quiet = x => pol ? { ...x, style: { ...x.style, fontWeight: 500, fontSize: '18px', letterSpacing: 0, textTransform: 'none', padding: '0 10px', color: t.text, background: 'transparent', boxShadow: x.cur === 'page' ? 'inset 0 -3px 0 ' + t.acc : 'none' } } : x;
     return {
       f, pol, hasNav2: !pol, tagText: pol ? 'Leaving the mainstream in the dust' : 'Leaving the mainstream in the dust.',
-      nav: [link('home', 'Archive'), link('timeline', 'Timeline'), link('guide', 'Field guide'), link('trail', 'Trail map'), link('love', 'Love')].concat((this.props.dj === '1' || (n === '2' && this.props.dj !== '0')) ? [link('dj', 'The DJ')] : []).concat([link('classics', 'Classics'), link('about', 'About')]).concat(pol ? [link('extras', 'Extras')] : []).map(quiet),
+      nav: [link('home', 'Archive'), link('timeline', 'Timeline'), link('guide', 'Field guide'), link('trail', 'Trail map'), link('love', 'Love')].concat((this.props.dj === '1' || (n === '2' && this.props.dj !== '0')) ? [link('dj', 'The DJ')] : []).concat([link('classics', 'The Dig'), link('about', 'About')]).concat(pol ? [link('extras', 'Extras')] : []).map(quiet),
       nav2: [{ label: 'Off Road Radio', href: 'Extras.dc.html#radio' }, { label: 'Features', href: 'Extras.dc.html#features' }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'Search', href: f.search }],
       showLost: !!s.pick, pick: s.pick || {}, lostLive: s.lostLive || '',
       lostHref: f.detail + (s.pick ? '#' + s.pick.id : ''), lostOpen: () => { const id = s.pick && s.pick.id; if (id) { try { localStorage.setItem('orhh-album', id); } catch (e) {} try { window.dispatchEvent(new CustomEvent('orhh-pick', { detail: id })); } catch (e) {} } setTimeout(() => this.setState({ pick: null, lostLive: '' }), 0); },
@@ -339,7 +345,7 @@ class Component extends DCLogic {
 const DIRS = { 1: 'Windshield', 2: 'FieldGuide', 3: 'TrailKit', 4: 'DriversSeat', 5: 'Territory' };
 const TH = {
   1: { bg: '#4a3c33', line: '#6b5a4e', text: '#efe9df', muted: '#ddd3c6', acc: '#e6b878', head: "'Archivo', sans-serif" },
-  2: { bg: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#c46a43', head: "'Barlow Condensed', sans-serif" },
+  2: { bg: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#e0a77f', head: "'Barlow Condensed', sans-serif" },
   3: { bg: '#41474b', line: '#6d757a', text: '#eeebe5', muted: '#dcd8d1', acc: '#e0a77f', head: "'Oswald', sans-serif" },
   4: { bg: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#e0a96a', head: "'Big Shoulders Display', sans-serif" },
   5: { bg: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#e6b878', head: "'Rubik', sans-serif" }
@@ -351,7 +357,7 @@ class Component extends DCLogic {
     const pol = this.props.polish === '1';
     return {
       barText: 'Off Road Hip Hop · Leaving the mainstream in the dust · Built by hand' + (pol ? '' : '.'),
-      links: (pol ? [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Love', href: 'Love-1-Grounded.dc.html' }, { label: 'The DJ', href: 'DJ-1-Tailgate.dc.html' }, { label: 'Classics', href: 'Classics.dc.html' }, { label: 'About', href: p('Bio') }, { label: 'Extras', href: 'Extras.dc.html' }, { label: 'Search', href: p('Search') }] : [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'About', href: p('Bio') }]).map(l => { let cur = 'false'; try { cur = decodeURIComponent(location.pathname).split('/').pop() === l.href ? 'page' : 'false'; } catch (e) {} return { ...l, cur }; }),
+      links: (pol ? [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Love', href: 'Love-1-Grounded.dc.html' }, { label: 'The DJ', href: 'DJ-1-Tailgate.dc.html' }, { label: 'The Dig', href: 'Classics.dc.html' }, { label: 'About', href: p('Bio') }, { label: 'Extras', href: 'Extras.dc.html' }, { label: 'Search', href: p('Search') }] : [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'About', href: p('Bio') }]).map(l => { let cur = 'false'; try { cur = decodeURIComponent(location.pathname).split('/').pop() === l.href ? 'page' : 'false'; } catch (e) {} return { ...l, cur }; }),
       s: {
         root: { background: t.bg, color: t.text, borderTop: '1px solid ' + t.line, fontFamily: t.head },
         term: { fontFamily: "'Permanent Marker', cursive", fontSize: '22px', color: t.acc, margin: '0 0 6px' },

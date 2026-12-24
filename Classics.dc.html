@@ -7,7 +7,7 @@
 <meta name="description" content="Landmark Christian hip hop albums taken apart layer by layer: the disc, the crew, the boards, the trail and the bedrock.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Off Road Hip Hop">
-<meta property="og:title" content="The Anatomy of a Classic">
+<meta property="og:title" content="The Dig: The Anatomy of a Classic">
 <meta property="og:description" content="Landmark Christian hip hop albums taken apart layer by layer: the disc, the crew, the boards, the trail and the bedrock.">
 <meta property="og:image" content="https://offroadhiphop.com/media/logo.png">
 <link rel="icon" href="media/logo.png">
@@ -46,7 +46,6 @@ body{margin:0;background:#2b2420}
 .sl.disc .top{border-radius:50%;border:3px solid #141210;background:#141210}
 .sl.disc .top img{transform:scale(1.005)}
 .sl.disc .sS,.sl.disc .sW{display:none}
-.sl.case{--s:300px}
 .hole{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;background:#2f3226;border:7px solid #c5bbaf}
 .tag{position:absolute;left:calc(44% + var(--s) * .72);top:calc(50% - var(--k) * var(--g) * .848 + 8px);display:flex;align-items:center;gap:10px;white-space:nowrap;color:#ddd8ca;pointer-events:none;transition:top .8s cubic-bezier(.2,.8,.2,1),opacity .3s}
 .tag i{display:block;width:34px;height:2px;background:#c46a43}
@@ -109,7 +108,7 @@ body{margin:0;background:#2b2420}
 .src{margin-top:26px!important;font-size:14px;color:#5b4a3f}.src a{display:inline-block;padding:6px 0;color:#2b2420;text-decoration-color:#8a3f22;margin-right:12px;white-space:nowrap}
 .df{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:0 24px 24px}
 @media (max-width:1180px){.stage{--s:270px;--g:90px;height:600px}.stack{left:40%}.tag{left:calc(40% + var(--s) * .72)}.tag i{width:18px}}
-@media (max-width:1180px){.sl.case{--s:226px}}
+
 @media (max-width:860px){
 .shelf>div{padding:20px 16px 28px}.shelf .recs{grid-template-columns:repeat(2,minmax(0,1fr))}
 .anin{grid-template-columns:minmax(0,1fr);padding:24px 16px;gap:0}
@@ -125,7 +124,6 @@ body{margin:0;background:#2b2420}
 .seg{font-size:0;height:34px}.seg.on{font-size:15px}.anft{padding:0 16px 24px}
 .recs{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-.mdisc.sq{border-radius:0}
 .mdisc{display:none;width:190px;height:190px;border-radius:50%;margin:6px auto -52px}
 @media (prefers-reduced-motion:reduce){.sl,.tag{transition:none!important}}
 </style>
@@ -226,7 +224,7 @@ class Component extends DCLogic {
     const card = x => { const r = typeof x === 'string' ? s.albums.find(y => y.id === x) : x; return r ? { id: r.id, title: r.title, artist: r.artist, year: r.releaseYear, cover: r.cover, nc: !r.cover, lm: !!r.landmark, cls: r.id === a.id ? 'rc me' : 'rc', href: 'Detail-2-FieldGuide.dc.html#' + r.id } : null; };
     const cards = l => (l || []).map(card).filter(Boolean), kv = l => (l || []).map(x => ({ k: x[0], v: x[1] }));
     const era = s.eras.find(e => e.name === a.era) || {}, y0 = s.eras.length ? s.eras[0].from : 0, y1 = s.eras.length ? s.eras[s.eras.length - 1].to + 1 : 1, pc = n => (n / (y1 - y0) * 100).toFixed(2) + '%';
-    const sl = {}, go = {}, hov = {}, on = {}; LAYERS.forEach((l, i) => { sl[l.key] = 'sl' + (i ? '' : (d.disc || {}).square ? ' case' : ' disc') + (s.hot === i ? ' hot' : ''); go[l.key] = () => this.show(i); hov[l.key] = () => this.setState({ hot: i }); on[l.key] = s.cur === i; });
+    const sl = {}, go = {}, hov = {}, on = {}; LAYERS.forEach((l, i) => { sl[l.key] = 'sl' + (i ? '' : ' disc') + (s.hot === i ? ' hot' : ''); go[l.key] = () => this.show(i); hov[l.key] = () => this.setState({ hot: i }); on[l.key] = s.cur === i; });
     const c = s.cur, notes = (d.disc || {}).notes || {};
     const ek = String(a.era || '').toLowerCase(), title = d.title || a.title || '', D0 = d.disc || {};
     const T = (a.tracklist || []).map((t, i) => { const m = D0.mcs && /^(.*\S)\s*\(([^()]*)\)$/.exec(t); return { raw: t, name: m ? m[1] : t, mcs: m ? m[2] : '', time: (D0.times || [])[i] || '' }; });
@@ -236,7 +234,7 @@ class Component extends DCLogic {
     if (a.id) try { sessionStorage.setItem('orhh-from', JSON.stringify({ href: 'Classics.dc.html#' + a.id, label: 'the dig' })); } catch (e) {}
     const more = s.digs.filter(x => x.id !== d.id).map(x => { const r = card(x.id); return r && { ...r, title: x.title || r.title, artist: x.name, href: '#' + r.id }; }).filter(Boolean);
     return { d, a, era, sl, go, hov, on, title, more, hasMore: more.length > 0, hasBefore: !!(d.crew.before || []).length, hasAfter: !!(d.crew.after || []).length, afterHead: d.crew.afterHead || 'After it', hasRiders: !!(d.boards.riders || []).length,
-      hasRoll: !!d.crew.roll, roll: Object.keys(roll).sort((x, y) => x.localeCompare(y)).map(n => ({ name: n, songs: roll[n].join(', ') })), hole: !D0.square, mcls: 'mdisc' + (D0.square ? ' sq' : ''),
+      hasRoll: !!d.crew.roll, roll: Object.keys(roll).sort((x, y) => x.localeCompare(y)).map(n => ({ name: n, songs: roll[n].join(', ') })), hole: true, mcls: 'mdisc',
       ground: GROUND[ek] ? 'media/' + GROUND[ek] : undefined, mark: MARK[ek] ? 'media/' + MARK[ek] : undefined, markAlt: (a.era || '') + ' mark', moreSame: year.length > 10 ? (year.length - 10) + ' more from ' + a.releaseYear + ' in the archive.' : '', cover: a.cover || undefined, eyebrow: a.id ? 'Landmark record · ' + a.era + ' territory' : s.fail ? "The dig didn't load. Try again in a minute." : 'Loading the dig…',
       recLine: a.id ? title + ' · ' + d.name + ' · ' + a.releaseYear : '', intro: d.intro || '', recHref: 'Detail-2-FieldGuide.dc.html#' + (a.id || ''), foot: a.label ? a.label + ' · ' + a.releaseYear : '',
       out: () => this.setState({ hot: null }), stageCls: 'stage' + (s.shut ? ' shut' : ''), toggle: () => this.setState({ shut: !s.shut }), togText: s.shut ? 'Dig it up' : 'Put it back together',
@@ -311,7 +309,7 @@ function themeBox() { const w = window; if (!w.__orhhTheme) {
 const DIRS = { 1: 'Windshield', 2: 'FieldGuide', 3: 'TrailKit', 4: 'DriversSeat', 5: 'Territory' };
 const TH = {
   1: { bg: '#4a3c33', sub: '#3f322a', line: '#6b5a4e', text: '#efe9df', muted: '#ddd3c6', acc: '#d9a35c', accT: '#2a211b', head: "'Archivo', sans-serif" },
-  2: { bg: '#4a4f3c', sub: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#c46a43', accT: '#2b2420', head: "'Barlow Condensed', sans-serif" },
+  2: { bg: '#4a4f3c', sub: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#c46a43', accT: '#1a1512', head: "'Barlow Condensed', sans-serif" },
   3: { bg: '#4d5459', sub: '#41474b', line: '#6d757a', text: '#eeebe5', muted: '#dcd8d1', acc: '#e0a77f', accT: '#141210', head: "'Oswald', sans-serif" },
   4: { bg: '#5b4a3f', sub: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#e0a96a', accT: '#2a211b', head: "'Big Shoulders Display', sans-serif" },
   5: { bg: '#5b4a3f', sub: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#d9a35c', accT: '#2a211b', head: "'Rubik', sans-serif" }
@@ -340,7 +338,7 @@ class Component extends DCLogic {
     const quiet = x => pol ? { ...x, style: { ...x.style, fontWeight: 500, fontSize: '18px', letterSpacing: 0, textTransform: 'none', padding: '0 10px', color: t.text, background: 'transparent', boxShadow: x.cur === 'page' ? 'inset 0 -3px 0 ' + t.acc : 'none' } } : x;
     return {
       f, pol, hasNav2: !pol, tagText: pol ? 'Leaving the mainstream in the dust' : 'Leaving the mainstream in the dust.',
-      nav: [link('home', 'Archive'), link('timeline', 'Timeline'), link('guide', 'Field guide'), link('trail', 'Trail map'), link('love', 'Love')].concat((this.props.dj === '1' || (n === '2' && this.props.dj !== '0')) ? [link('dj', 'The DJ')] : []).concat([link('classics', 'Classics'), link('about', 'About')]).concat(pol ? [link('extras', 'Extras')] : []).map(quiet),
+      nav: [link('home', 'Archive'), link('timeline', 'Timeline'), link('guide', 'Field guide'), link('trail', 'Trail map'), link('love', 'Love')].concat((this.props.dj === '1' || (n === '2' && this.props.dj !== '0')) ? [link('dj', 'The DJ')] : []).concat([link('classics', 'The Dig'), link('about', 'About')]).concat(pol ? [link('extras', 'Extras')] : []).map(quiet),
       nav2: [{ label: 'Off Road Radio', href: 'Extras.dc.html#radio' }, { label: 'Features', href: 'Extras.dc.html#features' }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'Search', href: f.search }],
       showLost: !!s.pick, pick: s.pick || {}, lostLive: s.lostLive || '',
       lostHref: f.detail + (s.pick ? '#' + s.pick.id : ''), lostOpen: () => { const id = s.pick && s.pick.id; if (id) { try { localStorage.setItem('orhh-album', id); } catch (e) {} try { window.dispatchEvent(new CustomEvent('orhh-pick', { detail: id })); } catch (e) {} } setTimeout(() => this.setState({ pick: null, lostLive: '' }), 0); },
@@ -402,7 +400,7 @@ class Component extends DCLogic {
 const DIRS = { 1: 'Windshield', 2: 'FieldGuide', 3: 'TrailKit', 4: 'DriversSeat', 5: 'Territory' };
 const TH = {
   1: { bg: '#4a3c33', line: '#6b5a4e', text: '#efe9df', muted: '#ddd3c6', acc: '#e6b878', head: "'Archivo', sans-serif" },
-  2: { bg: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#c46a43', head: "'Barlow Condensed', sans-serif" },
+  2: { bg: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#e0a77f', head: "'Barlow Condensed', sans-serif" },
   3: { bg: '#41474b', line: '#6d757a', text: '#eeebe5', muted: '#dcd8d1', acc: '#e0a77f', head: "'Oswald', sans-serif" },
   4: { bg: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#e0a96a', head: "'Big Shoulders Display', sans-serif" },
   5: { bg: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#e6b878', head: "'Rubik', sans-serif" }
@@ -414,7 +412,7 @@ class Component extends DCLogic {
     const pol = this.props.polish === '1';
     return {
       barText: 'Off Road Hip Hop · Leaving the mainstream in the dust · Built by hand' + (pol ? '' : '.'),
-      links: (pol ? [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Love', href: 'Love-1-Grounded.dc.html' }, { label: 'The DJ', href: 'DJ-1-Tailgate.dc.html' }, { label: 'Classics', href: 'Classics.dc.html' }, { label: 'About', href: p('Bio') }, { label: 'Extras', href: 'Extras.dc.html' }, { label: 'Search', href: p('Search') }] : [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'About', href: p('Bio') }]).map(l => { let cur = 'false'; try { cur = decodeURIComponent(location.pathname).split('/').pop() === l.href ? 'page' : 'false'; } catch (e) {} return { ...l, cur }; }),
+      links: (pol ? [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Love', href: 'Love-1-Grounded.dc.html' }, { label: 'The DJ', href: 'DJ-1-Tailgate.dc.html' }, { label: 'The Dig', href: 'Classics.dc.html' }, { label: 'About', href: p('Bio') }, { label: 'Extras', href: 'Extras.dc.html' }, { label: 'Search', href: p('Search') }] : [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'About', href: p('Bio') }]).map(l => { let cur = 'false'; try { cur = decodeURIComponent(location.pathname).split('/').pop() === l.href ? 'page' : 'false'; } catch (e) {} return { ...l, cur }; }),
       s: {
         root: { background: t.bg, color: t.text, borderTop: '1px solid ' + t.line, fontFamily: t.head },
         term: { fontFamily: "'Permanent Marker', cursive", fontSize: '22px', color: t.acc, margin: '0 0 6px' },

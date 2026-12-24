@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Off Road Hip Hop · Trail map</title>
+<meta name="description" content="Pick a Christian hip hop artist and see who they crossed paths with, as a guest, a producer or a group member.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Off Road Hip Hop">
+<meta property="og:title" content="Trail map: crossed paths">
+<meta property="og:description" content="Pick a Christian hip hop artist and see who they crossed paths with, as a guest, a producer or a group member.">
+<meta property="og:image" content="https://offroadhiphop.com/media/logo.png">
 <link rel="icon" href="media/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
@@ -242,7 +248,7 @@ function themeBox() { const w = window; if (!w.__orhhTheme) {
 const DIRS = { 1: 'Windshield', 2: 'FieldGuide', 3: 'TrailKit', 4: 'DriversSeat', 5: 'Territory' };
 const TH = {
   1: { bg: '#4a3c33', sub: '#3f322a', line: '#6b5a4e', text: '#efe9df', muted: '#ddd3c6', acc: '#d9a35c', accT: '#2a211b', head: "'Archivo', sans-serif" },
-  2: { bg: '#4a4f3c', sub: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#c46a43', accT: '#2b2420', head: "'Barlow Condensed', sans-serif" },
+  2: { bg: '#4a4f3c', sub: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#c46a43', accT: '#1a1512', head: "'Barlow Condensed', sans-serif" },
   3: { bg: '#4d5459', sub: '#41474b', line: '#6d757a', text: '#eeebe5', muted: '#dcd8d1', acc: '#e0a77f', accT: '#141210', head: "'Oswald', sans-serif" },
   4: { bg: '#5b4a3f', sub: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#e0a96a', accT: '#2a211b', head: "'Big Shoulders Display', sans-serif" },
   5: { bg: '#5b4a3f', sub: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#d9a35c', accT: '#2a211b', head: "'Rubik', sans-serif" }
@@ -271,7 +277,7 @@ class Component extends DCLogic {
     const quiet = x => pol ? { ...x, style: { ...x.style, fontWeight: 500, fontSize: '18px', letterSpacing: 0, textTransform: 'none', padding: '0 10px', color: t.text, background: 'transparent', boxShadow: x.cur === 'page' ? 'inset 0 -3px 0 ' + t.acc : 'none' } } : x;
     return {
       f, pol, hasNav2: !pol, tagText: pol ? 'Leaving the mainstream in the dust' : 'Leaving the mainstream in the dust.',
-      nav: [link('home', 'Archive'), link('timeline', 'Timeline'), link('guide', 'Field guide'), link('trail', 'Trail map'), link('love', 'Love')].concat((this.props.dj === '1' || (n === '2' && this.props.dj !== '0')) ? [link('dj', 'The DJ')] : []).concat([link('classics', 'Classics'), link('about', 'About')]).concat(pol ? [link('extras', 'Extras')] : []).map(quiet),
+      nav: [link('home', 'Archive'), link('timeline', 'Timeline'), link('guide', 'Field guide'), link('trail', 'Trail map'), link('love', 'Love')].concat((this.props.dj === '1' || (n === '2' && this.props.dj !== '0')) ? [link('dj', 'The DJ')] : []).concat([link('classics', 'The Dig'), link('about', 'About')]).concat(pol ? [link('extras', 'Extras')] : []).map(quiet),
       nav2: [{ label: 'Off Road Radio', href: 'Extras.dc.html#radio' }, { label: 'Features', href: 'Extras.dc.html#features' }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'Search', href: f.search }],
       showLost: !!s.pick, pick: s.pick || {}, lostLive: s.lostLive || '',
       lostHref: f.detail + (s.pick ? '#' + s.pick.id : ''), lostOpen: () => { const id = s.pick && s.pick.id; if (id) { try { localStorage.setItem('orhh-album', id); } catch (e) {} try { window.dispatchEvent(new CustomEvent('orhh-pick', { detail: id })); } catch (e) {} } setTimeout(() => this.setState({ pick: null, lostLive: '' }), 0); },
@@ -425,7 +431,7 @@ class Component extends DCLogic {
 const DIRS = { 1: 'Windshield', 2: 'FieldGuide', 3: 'TrailKit', 4: 'DriversSeat', 5: 'Territory' };
 const TH = {
   1: { bg: '#4a3c33', line: '#6b5a4e', text: '#efe9df', muted: '#ddd3c6', acc: '#e6b878', head: "'Archivo', sans-serif" },
-  2: { bg: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#c46a43', head: "'Barlow Condensed', sans-serif" },
+  2: { bg: '#3e4232', line: '#6a6e58', text: '#dbd4c9', muted: '#ddd8ca', acc: '#e0a77f', head: "'Barlow Condensed', sans-serif" },
   3: { bg: '#41474b', line: '#6d757a', text: '#eeebe5', muted: '#dcd8d1', acc: '#e0a77f', head: "'Oswald', sans-serif" },
   4: { bg: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#e0a96a', head: "'Big Shoulders Display', sans-serif" },
   5: { bg: '#4a3c33', line: '#7a675a', text: '#efe9df', muted: '#e2d8cb', acc: '#e6b878', head: "'Rubik', sans-serif" }
@@ -437,7 +443,7 @@ class Component extends DCLogic {
     const pol = this.props.polish === '1';
     return {
       barText: 'Off Road Hip Hop · Leaving the mainstream in the dust · Built by hand' + (pol ? '' : '.'),
-      links: (pol ? [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Love', href: 'Love-1-Grounded.dc.html' }, { label: 'The DJ', href: 'DJ-1-Tailgate.dc.html' }, { label: 'Classics', href: 'Classics.dc.html' }, { label: 'About', href: p('Bio') }, { label: 'Extras', href: 'Extras.dc.html' }, { label: 'Search', href: p('Search') }] : [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'About', href: p('Bio') }]).map(l => { let cur = 'false'; try { cur = decodeURIComponent(location.pathname).split('/').pop() === l.href ? 'page' : 'false'; } catch (e) {} return { ...l, cur }; }),
+      links: (pol ? [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Love', href: 'Love-1-Grounded.dc.html' }, { label: 'The DJ', href: 'DJ-1-Tailgate.dc.html' }, { label: 'The Dig', href: 'Classics.dc.html' }, { label: 'About', href: p('Bio') }, { label: 'Extras', href: 'Extras.dc.html' }, { label: 'Search', href: p('Search') }] : [{ label: 'Archive', href: p('Home') }, { label: 'Timeline', href: n === '2' ? 'Timeline-2-Stretch.dc.html' : p('Timeline') }, { label: 'Field guide', href: p('Guide') }, { label: 'Trail map', href: p('Trail') }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'About', href: p('Bio') }]).map(l => { let cur = 'false'; try { cur = decodeURIComponent(location.pathname).split('/').pop() === l.href ? 'page' : 'false'; } catch (e) {} return { ...l, cur }; }),
       s: {
         root: { background: t.bg, color: t.text, borderTop: '1px solid ' + t.line, fontFamily: t.head },
         term: { fontFamily: "'Permanent Marker', cursive", fontSize: '22px', color: t.acc, margin: '0 0 6px' },
