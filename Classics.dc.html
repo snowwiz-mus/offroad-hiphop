@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Off Road Hip Hop · The Anatomy of a Classic</title>
+<meta name="description" content="Landmark Christian hip hop albums taken apart layer by layer: the disc, the crew, the boards, the trail and the bedrock.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Off Road Hip Hop">
+<meta property="og:title" content="The Anatomy of a Classic">
+<meta property="og:description" content="Landmark Christian hip hop albums taken apart layer by layer: the disc, the crew, the boards, the trail and the bedrock.">
+<meta property="og:image" content="https://offroadhiphop.com/media/logo.png">
 <link rel="icon" href="media/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Permanent+Marker&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
@@ -25,7 +31,7 @@ body{margin:0;background:#2b2420}
 .num{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:28px;line-height:1;color:#e0a77f}
 .lay b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:22px;line-height:1.1}
 .lay .mono{display:block;color:#ddd8ca}
-.tog{margin-top:18px;min-height:44px;padding:0 16px;border:2px solid #c46a43;background:#c46a43;color:#2b2420;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;cursor:pointer}
+.tog{margin-top:18px;min-height:44px;padding:0 16px;border:2px solid #c46a43;background:#c46a43;color:#1a1512;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;cursor:pointer}
 .tog:hover{background:#e0a77f;border-color:#e0a77f}
 .stage{--s:366px;--g:122px;--t:18px;position:relative;height:740px}
 .stage.shut{--g:19px}
@@ -57,7 +63,7 @@ body{margin:0;background:#2b2420}
 .dh h2{margin:0;flex:1;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:34px;line-height:1;text-transform:uppercase}
 .dh .num{color:#8a3f22;font-size:34px}
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;border:2px solid #2b2420;background:#dbd4c9;color:#2b2420;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:18px;cursor:pointer;text-decoration:none}
-.b:hover{background:#c46a43;color:#2b2420}
+.b:hover{background:#c46a43;color:#1a1512}
 .dig a:focus-visible,.dig button:focus-visible{outline:3px solid #8a3f22;outline-offset:2px}
 .db{padding:24px;font-size:16px;line-height:1.6}
 .db p{margin:0;max-width:68ch}
@@ -87,7 +93,7 @@ body{margin:0;background:#2b2420}
 .rd img{width:96px;height:96px;object-fit:cover;display:block}
 .rd b{display:block;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:22px;line-height:1.1}
 .rd:hover b{text-decoration:underline;text-decoration-color:#8a3f22}
-.lm{background:#c46a43;color:#2b2420;padding:0 4px;font-size:13px;white-space:nowrap}
+.lm{background:#c46a43;color:#1a1512;padding:0 4px;font-size:13px;white-space:nowrap}
 .bar{position:relative;display:flex;margin:34px 0 6px}
 .seg{min-width:0;padding:8px 6px;border-right:2px solid #dbd4c9;background:#c5bbaf;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:16px;line-height:1.1;overflow:hidden}
 .seg.on{background:#6f7350;color:#fff}
@@ -100,7 +106,7 @@ body{margin:0;background:#2b2420}
 .why b{font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:22px;line-height:1.15}
 .big{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:clamp(30px,4vw,44px);line-height:1.05;margin:0 0 22px!important;max-width:24ch!important;text-wrap:balance}
 .draft{display:inline-block;margin-bottom:12px;padding:2px 8px;background:#2b2420;color:#dbd4c9}
-.src{margin-top:26px!important;font-size:14px;color:#5b4a3f}.src a{color:#2b2420;text-decoration-color:#8a3f22;margin-right:12px;white-space:nowrap}
+.src{margin-top:26px!important;font-size:14px;color:#5b4a3f}.src a{display:inline-block;padding:6px 0;color:#2b2420;text-decoration-color:#8a3f22;margin-right:12px;white-space:nowrap}
 .df{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:0 24px 24px}
 @media (max-width:1180px){.stage{--s:270px;--g:90px;height:600px}.stack{left:40%}.tag{left:calc(40% + var(--s) * .72)}.tag i{width:18px}}
 @media (max-width:1180px){.sl.case{--s:226px}}
@@ -170,7 +176,7 @@ body{margin:0;background:#2b2420}
         <sc-for list="{{layers}}" as="l"><span class="tag mono" style="{{l.k}}"><i></i>{{l.short}}</span></sc-for>
       </div>
     </div>
-    <div class="anft mono"><span>{{foot}}</span><a href="{{recHref}}" style="color: #dbd4c9">Open the full record</a></div>
+    <div class="anft mono"><span>{{foot}}</span><a href="{{recHref}}" style="color: #dbd4c9; display: inline-block; padding: 6px 0">Open the full record</a></div>
     <sc-if value="{{hasMore}}"><section class="shelf" aria-labelledby="shelfh"><div><h2 id="shelfh">More from the dig site</h2><div class="recs"><sc-for list="{{more}}" as="r"><a class="rc" href="{{r.href}}"><img src="{{r.cover}}" alt=""><b>{{r.title}}</b>{{r.artist}} · {{r.year}}</a></sc-for></div></div></section></sc-if>
   </main>
   <dialog id="dig" class="dig" aria-labelledby="digt">
@@ -189,7 +195,7 @@ body{margin:0;background:#2b2420}
         <h3 class="h">Out the same year</h3><div class="recs"><sc-for list="{{same}}" as="r"><a class="{{r.cls}}" href="{{r.href}}"><sc-if value="{{r.cover}}"><img src="{{r.cover}}" alt=""></sc-if><sc-if value="{{r.nc}}"><span class="nc"></span></sc-if><b>{{r.title}}</b>{{r.artist}}</a></sc-for></div><p class="sm" style="margin-top: 14px">{{moreSame}}</p></div></sc-if>
       <sc-if value="{{on.bedrock}}"><div class="pan"><sc-if value="{{d.bedrock.draft}}"><span class="draft mono">Draft, waiting on Johnny</span></sc-if><p class="big">{{d.bedrock.lead}}</p><ul class="why"><sc-for list="{{reasons}}" as="r"><li><b>{{r.k}}</b><p>{{r.v}}</p></li></sc-for></ul><p class="src">Dug up from: <sc-for list="{{sources}}" as="s"><a href="{{s.v}}" target="_blank" rel="noopener noreferrer">{{s.k}}</a> </sc-for></p></div></sc-if>
     </div>
-    <div class="df"><span><sc-if value="{{hasUp}}"><button type="button" class="b" onClick="{{up}}">Up: {{upName}}</button></sc-if></span><span><sc-if value="{{hasDown}}"><button type="button" class="b" style="background: #c46a43" onClick="{{down}}">Dig deeper: {{downName}}</button></sc-if></span></div>
+    <div class="df"><span><sc-if value="{{hasUp}}"><button type="button" class="b" onClick="{{up}}">Up: {{upName}}</button></sc-if></span><span><sc-if value="{{hasDown}}"><button type="button" class="b" style="background: #c46a43; color: #1a1512" onClick="{{down}}">Dig deeper: {{downName}}</button></sc-if></span></div>
   </dialog>
   <dc-import name="SiteFooter" polish="1" variant="2" hint-size="100%,300px"></dc-import>
 </div>
@@ -334,7 +340,7 @@ class Component extends DCLogic {
     const quiet = x => pol ? { ...x, style: { ...x.style, fontWeight: 500, fontSize: '18px', letterSpacing: 0, textTransform: 'none', padding: '0 10px', color: t.text, background: 'transparent', boxShadow: x.cur === 'page' ? 'inset 0 -3px 0 ' + t.acc : 'none' } } : x;
     return {
       f, pol, hasNav2: !pol, tagText: pol ? 'Leaving the mainstream in the dust' : 'Leaving the mainstream in the dust.',
-      nav: [link('home', 'Archive'), link('timeline', 'Timeline'), link('classics', 'Classics'), link('guide', 'Field guide'), link('trail', 'Trail map'), link('love', 'Love')].concat((this.props.dj === '1' || (n === '2' && this.props.dj !== '0')) ? [link('dj', 'The DJ')] : []).concat([link('about', 'About')]).concat(pol ? [link('extras', 'Extras')] : []).map(quiet),
+      nav: [link('home', 'Archive'), link('timeline', 'Timeline'), link('guide', 'Field guide'), link('trail', 'Trail map'), link('love', 'Love')].concat((this.props.dj === '1' || (n === '2' && this.props.dj !== '0')) ? [link('dj', 'The DJ')] : []).concat([link('classics', 'Classics'), link('about', 'About')]).concat(pol ? [link('extras', 'Extras')] : []).map(quiet),
       nav2: [{ label: 'Off Road Radio', href: 'Extras.dc.html#radio' }, { label: 'Features', href: 'Extras.dc.html#features' }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'Search', href: f.search }],
       showLost: !!s.pick, pick: s.pick || {}, lostLive: s.lostLive || '',
       lostHref: f.detail + (s.pick ? '#' + s.pick.id : ''), lostOpen: () => { const id = s.pick && s.pick.id; if (id) { try { localStorage.setItem('orhh-album', id); } catch (e) {} try { window.dispatchEvent(new CustomEvent('orhh-pick', { detail: id })); } catch (e) {} } setTimeout(() => this.setState({ pick: null, lostLive: '' }), 0); },
