@@ -71,12 +71,12 @@ a{color:#2b2420;text-decoration-color:#8a3f22}a:hover{color:#8a3f22}
     <sc-if value="{{showDownloads}}" hint-placeholder-val="{{ false }}">
     <section id="downloads" aria-labelledby="xd" style="display: flex; flex-direction: column; gap: 14px">
       <h2 id="xd" class="h2">Downloads</h2>
-      <p class="sub">Take a piece of the wilderness home. Free desktop wallpapers, one for every territory and three more for the road.</p>
+      <p class="sub">Take a piece of the wilderness home. Free desktop wallpapers, one for every territory and four more for the road.</p>
       <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px">
         <sc-for list="{{walls}}" as="w" hint-placeholder-count="7">
           <div class="card">
             <img src="{{w.thumb}}" alt="{{w.alt}}" loading="lazy" decoding="async" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
-            <div style="padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 24px; ">{{w.name}}</span><a class="b" href="{{w.full}}" download="{{w.file}}" aria-label="{{w.label}}">{{w.btn}}</a></div>
+            <div style="padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 24px; ">{{w.name}}</span><a class="b" style="flex: none; white-space: nowrap" href="{{w.full}}" download="{{w.file}}" aria-label="{{w.label}}">{{w.btn}}</a></div>
           </div>
         </sc-for>
       </div>
@@ -122,6 +122,7 @@ const WALL = {
 const EXTRA_WALLS = [
   { name: 'Flamingo', full: 'media/wall-flamingo-swamp.jpg', thumb: 'media/flamingo-thumb.jpg', size: '2000×1125', file: 'off-road-hip-hop-flamingo.jpg', alt: 'Off Road Hip Hop flamingo logo in a cypress swamp' },
   { name: 'Flamingo Pair', full: 'media/wall-flamingo-pair.jpg', thumb: 'media/flamingo-pair-thumb.jpg', size: '2000×1125', file: 'off-road-hip-hop-flamingo-pair.jpg', alt: 'Two pink flamingos, necks forming a heart, lettered Off Road and Hip Hop, in a misty forest swamp' },
+  { name: 'The Art of Hip Hop Love', full: 'media/wall-heart.jpg', thumb: 'media/wall-heart-thumb.jpg', size: '3840×2160', file: 'off-road-hip-hop-the-art-of-hip-hop-love.jpg', alt: 'A heart made of 386 album covers, with The Art of Hip Hop Love spelled out in pink letter tiles among them and the Off Road Hip Hop flamingo in the corner' },
   { name: 'Off Road', full: 'media/wall-jeep.jpg', thumb: 'media/jeep-thumb.jpg', size: '2000×1125', file: 'off-road-hip-hop-trail.jpg', alt: 'Off Road Hip Hop lettering on a muddy four-wheel drive on a forest trail' }
 ].map(w => ({ ...w, btn: 'Download ' + w.size, label: 'Download the ' + w.name + ' wallpaper, ' + w.size.replace('×', ' by ') }));
 // switched off until they are real; set to true to bring them back
