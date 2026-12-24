@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Off Road Hip Hop · Radio, features, downloads, shop</title>
-<meta name="description" content="Radio, artist features, downloads and shop from Off Road Hip Hop.">
+<title>Off Road Hip Hop · Radio, roadside finds, downloads</title>
+<meta name="description" content="Radio, roadside finds and free wallpapers from Off Road Hip Hop.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Off Road Hip Hop">
 <meta property="og:title" content="Off Road Hip Hop extras">
-<meta property="og:description" content="Radio, artist features, downloads and shop from Off Road Hip Hop.">
+<meta property="og:description" content="Radio, roadside finds and free wallpapers from Off Road Hip Hop.">
 <meta property="og:image" content="https://offroadhiphop.com/media/logo.png">
 <link rel="icon" href="media/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +22,8 @@ a{color:#2b2420;text-decoration-color:#8a3f22}a:hover{color:#8a3f22}
 .card{background:#dbd4c9;border:1px solid #c5bbaf;display:flex;flex-direction:column}
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:2px solid #2b2420;background:transparent;color:#2b2420;font-family:'IBM Plex Mono',monospace;font-size:14px;text-decoration:none;cursor:pointer}
 .b:hover{border-color:#8a3f22}
+.feat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.feat img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.feat .ft{padding:14px;display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}.feat .fa{font-size:22px;line-height:1.2;font-weight:800}.feat .fo{font-size:16px;color:#5b4a3f}
+@media(max-width:960px){.feat{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.feat{gap:10px}.feat .ft{padding:10px}.feat .fa{font-size:18px}.feat .fo{font-size:15px}}
 </style>
 <style>body{margin:0}
 .hmenu{display:none}
@@ -57,12 +59,13 @@ a{color:#2b2420;text-decoration-color:#8a3f22}a:hover{color:#8a3f22}
     </section>
 
     <section id="features" aria-labelledby="xf" style="display: flex; flex-direction: column; gap: 14px">
-      <h2 id="xf" class="h2">Artist features</h2>
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px">
-        <sc-for list="{{features}}" as="f" hint-placeholder-count="3">
+      <h2 id="xf" class="h2">Roadside Finds</h2>
+      <p class="sub">Four records from the archive. Reload the page and you get four more.</p>
+      <div class="feat">
+        <sc-for list="{{features}}" as="f" hint-placeholder-count="4">
           <a class="card" href="{{f.href}}" style="text-decoration: none; color: #2b2420">
-            <sc-if value="{{f.cover}}" hint-placeholder-val="{{ true }}"><img src="{{f.cover}}" alt="" style="width: 100%; height: 200px; object-fit: cover; display: block"></sc-if>
-            <span style="padding: 14px; display: flex; flex-direction: column; gap: 6px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5b4a3f">Feature · {{f.era}} territory</span><span style="font-size: 24px; font-weight: 800">{{f.artist}}</span><span style="font-size: 16px; color: #5b4a3f">On {{f.title}}</span></span>
+            <sc-if value="{{f.cover}}" hint-placeholder-val="{{ true }}"><img src="{{f.cover}}" alt=""></sc-if>
+            <span class="ft"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #5b4a3f">{{f.era}} territory</span><span class="fa">{{f.artist}}</span><span class="fo">{{f.title}}</span></span>
           </a>
         </sc-for>
       </div>
@@ -127,14 +130,19 @@ const EXTRA_WALLS = [
 ].map(w => ({ ...w, btn: 'Download ' + w.size, label: 'Download the ' + w.name + ' wallpaper, ' + w.size.replace('×', ' by ') }));
 // switched off until they are real; set to true to bring them back
 const SHOW_DOWNLOADS = true, SHOW_SHOP = false;
+// Roadside Finds: four different artists, picked fresh each time the page loads (core albums with a cover)
+function pickFour(albums) {
+  const pool = albums.filter(a => a.status === 'core' && a.cover && a.artist !== 'Various Artists'), out = [], seen = {};
+  while (out.length < 4 && pool.length) { const a = pool.splice(Math.floor(Math.random() * pool.length), 1)[0], k = a.artist.toLowerCase(); if (!seen[k]) { seen[k] = 1; out.push(a); } }
+  return out;
+}
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { albums: [], eras: [] }; }
-  componentDidMount() { fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [], eras: d.eras || [] })).catch(() => {}); }
+  constructor(props) { super(props); this.state = { albums: [], eras: [], four: [] }; }
+  componentDidMount() { fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [], eras: d.eras || [], four: pickFour(d.albums || []) })).catch(() => {}); }
   renderVals() {
-    const A = this.state.albums, pick = id => A.find(a => a.id === id) || {};
     return {
       showDownloads: SHOW_DOWNLOADS, showShop: SHOW_SHOP,
-      features: ['braille-native-lungs', 'mars-ill-backbreakanomics', 'corey-red-precise-the-prologue'].map(pick).filter(a => a.id).map(a => ({ ...a, href: 'Detail-2-FieldGuide.dc.html#' + encodeURIComponent(a.id) })),
+      features: this.state.four.map(a => ({ ...a, href: 'Detail-2-FieldGuide.dc.html#' + encodeURIComponent(a.id) })),
       walls: this.state.eras.filter(e => WALL[e.name]).map(e => { const w = WALL[e.name]; return { name: e.name, thumb: 'media/' + w[2], full: 'media/' + w[1], size: w[3], btn: 'Download ' + w[3], file: 'off-road-hip-hop-' + e.name.toLowerCase() + '.jpg', alt: 'Off Road Hip Hop ' + e.name.toLowerCase() + ' logo over ' + w[4], label: 'Download the ' + e.name + ' wallpaper, ' + w[3].replace('×', ' by ') }; }).concat(this.state.eras.length ? EXTRA_WALLS : []),
       shop: [
         { name: 'Bison tee', key: 'bison', variant: 'flat', ink: '#826e61', bg: '#c5bbaf', note: 'stone on dirt brown' },
@@ -235,7 +243,7 @@ class Component extends DCLogic {
     return {
       f, pol, hasNav2: !pol, tagText: pol ? 'Leaving the mainstream in the dust' : 'Leaving the mainstream in the dust.',
       nav: [link('home', 'Archive'), link('timeline', 'Timeline'), link('guide', 'Field guide'), link('trail', 'Trail map'), link('love', 'Love')].concat((this.props.dj === '1' || (n === '2' && this.props.dj !== '0')) ? [link('dj', 'The DJ')] : []).concat([link('classics', 'The Dig'), link('about', 'About')]).concat(pol ? [link('extras', 'Extras')] : []).map(quiet),
-      nav2: [{ label: 'Off Road Radio', href: 'Extras.dc.html#radio' }, { label: 'Features', href: 'Extras.dc.html#features' }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'Search', href: f.search }],
+      nav2: [{ label: 'Off Road Radio', href: 'Extras.dc.html#radio' }, { label: 'Roadside Finds', href: 'Extras.dc.html#features' }, { label: 'Downloads', href: 'Extras.dc.html#downloads' }, { label: 'Shop', href: 'Extras.dc.html#shop' }, { label: 'Search', href: f.search }],
       showLost: !!s.pick, pick: s.pick || {}, lostLive: s.lostLive || '',
       lostHref: f.detail + (s.pick ? '#' + s.pick.id : ''), lostOpen: () => { const id = s.pick && s.pick.id; if (id) { try { localStorage.setItem('orhh-album', id); } catch (e) {} try { window.dispatchEvent(new CustomEvent('orhh-pick', { detail: id })); } catch (e) {} } setTimeout(() => this.setState({ pick: null, lostLive: '' }), 0); },
       lostLabel: s.wait ? 'Loading…' : 'Get Lost', lostBusy: s.wait ? 'true' : 'false',
