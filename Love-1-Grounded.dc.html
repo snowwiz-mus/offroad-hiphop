@@ -29,8 +29,8 @@ body{margin:0;background:#c9c7ad}
 .reel{position:absolute;top:47.87%;left:29.12%;width:10.76%;aspect-ratio:1;margin:-5.38% 0 0 -5.38%;display:block}.reel.r2{left:70.76%}
 .tlogo{position:absolute;right:8.4%;bottom:28.6%;height:21%;width:auto;display:block}
 .ltr,.wr{position:absolute;font-family:'Permanent Marker',cursive;line-height:1;white-space:nowrap;color:#1a1512;opacity:.92}
-.ltr{left:9.4%;top:14.4%;font-size:8.6cqw}
-.wr{left:17.3%;width:71%;text-align:center}.wr.w1{top:11.6%;font-size:5.3cqw}.wr.w2{top:22.6%;font-size:4.3cqw;color:#8a2f28}.sb .wr.w2{color:#4a4a24}
+.ltr{left:9.4%;top:14.4%;font-size:8.6cqw;transform:scale(var(--fit,1));transform-origin:0 0}
+.wr{left:52.8%;width:max-content;transform:translateX(-50%) scale(var(--fit,1));transform-origin:50% 0}.wr.w1{top:11.6%;font-size:5.3cqw}.wr.w2{top:22.6%;font-size:4.3cqw;color:#8a2f28}.sb .wr.w2{color:#4a4a24}
 .run .reel{animation:lvreel 4s linear infinite}@keyframes lvreel{to{transform:rotate(-360deg)}}
 .under{display:flex;flex-wrap:wrap;gap:14px;margin-top:22px}
 .lbtn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:2px solid #c46a43;background:#c46a43;color:#1a1512;font:600 20px/1 'Barlow Condensed',sans-serif;text-decoration:none;cursor:pointer}.lbtn:hover{background:#e0a77f;border-color:#e0a77f}.lbtn.q{background:transparent;border-color:#2b2420;color:#2b2420}.lbtn.q:hover{background:#2b2420;color:#dbd4c9}
@@ -113,7 +113,15 @@ const norm = t => String(t || '').toLowerCase().replace(/\s*[\[(].*/, '').replac
 const openRec = id => () => { try { localStorage.setItem('orhh-album', id); } catch (e) {} };
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { side: 0, albums: [], on: '' }; }
-  componentDidMount() { fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [] })).catch(() => {}); }
+  componentDidMount() { this.fitTape(); fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [] })).catch(() => {}); }
+  // Phones set to larger text enlarge the tape lettering too: measure the title and shrink the lettering back to its place (63.3% of the tape).
+  fitTape() {
+    const flip = document.querySelector('.flip'), t = flip && flip.querySelector('.w1');
+    if (!t || !window.ResizeObserver) return;
+    this.tapeRO = new ResizeObserver(() => { const k = flip.clientWidth * .633 / (t.offsetWidth || 1); flip.style.setProperty('--fit', k < .985 ? k.toFixed(4) : 1); });
+    this.tapeRO.observe(t); this.tapeRO.observe(flip);
+  }
+  componentWillUnmount() { if (this.tapeRO) this.tapeRO.disconnect(); }
   halt() { const a = document.getElementById('lvaud'); if (a) a.pause(); this.setState({ on: '' }); }
   turn(n) { this.halt(); this.setState({ side: n }); }
   play(key, url) { const a = document.getElementById('lvaud'); if (!a) return; if (this.state.on === key) { this.halt(); return; } a.src = url; this.setState({ on: key }); const p = a.play(); if (p) p.catch(() => { if (a.paused) this.setState({ on: '' }); }); }
