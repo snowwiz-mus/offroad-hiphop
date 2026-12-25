@@ -17,7 +17,7 @@
 body{margin:0;background:#c9c7ad}
 a{color:#2b2420;text-decoration-color:#8a3f22}a:hover{color:#8a3f22}
 @keyframes dpspin{to{transform:rotate(360deg)}}
-.h2{margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:48px;line-height:.95;text-transform:uppercase;border-bottom:3px solid #2b2420;padding-bottom:4px}
+.h2{overflow-wrap:break-word;margin:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:48px;line-height:.95;text-transform:uppercase;border-bottom:3px solid #2b2420;padding-bottom:4px}
 .sub{margin:0;font-size:18px;color:#5b4a3f}
 .card{background:#dbd4c9;border:1px solid #c5bbaf;display:flex;flex-direction:column}
 .b{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border:2px solid #2b2420;background:transparent;color:#2b2420;font-family:'IBM Plex Mono',monospace;font-size:14px;text-decoration:none;cursor:pointer}
@@ -75,11 +75,11 @@ a{color:#2b2420;text-decoration-color:#8a3f22}a:hover{color:#8a3f22}
     <section id="downloads" aria-labelledby="xd" style="display: flex; flex-direction: column; gap: 14px">
       <h2 id="xd" class="h2">Downloads</h2>
       <p class="sub">Take a piece of the wilderness home. Free desktop wallpapers, one for every territory and four more for the road.</p>
-      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px">
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px">
         <sc-for list="{{walls}}" as="w" hint-placeholder-count="7">
           <div class="card">
             <img src="{{w.thumb}}" alt="{{w.alt}}" loading="lazy" decoding="async" style="width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block">
-            <div style="padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 24px; ">{{w.name}}</span><a class="b" style="flex: none; white-space: nowrap" href="{{w.full}}" download="{{w.file}}" aria-label="{{w.label}}">{{w.btn}}</a></div>
+            <div style="padding: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 500; font-size: 24px; ">{{w.name}}</span><a class="b" style="flex: 0 1 auto; max-width: 100%; box-sizing: border-box" href="{{w.full}}" download="{{w.file}}" aria-label="{{w.label}}">{{w.btn}}</a></div>
           </div>
         </sc-for>
       </div>
