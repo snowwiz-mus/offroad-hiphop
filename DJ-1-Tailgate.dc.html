@@ -61,6 +61,8 @@ html,body{overflow-x:hidden}
 .pick:hover{background:#c46a43;color:#1a1512}
 .pick[aria-pressed="true"]{background:#2b2420;color:#dbd4c9}
 .rrow{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;align-items:center;padding:8px 0;border-top:1px solid #c5bbaf}
+.dug{display:inline-block;margin-top:4px;padding:5px 8px;background:#c46a43;color:#1a1512;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.4;text-decoration:none}
+.dug:hover,.dug:focus-visible{background:#2b2420;color:#dbd4c9}
 .dlg{position:fixed;inset:0;z-index:50;background:rgba(43,36,32,.6);display:flex;align-items:center;justify-content:center;padding:24px}
 .hrow{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;padding:10px 0;border-top:1px solid #c5bbaf;font-size:16px;line-height:1.5}
 @media (prefers-reduced-motion:reduce){.tab{transition:none}.pulled{animation:none}}
@@ -136,7 +138,7 @@ html,body{overflow-x:hidden}
           <div class="rrow">
             <sc-if value="{{x.hasCover}}" hint-placeholder-val="{{ true }}"><img src="{{x.cover}}" alt="" style="width: 52px; height: 52px; object-fit: cover; display: block"></sc-if>
             <sc-if value="{{x.noCover}}" hint-placeholder-val="{{ false }}"><span style="width: 52px; height: 52px; display: block; background: #c5bbaf"></span></sc-if>
-            <span style="min-width: 0; font-size: 15px; line-height: 1.35"><a href="{{x.href}}" onClick="{{x.open}}" style="font-weight: 700">{{x.title}}</a><br>{{x.artist}} · {{x.year}}<sc-if value="{{x.hasRole}}" hint-placeholder-val="{{ true }}"><br><span class="mono" style="font-size: 12px; color: #5b4a3f">{{x.role}}</span></sc-if></span>
+            <span style="min-width: 0; font-size: 15px; line-height: 1.35"><a href="{{x.href}}" onClick="{{x.open}}" style="font-weight: 700">{{x.title}}</a><br>{{x.artist}} · {{x.year}}<sc-if value="{{x.hasRole}}" hint-placeholder-val="{{ true }}"><br><span class="mono" style="font-size: 12px; color: #5b4a3f">{{x.role}}</span></sc-if><sc-if value="{{x.hasDig}}" hint-placeholder-val="{{ false }}"><br><a class="dug" href="{{x.dig}}" aria-label="{{x.digLabel}}">See the dig</a></sc-if></span>
           </div>
         </sc-for>
         <sc-if value="{{cur.noRecs}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 10px 0; border-top: 1px solid #c5bbaf; font-size: 15px; line-height: 1.55">{{cur.noRecText}}</p></sc-if>
@@ -176,13 +178,14 @@ const slug = s => String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').repl
 const rkey = (a, t) => (String(a || '') + '|' + String(t || '')).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, 'and').replace(/[^a-z0-9|]+/g, '');
 const cap = s => s ? s.charAt(0).toUpperCase() + s.slice(1) : '';
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { dj: null, albums: [], sel: -1, hist: false }; }
+  constructor(props) { super(props); this.state = { dj: null, albums: [], digs: [], sel: -1, hist: false }; }
   componentDidMount() {
     this.wantDJ = () => { let w = ''; try { w = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {} if (!w || /^(artboard|play|page)/.test(w)) { try { w = localStorage.getItem('orhh-dj') || ''; } catch (e) { w = ''; } } return slug(w); };
     this.applyWant = () => { const w = this.wantDJ(); if (!w) return; const L = this.djs(), k = L.findIndex(x => slug(x.name) === w); if (k < 0) return; try { localStorage.removeItem('orhh-dj'); } catch (e) {} if (k !== this.state.sel) { this.setState({ sel: k }); this.toPanel(400); } };
     this.onStore = e => { if (!e || e.key === 'orhh-dj') this.applyWant(); };
     window.addEventListener('storage', this.onStore); window.addEventListener('hashchange', this.applyWant); window.addEventListener('focus', this.applyWant);
     fetch(DJ_URL).then(r => r.json()).then(d => { this.setState({ dj: d }); setTimeout(this.applyWant, 0); }).catch(() => {});
+    fetch('anatomy.json').then(r => r.json()).then(d => this.setState({ digs: (d.digs || []).filter(x => !(x.bedrock && x.bedrock.draft)).map(x => x.id) })).catch(() => {});
     fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [] })).catch(() => {});
     this.onKey = e => { if (e.key === 'Tab' && this.state.hist) { e.preventDefault(); const c = document.getElementById('hclose'); if (c) c.focus(); return; }
       if (e.key !== 'Escape') return; if (this.state.hist) this.shutHist(); else if (this.state.sel >= 0) this.choose(-1); };
@@ -216,7 +219,7 @@ class Component extends DCLogic {
   detail(x) {
     this.coverOf(x); const key = this._km;
     const recs = (x.records || []).map(r => { const a = key.get(rkey(r.artist, r.title)) || {};
-      return { title: a.title || r.title, artist: r.artist, year: a.releaseYear || '', cover: a.cover || '', hasCover: !!a.cover, noCover: !a.cover, role: cap(r.role), hasRole: !!r.role, href: a.id ? DETAIL + '#' + encodeURIComponent(a.id) : 'Search-2-FieldGuide.dc.html', open: openRec(a.id) }; });
+      return { title: a.title || r.title, artist: r.artist, year: a.releaseYear || '', cover: a.cover || '', hasCover: !!a.cover, noCover: !a.cover, role: cap(r.role), hasRole: !!r.role, hasDig: !!a.id && this.state.digs.indexOf(a.id) >= 0, dig: 'Classics.dc.html#' + (a.id || ''), digLabel: 'See the dig for ' + (a.title || r.title), href: a.id ? DETAIL + '#' + encodeURIComponent(a.id) : 'Search-2-FieldGuide.dc.html', open: openRec(a.id) }; });
     return { name: x.name, aka: [x.aka, ...(x.otherAliases || [])].filter(Boolean).join(' · '), hasAka: !!(x.aka || (x.otherAliases || []).length), real: x.real, hasReal: !!x.real, years: x.years, region: x.region, crews: x.crews, blurb: x.blurb, era: x.era || '', hasEra: !!x.era && !/^pioneer/i.test(x.era), oral: x.oralHistory || '', hasOral: !!x.oralHistory, ink: x.ink,
       ...this.sleeve(x), recs, noRecs: !recs.length, noRecText: /radio/i.test(x.blurb || '') && /^D-Rock$/i.test(x.name) ? 'On the radio, not on record. None of his work is in the archive: it went out over the air.' : 'None of their records are in the archive yet.',
       srcs: (x.sources || []).filter(u => /^https?:\/\//.test(u) && !/hhhdb\.com/i.test(u)).map((u, j, all) => { const h = v => v.replace(/^https?:\/\/(www\.)?/, '').split('/')[0], host = h(u), dup = all.filter(v => h(v) === host).length > 1; return { u, host: dup ? host + ' (' + (all.slice(0, j + 1).filter(v => h(v) === host).length) + ')' : host }; }), hasSrc: (x.sources || []).some(u => /^https?:\/\//.test(u) && !/hhhdb\.com/i.test(u)), recHead: recs.length ? 'On the site (' + recs.length + ')' : 'On the site' };
