@@ -115,7 +115,8 @@ class Component extends DCLogic {
     // match at the start of a word, with or without spaces: "crossmovement", "ai the anomaly" and "etw" all work
     const qc = norm(s.q).replace(/ /g, ''), re = qc ? new RegExp(' ' + qc.split('').join(' ?')) : null;
     const hit = a => !re || re.test(HAY.get(a));
-    const tags = a => [a.why, a.landmark ? 'Landmark' : '', a.kind === 'single' ? 'Single' : ''].filter(Boolean);
+    // "Boom bap / Commercial" counts as both tags
+    const tags = a => [...(a.why === 'Boom bap / Commercial' ? ['Boom bap', 'Pop / Commercial'] : [a.why]), a.landmark ? 'Landmark' : '', a.kind === 'single' ? 'Single' : ''].filter(Boolean);
     const res = A.filter(a => hit(a) && (!s.era.length || s.era.includes(a.era)) && (!s.why.length || tags(a).some(t => s.why.includes(t)))).sort((a, b) => { if (s.sort === 'releaseYear' && !a.releaseYear !== !b.releaseYear) return a.releaseYear ? -1 : 1; const x = a[s.sort], y = b[s.sort]; return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * s.dir || a.releaseYear - b.releaseYear; });
     const by = k => () => this.setState({ sort: k, dir: s.sort === k ? -s.dir : 1 }), ar = k => (s.sort === k ? (s.dir > 0 ? '▲' : '▼') : ''), zs = k => (s.sort === k ? (s.dir > 0 ? 'ascending' : 'descending') : 'none');
     return {
