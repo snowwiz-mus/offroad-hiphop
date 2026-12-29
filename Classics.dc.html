@@ -224,6 +224,7 @@ class Component extends DCLogic {
   renderVals() {
     const s = this.state, E = { disc: {}, crew: { members: [] }, boards: {}, trail: {}, bedrock: {} };
     let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch (e) {}
+    if (!s.digs.some(x => x.id === id)) id = window.ORHH_DIG || ''; // each dig has its own page, dig-<id>.html
     const d = s.digs.find(x => x.id === id) || s.digs[0] || E, a = s.albums.find(x => x.id === d.id) || { tracklist: [] };
     const card = x => { const r = typeof x === 'string' ? s.albums.find(y => y.id === x) : x; return r ? { id: r.id, title: r.title, artist: r.artist, year: r.releaseYear, cover: r.cover, nc: !r.cover, lm: !!r.landmark, cls: r.id === a.id ? 'rc me' : 'rc', href: 'Detail-2-FieldGuide.dc.html#' + r.id } : null; };
     const cards = l => (l || []).map(card).filter(Boolean), kv = l => (l || []).map(x => ({ k: x[0], v: x[1] }));
@@ -233,10 +234,10 @@ class Component extends DCLogic {
     const ek = String(a.era || '').toLowerCase(), title = d.title || a.title || '', D0 = d.disc || {};
     const T = (a.tracklist || []).map((t, i) => { const m = D0.mcs && /^(.*\S)\s*\(([^()]*)\)$/.exec(t); return { raw: t, name: m ? m[1] : t, mcs: m ? m[2] : '', time: (D0.times || [])[i] || '' }; });
     const roll = {}; if (d.crew.roll) T.forEach(t => t.mcs.split(', ').filter(Boolean).forEach(n => { (roll[n] = roll[n] || []).push(t.name); }));
-    const year = s.albums.filter(x => x.releaseYear === a.releaseYear).sort((x, y) => (y.id === a.id) - (x.id === a.id) || !!y.landmark - !!x.landmark);
+    const year = s.albums.filter(x => x.kind !== 'single' && x.releaseYear === a.releaseYear).sort((x, y) => (y.id === a.id) - (x.id === a.id) || !!y.landmark - !!x.landmark);
     if (a.id) document.title = title + ' · The Anatomy of a Classic · Off Road Hip Hop';
-    if (a.id) try { sessionStorage.setItem('orhh-from', JSON.stringify({ href: 'Classics.dc.html#' + a.id, label: 'the dig' })); } catch (e) {}
-    const more = s.digs.filter(x => x.id !== d.id).map(x => { const r = card(x.id); return r && { ...r, title: x.title || r.title, artist: x.name, href: '#' + r.id }; }).filter(Boolean);
+    if (a.id) try { sessionStorage.setItem('orhh-from', JSON.stringify({ href: 'dig-' + a.id + '.html', label: 'the dig' })); } catch (e) {}
+    const more = s.digs.filter(x => x.id !== d.id).map(x => { const r = card(x.id); return r && { ...r, title: x.title || r.title, artist: x.name, href: 'dig-' + r.id + '.html' }; }).filter(Boolean);
     return { d, a, era, sl, go, hov, on, title, more, hasMore: more.length > 0, hasBefore: !!(d.crew.before || []).length, hasAfter: !!(d.crew.after || []).length, afterHead: d.crew.afterHead || 'After it', hasRiders: !!(d.boards.riders || []).length,
       hasRoll: !!d.crew.roll, roll: Object.keys(roll).sort((x, y) => x.localeCompare(y)).map(n => ({ name: n, songs: roll[n].join(', ') })), hole: true, mcls: 'mdisc' + (s.still ? ' still' : ''), spin: () => this.setState({ still: !s.still }), hasHear: !!d.listen, hearHref: d.listen || undefined, hearLabel: 'Listen to ' + title + (/spotify/.test(d.listen || '') ? ' on Spotify' : /youtu/.test(d.listen || '') ? ' on YouTube' : '') + ' (opens in a new tab)', spinText: s.still ? 'Spin the disc' : 'Stop the disc',
       ground: GROUND[ek] ? 'media/' + GROUND[ek] : undefined, mark: MARK[ek] ? 'media/' + MARK[ek] : undefined, markAlt: (a.era || '') + ' mark', moreSame: year.length > 10 ? (year.length - 10) + ' more from ' + a.releaseYear + ' in the archive.' : '', cover: a.cover || undefined, eyebrow: a.id ? 'Landmark record · ' + a.era + ' territory' : s.fail ? "The dig didn't load. Try again in a minute." : 'Loading the dig…',
@@ -328,7 +329,7 @@ class Component extends DCLogic {
     this.onKey = e => { if (e.key !== 'Escape') return; if (this.state.pick) this.shut(); else if (this.state.menu) this.setState({ menu: false }); };
     this.onDown = e => { if (this.state.pick && !(e.target.closest && (e.target.closest('.lostcard') || e.target.closest('#getlost')))) this.setState({ pick: null, lostLive: '' }); };
     document.addEventListener('keydown', this.onKey); document.addEventListener('pointerdown', this.onDown);
-    fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [], wait: false }, () => { if (this.pending) { this.pending = false; const b = document.getElementById('getlost'); if (b) b.click(); } })).catch(() => { const w = this.pending; this.pending = false; this.setState({ wait: false, loadFail: true, lostLive: w ? "The records didn't load, so Get Lost can't pick one right now." : '' }); }); }
+    fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: (d.albums || []).filter(a => a.kind !== 'single'), wait: false }, () => { if (this.pending) { this.pending = false; const b = document.getElementById('getlost'); if (b) b.click(); } })).catch(() => { const w = this.pending; this.pending = false; this.setState({ wait: false, loadFail: true, lostLive: w ? "The records didn't load, so Get Lost can't pick one right now." : '' }); }); }
   renderVals() {
     const n = String(this.props.variant || '1'), D = DIRS[n] || DIRS[1], t = TH[n] || TH[1];
     const act = this.props.active || 'home';

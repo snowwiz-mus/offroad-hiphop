@@ -115,7 +115,7 @@ class Component extends DCLogic {
     // match at the start of a word, with or without spaces: "crossmovement", "ai the anomaly" and "etw" all work
     const qc = norm(s.q).replace(/ /g, ''), re = qc ? new RegExp(' ' + qc.split('').join(' ?')) : null;
     const hit = a => !re || re.test(HAY.get(a));
-    const tags = a => [a.why, a.landmark ? 'Landmark' : ''].filter(Boolean);
+    const tags = a => [a.why, a.landmark ? 'Landmark' : '', a.kind === 'single' ? 'Single' : ''].filter(Boolean);
     const res = A.filter(a => hit(a) && (!s.era.length || s.era.includes(a.era)) && (!s.why.length || tags(a).some(t => s.why.includes(t)))).sort((a, b) => { if (s.sort === 'releaseYear' && !a.releaseYear !== !b.releaseYear) return a.releaseYear ? -1 : 1; const x = a[s.sort], y = b[s.sort]; return (typeof x === 'number' ? x - y : String(x).localeCompare(String(y))) * s.dir || a.releaseYear - b.releaseYear; });
     const by = k => () => this.setState({ sort: k, dir: s.sort === k ? -s.dir : 1 }), ar = k => (s.sort === k ? (s.dir > 0 ? '▲' : '▼') : ''), zs = k => (s.sort === k ? (s.dir > 0 ? 'ascending' : 'descending') : 'none');
     return {
@@ -205,7 +205,7 @@ class Component extends DCLogic {
     this.onKey = e => { if (e.key !== 'Escape') return; if (this.state.pick) this.shut(); else if (this.state.menu) this.setState({ menu: false }); };
     this.onDown = e => { if (this.state.pick && !(e.target.closest && (e.target.closest('.lostcard') || e.target.closest('#getlost')))) this.setState({ pick: null, lostLive: '' }); };
     document.addEventListener('keydown', this.onKey); document.addEventListener('pointerdown', this.onDown);
-    fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [], wait: false }, () => { if (this.pending) { this.pending = false; const b = document.getElementById('getlost'); if (b) b.click(); } })).catch(() => { const w = this.pending; this.pending = false; this.setState({ wait: false, loadFail: true, lostLive: w ? "The records didn't load, so Get Lost can't pick one right now." : '' }); }); }
+    fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: (d.albums || []).filter(a => a.kind !== 'single'), wait: false }, () => { if (this.pending) { this.pending = false; const b = document.getElementById('getlost'); if (b) b.click(); } })).catch(() => { const w = this.pending; this.pending = false; this.setState({ wait: false, loadFail: true, lostLive: w ? "The records didn't load, so Get Lost can't pick one right now." : '' }); }); }
   renderVals() {
     const n = String(this.props.variant || '1'), D = DIRS[n] || DIRS[1], t = TH[n] || TH[1];
     const act = this.props.active || 'home';

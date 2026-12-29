@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Off Road Hip Hop · Radio, roadside finds, downloads</title>
-<meta name="description" content="Radio, roadside finds and free wallpapers from Off Road Hip Hop.">
+<title>Off Road Hip Hop · Podcast, roadside finds, downloads</title>
+<meta name="description" content="Podcast news, roadside finds and free wallpapers from Off Road Hip Hop.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Off Road Hip Hop">
 <meta property="og:title" content="Off Road Hip Hop extras">
-<meta property="og:description" content="Radio, roadside finds and free wallpapers from Off Road Hip Hop.">
+<meta property="og:description" content="Podcast news, roadside finds and free wallpapers from Off Road Hip Hop.">
 <meta property="og:image" content="https://offroadhiphop.com/media/logo.png">
 <link rel="icon" href="media/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,9 +32,8 @@ a{color:#2b2420;text-decoration-color:#8a3f22}a:hover{color:#8a3f22}
 @media (min-width:701px) and (max-width:1340px){.thbtn{width:44px;padding:0!important;justify-content:center}.thtx{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
 @media (max-width:700px){.hmenu{display:inline-flex!important}.hnav{width:100%}.hnav .hl{display:none!important}.hnav.open .hl{display:flex!important}.hnav.open .hl.hs{display:inline-flex!important}}
 </style>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700&amp;family=IBM+Plex+Mono:wght@400;600&amp;family=Permanent+Marker&amp;display=swap" rel="stylesheet">
-<style>body{margin:0}</style>
 <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&amp;family=Special+Elite&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
 <script src="vendor/react.production.min.js"></script>
 <script src="vendor/react-dom.production.min.js"></script>
 <script src="orhh-dc.js" defer></script>
@@ -48,12 +47,10 @@ a{color:#2b2420;text-decoration-color:#8a3f22}a:hover{color:#8a3f22}
   <main style="flex: 1; max-width: 1360px; width: 100%; margin: 0 auto; padding: 32px 24px 56px; box-sizing: border-box; display: flex; flex-direction: column; gap: 56px">
     <section id="radio" aria-labelledby="xr" style="display: flex; flex-direction: column; gap: 14px">
       <h1 style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #43462f">Plate IX · Extras</h1>
-      <h2 id="xr" class="h2">Off Road Radio</h2>
-      <p class="sub">Press play and roll the windows down.</p>
-      <p style="margin: 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span style="font-family: 'Permanent Marker', cursive; background: #8a3f22; color: #dbd4c9; padding: 2px 10px">New season</span><span style="font-size: 16px">The podcast comes back with the site. Season 2, episode 1 is on the way.</span></p>
-      <div style="border: 12px solid #826e61; border-radius: 14px 14px 4px 4px; overflow: hidden">
+      <h2 id="xr" class="h2">The Podcast</h2>
+      <p style="margin: 0; display: flex; gap: 10px; align-items: center; flex-wrap: wrap"><span style="font-family: 'Permanent Marker', cursive; background: #8a3f22; color: #dbd4c9; padding: 2px 10px">New season</span><span style="font-size: 16px">Season 2 is coming.</span></p>
+      <div style="border: 12px solid #826e61; border-radius: 14px; overflow: hidden">
         <div style="position: relative; height: 220px"><div style="position: absolute; inset: 0"><img src="media/radio-banner.jpg" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: center 40%; display: block"></div></div>
-        <dc-import name="DashPlayer" polish="1" tone="dirt" hint-size="100%,104px"></dc-import>
       </div>
       <p style="margin: 0; font-size: 16px; color: #5b4a3f">Hosted by Johnny Bishop. Episodes will be listed here.</p>
     </section>
@@ -138,7 +135,7 @@ function pickFour(albums) {
 }
 class Component extends DCLogic {
   constructor(props) { super(props); this.state = { albums: [], eras: [], four: [] }; }
-  componentDidMount() { fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [], eras: d.eras || [], four: pickFour(d.albums || []) })).catch(() => {}); }
+  componentDidMount() { fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [], eras: d.eras || [], four: pickFour((d.albums || []).filter(a => a.kind !== 'single')) })).catch(() => {}); }
   renderVals() {
     return {
       showDownloads: SHOW_DOWNLOADS, showShop: SHOW_SHOP,
@@ -228,7 +225,7 @@ class Component extends DCLogic {
     this.onKey = e => { if (e.key !== 'Escape') return; if (this.state.pick) this.shut(); else if (this.state.menu) this.setState({ menu: false }); };
     this.onDown = e => { if (this.state.pick && !(e.target.closest && (e.target.closest('.lostcard') || e.target.closest('#getlost')))) this.setState({ pick: null, lostLive: '' }); };
     document.addEventListener('keydown', this.onKey); document.addEventListener('pointerdown', this.onDown);
-    fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [], wait: false }, () => { if (this.pending) { this.pending = false; const b = document.getElementById('getlost'); if (b) b.click(); } })).catch(() => { const w = this.pending; this.pending = false; this.setState({ wait: false, loadFail: true, lostLive: w ? "The records didn't load, so Get Lost can't pick one right now." : '' }); }); }
+    fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: (d.albums || []).filter(a => a.kind !== 'single'), wait: false }, () => { if (this.pending) { this.pending = false; const b = document.getElementById('getlost'); if (b) b.click(); } })).catch(() => { const w = this.pending; this.pending = false; this.setState({ wait: false, loadFail: true, lostLive: w ? "The records didn't load, so Get Lost can't pick one right now." : '' }); }); }
   renderVals() {
     const n = String(this.props.variant || '1'), D = DIRS[n] || DIRS[1], t = TH[n] || TH[1];
     const act = this.props.active || 'home';
@@ -278,71 +275,6 @@ class Component extends DCLogic {
   }
 }
 </script>
-<template data-dc="DashPlayer">
-<section aria-label="Off Road Radio and podcast player" style="{{s.root}}">
-  <div style="max-width: 1360px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px">
-    <div style="display: flex; align-items: center; gap: 12px; flex: 1 1 300px; min-width: 0">
-      <div style="{{s.slot}}">
-        <div style="{{s.disc}}">
-          <sc-if value="{{showCover}}" hint-placeholder-val="{{ true }}"><img src="{{cur.cover}}" alt="" style="width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 50%"></sc-if>
-          <span style="position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #efe9df; border: 2px solid #826e61"></span>
-        </div>
-      </div>
-      <div style="{{s.lcd}}" aria-live="polite">
-        <span style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap"><span style="{{s.badge}}">New season</span><span style="font-size: 12px">{{station}}</span></span>
-        <span style="font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{readout}}</span>
-      </div>
-    </div>
-    <div role="tablist" aria-label="Player source" style="display: flex; gap: 4px">
-      <button type="button" role="tab" aria-selected="{{isPod}}" onClick="{{toPod}}" style="{{s.tabPod}}">Podcast</button>
-      <button type="button" role="tab" aria-selected="{{isRadio}}" onClick="{{toRadio}}" style="{{s.tabRadio}}">Radio</button>
-    </div>
-    <div style="display: flex; gap: 8px; align-items: center">
-      <button type="button" onClick="{{prev}}" aria-label="Previous" style="{{s.btn}}">|◀</button>
-      <button type="button" onClick="{{toggle}}" aria-label="{{playLabel}}" style="{{s.play}}">{{playIcon}}</button>
-      <button type="button" onClick="{{next}}" aria-label="Next" style="{{s.btn}}">▶|</button>
-    </div>
-  </div>
-</section>
-</template>
-<script type="text/x-dc" data-dc="DashPlayer" data-props='{"polish":{"editor":"enum","options":["0","1"],"default":"0"},"tone":{"editor":"enum","options":["dirt","olive","slate","night","clay"],"default":"dirt"},"$preview":{"width":1440,"height":110}}'>
-const DATA_URL = 'orhh-data.json';
-const TONES = {
-  dirt: { bg: '#d4c8b8', line: '#a89786', acc: '#8a3f22', lcd: '#efe9df', ink: '#2b2420' },
-  olive: { bg: '#c3c4a6', line: '#8c9072', acc: '#7d3b20', lcd: '#eeede2', ink: '#262a1d' },
-  slate: { bg: '#cfccc4', line: '#9ba0a2', acc: '#8a4428', lcd: '#f0eee9', ink: '#25292b' },
-  night: { bg: '#cdbfac', line: '#a39282', acc: '#8f4a24', lcd: '#f3eee6', ink: '#2a211b' },
-  clay: { bg: '#c9b49c', line: '#9b8577', acc: '#7a3a20', lcd: '#f1ebe1', ink: '#2a211b' }
-};
-const EPISODES = ['S2 · Ep 1 · Back on the trail', 'S2 · Ep 2 · Coming soon', 'S2 · Ep 3 · Coming soon'];
-class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { albums: [], i: 0, ep: 0, playing: false, mode: 'pod' }; }
-  componentDidMount() { fetch(DATA_URL).then(r => r.json()).then(d => { const al = (d.albums || []).filter(a => a.cover); this.setState({ albums: al, i: Math.floor(Math.random() * Math.max(al.length, 1)) }); }).catch(() => {}); }
-  renderVals() {
-    const s = this.state, A = s.albums, n = A.length, cur = A[s.i] || {}, t = TONES[this.props.tone] || TONES.dirt, pod = s.mode === 'pod';
-    const btn = { minWidth: '46px', minHeight: '46px', borderRadius: '50%', border: '2px solid ' + t.line, background: t.lcd, color: t.ink, fontSize: '14px', cursor: 'pointer' };
-    const tab = on => ({ minHeight: '40px', padding: '0 12px', border: '2px solid ' + (on ? t.acc : t.line), background: on ? t.acc : 'transparent', color: on ? '#dbd4c9' : t.ink, fontFamily: "'IBM Plex Mono', monospace", fontSize: '12px', textTransform: this.props.polish === '1' ? 'none' : 'uppercase', cursor: 'pointer' });
-    return {
-      cur, showCover: !pod && !!cur.cover, isPod: pod, isRadio: !pod,
-      station: pod ? 'Off Road Hip Hop podcast · with Johnny Bishop' : (this.props.polish === '1' ? 'Off Road Radio' : 'Off Road Radio · 88.5'),
-      readout: pod ? EPISODES[s.ep] : (s.playing && cur.title ? 'Now spinning: ' + cur.title + ' — ' + cur.artist : 'Off Road Radio — press play and roll the windows down.'),
-      playIcon: s.playing ? '❚❚' : '▶', playLabel: s.playing ? 'Pause' : 'Play',
-      toggle: () => this.setState({ playing: !s.playing }), toPod: () => this.setState({ mode: 'pod' }), toRadio: () => this.setState({ mode: 'radio' }),
-      prev: () => pod ? this.setState({ ep: (s.ep + EPISODES.length - 1) % EPISODES.length }) : n && this.setState({ i: (s.i - 1 + n) % n }),
-      next: () => pod ? this.setState({ ep: (s.ep + 1) % EPISODES.length }) : n && this.setState({ i: (s.i + 1) % n }),
-      s: {
-        root: { background: t.bg, borderTop: '3px solid ' + t.line, color: t.ink, fontFamily: "'Archivo', sans-serif" },
-        slot: { width: '72px', height: '72px', flex: 'none', borderRadius: '50%', background: t.lcd, border: '3px solid ' + t.line, display: 'flex', alignItems: 'center', justifyContent: 'center' },
-        disc: { position: 'relative', width: '60px', height: '60px', borderRadius: '50%', background: pod ? '#6f7350' : '#826e61', overflow: 'hidden', animation: s.playing ? 'dpspin 2.4s linear infinite' : 'none' },
-        lcd: { flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '3px', background: t.lcd, border: '1px solid ' + t.line, borderRadius: '6px', padding: '8px 12px', fontFamily: "'IBM Plex Mono', monospace", color: t.ink },
-        badge: { fontFamily: "'Permanent Marker', cursive", fontSize: '13px', background: t.acc, color: '#dbd4c9', padding: '1px 8px' },
-        tabPod: tab(pod), tabRadio: tab(!pod),
-        btn, play: { ...btn, minWidth: '56px', minHeight: '56px', background: t.acc, color: '#dbd4c9', borderColor: t.acc, fontSize: '17px' }
-      }
-    };
-  }
-}
-</script>
 <template data-dc="AnimalMark">
 <div style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-family: 'Permanent Marker', cursive; color: #826e61">
 <svg viewBox="0 0 200 130" role="img" aria-label="{{label}}" style="width: 100%; height: 100%; display: block; overflow: visible">
@@ -361,7 +293,7 @@ class Component extends DCLogic {
       <circle cx="100" cy="65" r="58" fill="{{c.paper}}"></circle>
       <circle cx="100" cy="65" r="61" fill="none" stroke="{{c.paper}}" stroke-width="1.4" stroke-dasharray="3 3"></circle>
     </g>
-    <sc-if value="{{ring.bison}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">BISON &#183; 1979&#8211;1991 &#183; PIONEERS &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.coyote}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">COYOTE &#183; 1992&#8211;1997 &#183; WEST COAST &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.bear}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">BEAR &#183; 1998&#8211;2003 &#183; CREWS &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.wolf}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">WOLF &#183; 2004&#8211;2008 &#183; INDIE PEAK &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.armadillo}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">ARMADILLO &#183; 2009&#8211;2013 &#183; BLOG ERA &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.rhino}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">RHINO &#183; 2014&#8211;2019 &#183; HOLDOUTS &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.eagle}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">EAGLE &#183; 2020&#8211;NOW &#183; REVIVAL &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.love}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">THE ART OF HIP HOP LOVE &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.map}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">404 &#183; OFF THE MAP &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if>
+    <sc-if value="{{ring.bison}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">BISON &#183; 1979&#8211;1991 &#183; PIONEERS &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.coyote}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">COYOTE &#183; 1992&#8211;1997 &#183; REGIONS &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.bear}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">BEAR &#183; 1998&#8211;2003 &#183; CREWS &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.wolf}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">WOLF &#183; 2004&#8211;2008 &#183; INDIE PEAK &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.armadillo}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">ARMADILLO &#183; 2009&#8211;2013 &#183; BLOG ERA &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.rhino}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">RHINO &#183; 2014&#8211;2019 &#183; HOLDOUTS &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.eagle}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">EAGLE &#183; 2020&#8211;NOW &#183; REVIVAL &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.love}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">THE ART OF HIP HOP LOVE &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if><sc-if value="{{ring.map}}" hint-placeholder-val="{{ false }}"><text font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}"><textPath href="#{{id.ring}}" startOffset="2%">404 &#183; OFF THE MAP &#183; OFF ROAD HIP HOP &#183;</textPath></text></sc-if>
   </sc-if>
   <sc-if value="{{isStamp}}" hint-placeholder-val="{{ false }}">
     <rect x="4" y="8" width="192" height="116" rx="6" fill="{{c.ink}}" filter="url(#{{id.rough}})"></rect>
@@ -381,7 +313,7 @@ class Component extends DCLogic {
     <sc-if value="{{isGrit}}" hint-placeholder-val="{{ false }}"><path d="{{a.d}}" fill="{{c.bg}}" filter="url(#{{id.grit}})" opacity=".55"></path></sc-if>
   </g>
   <sc-if value="{{isStamp}}" hint-placeholder-val="{{ false }}">
-    <sc-if value="{{ring.bison}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">BISON &#183; 1979&#8211;1991 &#183; PIONEERS &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.coyote}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">COYOTE &#183; 1992&#8211;1997 &#183; WEST COAST &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.bear}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">BEAR &#183; 1998&#8211;2003 &#183; CREWS &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.wolf}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">WOLF &#183; 2004&#8211;2008 &#183; INDIE PEAK &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.armadillo}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">ARMADILLO &#183; 2009&#8211;2013 &#183; BLOG ERA &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.rhino}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">RHINO &#183; 2014&#8211;2019 &#183; HOLDOUTS &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.eagle}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">EAGLE &#183; 2020&#8211;NOW &#183; REVIVAL &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.love}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">THE ART OF HIP HOP LOVE &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.map}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">404 &#183; OFF THE MAP &#183; OFF ROAD HIP HOP &#183;</text></sc-if>
+    <sc-if value="{{ring.bison}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">BISON &#183; 1979&#8211;1991 &#183; PIONEERS &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.coyote}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">COYOTE &#183; 1992&#8211;1997 &#183; REGIONS &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.bear}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">BEAR &#183; 1998&#8211;2003 &#183; CREWS &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.wolf}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">WOLF &#183; 2004&#8211;2008 &#183; INDIE PEAK &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.armadillo}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">ARMADILLO &#183; 2009&#8211;2013 &#183; BLOG ERA &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.rhino}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">RHINO &#183; 2014&#8211;2019 &#183; HOLDOUTS &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.eagle}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">EAGLE &#183; 2020&#8211;NOW &#183; REVIVAL &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.love}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">THE ART OF HIP HOP LOVE &#183; OFF ROAD HIP HOP &#183;</text></sc-if><sc-if value="{{ring.map}}" hint-placeholder-val="{{ false }}"><text x="100" y="122" text-anchor="middle" textLength="176" lengthAdjust="spacingAndGlyphs" font-family="'Special Elite', monospace" font-size="8" letter-spacing="2" fill="{{c.paper}}">404 &#183; OFF THE MAP &#183; OFF ROAD HIP HOP &#183;</text></sc-if>
   </sc-if>
 </svg>
 </div>
@@ -407,7 +339,7 @@ const ANIMALS = {
   lovebirds: { d: 'M26 72 C26 50 42 36 62 36 C74 36 82 42 86 50 L98 55 L86 60 C84 76 72 86 54 86 L34 100 L38 84 C30 82 26 78 26 72 Z M174 72 C174 50 158 36 138 36 C126 36 118 42 114 50 L102 55 L114 60 C116 76 128 86 146 86 L166 100 L162 84 C170 82 174 78 174 72 Z M8 104 L192 104 L192 110 L8 110 Z',
     l1: { x: 56, y: 66, w: 50, s: 13, r: -8 }, l2: { x: 144, y: 66, w: 46, s: 13, r: 8 } }
 };
-const ERAS = { bison: 'BISON · 1979–1991 · PIONEERS', coyote: 'COYOTE · 1992–1997 · WEST COAST', bear: 'BEAR · 1998–2003 · CREWS', wolf: 'WOLF · 2004–2008 · INDIE PEAK', armadillo: 'ARMADILLO · 2009–2013 · BLOG ERA', rhino: 'RHINO · 2014–2019 · HOLDOUTS', eagle: 'EAGLE · 2020–NOW · REVIVAL', flamingo: 'THE ART OF HIP HOP LOVE', lovebirds: 'THE ART OF HIP HOP LOVE' };
+const ERAS = { bison: 'BISON · 1979–1991 · PIONEERS', coyote: 'COYOTE · 1992–1997 · REGIONS', bear: 'BEAR · 1998–2003 · CREWS', wolf: 'WOLF · 2004–2008 · INDIE PEAK', armadillo: 'ARMADILLO · 2009–2013 · BLOG ERA', rhino: 'RHINO · 2014–2019 · HOLDOUTS', eagle: 'EAGLE · 2020–NOW · REVIVAL', flamingo: 'THE ART OF HIP HOP LOVE', lovebirds: 'THE ART OF HIP HOP LOVE' };
 let SEQ = 0;
 // Text holes draw nothing inside SVG, so the ring words are written out in the template; this picks which one shows.
 function ringFlags(caption, animal) { const c = String(caption || '').toUpperCase(); const k = c.includes('404') ? 'map' : c.includes('LOVE') || animal === 'flamingo' || animal === 'lovebirds' ? 'love' : animal; const f = {}; for (const n of ['bison','coyote','bear','wolf','armadillo','rhino','eagle','love','map']) f[n] = n === k; return f; }

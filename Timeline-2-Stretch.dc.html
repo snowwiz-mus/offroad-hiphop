@@ -152,7 +152,7 @@ class Component extends DCLogic {
   }
   // pin a record: the card sits inside the timeline, so bring the timeline into view if it is off screen; keyboard picks move focus to the card
   pin(id, kb) { this.setState({ sel: id }); setTimeout(() => { const el = this.el; if (el && el.getBoundingClientRect) { const r = el.getBoundingClientRect(); if (r.top < 0 || r.top > window.innerHeight - 160) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } if (kb) { const a = document.getElementById('tl-pin'); if (a) a.focus(); } }, 40); }
-  componentDidMount() { fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [], eras: d.eras || [] })).catch(() => {}); }
+  componentDidMount() { fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: (d.albums || []).filter(a => a.kind !== 'single'), eras: d.eras || [] })).catch(() => {}); }
   componentWillUnmount() { this.stageRef(null); }
   measure() { const w = this.el && this.el.clientWidth; if (!w) return; if (this.el.clientHeight > 120) H = this.el.clientHeight - 66; const s = this.state, b = w / N, all = !s.k || s.k <= s.w / N + 0.01; this.setState(this.fit(all ? b : Math.max(b, s.k), s.off, w)); }
   componentDidUpdate() { const cw = this.el && this.el.clientWidth; if (cw && Math.abs(cw - this.state.w) > 1) this.measure(); }
@@ -304,7 +304,7 @@ class Component extends DCLogic {
     this.onKey = e => { if (e.key !== 'Escape') return; if (this.state.pick) this.shut(); else if (this.state.menu) this.setState({ menu: false }); };
     this.onDown = e => { if (this.state.pick && !(e.target.closest && (e.target.closest('.lostcard') || e.target.closest('#getlost')))) this.setState({ pick: null, lostLive: '' }); };
     document.addEventListener('keydown', this.onKey); document.addEventListener('pointerdown', this.onDown);
-    fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: d.albums || [], wait: false }, () => { if (this.pending) { this.pending = false; const b = document.getElementById('getlost'); if (b) b.click(); } })).catch(() => { const w = this.pending; this.pending = false; this.setState({ wait: false, loadFail: true, lostLive: w ? "The records didn't load, so Get Lost can't pick one right now." : '' }); }); }
+    fetch(DATA_URL).then(r => r.json()).then(d => this.setState({ albums: (d.albums || []).filter(a => a.kind !== 'single'), wait: false }, () => { if (this.pending) { this.pending = false; const b = document.getElementById('getlost'); if (b) b.click(); } })).catch(() => { const w = this.pending; this.pending = false; this.setState({ wait: false, loadFail: true, lostLive: w ? "The records didn't load, so Get Lost can't pick one right now." : '' }); }); }
   renderVals() {
     const n = String(this.props.variant || '1'), D = DIRS[n] || DIRS[1], t = TH[n] || TH[1];
     const act = this.props.active || 'home';
