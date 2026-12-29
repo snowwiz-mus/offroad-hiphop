@@ -26,6 +26,10 @@ a{color:#2b2420;text-decoration-color:#8a3f22}a:hover{color:#8a3f22}
 .dmimg{display:block;max-width:100%;max-height:100%;width:auto;height:auto}
 @media (max-width:600px){.dmark{width:240px;height:auto!important;margin:0 auto}.dmimg{max-height:120px}}
 .ser .b{min-width:44px;font-size:16px}.ser .b.on{background:#2b2420;color:#dbd4c9}
+  .pv { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; max-width: 100%; padding: 6px 12px; border: 1px solid #8c9072; background: #dbd4c9; color: #2b2420; font-family: 'Archivo', sans-serif; font-size: 14px; text-align: left; cursor: pointer }
+  .pv > span { flex: none; width: 13px; text-align: center }
+  .pv:hover { border-color: #2b2420 }
+  .pv.on { background: #2b2420; border-color: #2b2420; color: #dbd4c9 }
 </style>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&amp;family=Barlow+Condensed:wght@500;600;700&amp;family=Permanent+Marker&amp;family=IBM+Plex+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
 <style>body{margin:0}
@@ -64,8 +68,9 @@ a{color:#2b2420;text-decoration-color:#8a3f22}a:hover{color:#8a3f22}
           <sc-if value="{{hasPv}}" hint-placeholder-val="{{ true }}">
             <div style="border: 2px solid #2b2420; background: #e6dfd4; padding: 12px; display: flex; flex-direction: column; gap: 10px">
               <h3 class="h" style="border: 0; margin: 0; padding: 0">30-second previews</h3>
-              <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{pvs}}" as="p" hint-placeholder-count="4"><a href="{{p.u}}" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border: 1px solid #8c9072; background: #dbd4c9; color: #2b2420; font-family: 'Archivo', sans-serif; font-size: 14px; text-decoration: none">&#9654;&#xFE0E; {{p.t}}</a></sc-for></div>
-              <span style="font-size: 12px; color: #5b4a3f">Each clip opens in a new tab. Previews courtesy of Apple Music.</span>
+              <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{pvs}}" as="p" hint-placeholder-count="4"><button type="button" class="{{p.cls}}" aria-label="{{p.label}}" onClick="{{p.play}}"><span aria-hidden="true">{{p.icon}}</span> {{p.t}}</button></sc-for></div>
+              <audio id="pvaud" preload="none" onEnded="{{pvStopped}}" onPause="{{pvStopped}}" onError="{{pvFailed}}"></audio>
+              <span role="status" style="font-size: 12px; color: #5b4a3f">{{pvNote}}</span>
             </div>
           </sc-if>
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
@@ -85,16 +90,21 @@ a{color:#2b2420;text-decoration-color:#8a3f22}a:hover{color:#8a3f22}
 const DATA_URL = 'orhh-data.json', DJ_URL = 'dj-page.json';
 class Component extends DCLogic {
   constructor(props) {
-    super(props); this.state = { albums: [], i: 0, djList: [], digs: [], live: '' };
+    super(props); this.state = { albums: [], i: 0, djList: [], digs: [], live: '', pv: '', pvErr: false };
+    this.pvStopped = () => { const x = document.getElementById('pvaud'); if (!x || x.paused || x.ended) this.setState({ pv: '' }); };
+    this.pvFailed = () => { if (this.state.pv) this.setState({ pv: '', pvErr: true }); };
+    // leaving a record stops its clip
+    this.pvHalt = () => { const x = document.getElementById('pvaud'); if (x) x.pause(); };
+    this.pvPlay = u => { const x = document.getElementById('pvaud'); if (!x) return; if (this.state.pv === u) { this.pvHalt(); this.setState({ pv: '' }); return; } x.src = u; this.setState({ pv: u, pvErr: false }); const p = x.play(); if (p) p.catch(() => { if (x.paused) this.setState({ pv: '' }); }); };
     this.want = (A) => { let id = ''; try { id = decodeURIComponent((location.hash || '').slice(1)); } catch (e) {} if (!id || !(A || this.state.albums).some(a => a.id === id)) { try { id = localStorage.getItem('orhh-album') || ''; } catch (e) { id = ''; } } return id; };
-    this.jump = () => { const A = this.state.albums, k = A.findIndex(a => a.id === this.want()); if (k >= 0 && k !== this.state.i) this.setState({ i: k }); };
+    this.jump = () => { const A = this.state.albums, k = A.findIndex(a => a.id === this.want()); if (k >= 0 && k !== this.state.i) { this.pvHalt(); this.setState({ i: k, pv: '', pvErr: false }); } };
     // move to record k: state, the shared "last album" and the page address all agree, so a refocus or reload stays put
-    this.go = k => { const r = this.state.albums[k]; if (!r) return; this.setState({ i: k, live: 'Now showing ' + r.title + ' by ' + r.artist + ', ' + (r.releaseYear > 0 ? r.releaseYear : 'year unknown') + '.' }); try { localStorage.setItem('orhh-album', r.id); } catch (e) {} try { history.replaceState(null, '', '#' + encodeURIComponent(r.id)); } catch (e) {} };
+    this.go = k => { const r = this.state.albums[k]; if (!r) return; this.pvHalt(); this.setState({ i: k, pv: '', pvErr: false, live: 'Now showing ' + r.title + ' by ' + r.artist + ', ' + (r.releaseYear > 0 ? r.releaseYear : 'year unknown') + '.' }); try { localStorage.setItem('orhh-album', r.id); } catch (e) {} try { history.replaceState(null, '', '#' + encodeURIComponent(r.id)); } catch (e) {} };
     this.onStore = (e) => { if (!e || e.key === 'orhh-album') this.jump(); };
     // Get Lost on this same page: the header names the pick directly, since the canvas may not change the address
     this.onPick = (e) => { const id = e && e.detail, k = this.state.albums.findIndex(a => a.id === id); if (k < 0) return; this.go(k); try { window.scrollTo(0, 0); } catch (x) {} };
   }
-  componentWillUnmount() { window.removeEventListener('storage', this.onStore); window.removeEventListener('orhh-pick', this.onPick); window.removeEventListener('hashchange', this.jump); window.removeEventListener('focus', this.jump); }
+  componentWillUnmount() { this.pvHalt(); window.removeEventListener('storage', this.onStore); window.removeEventListener('orhh-pick', this.onPick); window.removeEventListener('hashchange', this.jump); window.removeEventListener('focus', this.jump); }
   componentDidMount() { fetch(DATA_URL).then(r => r.json()).then(d => { const al = (d.albums || []).slice().sort((a, b) => (a.kind === 'single') - (b.kind === 'single') || a.releaseYear - b.releaseYear || a.title.localeCompare(b.title)); const want = this.want(al), k = al.findIndex(a => a.id === want); this.setState({ albums: al, i: k >= 0 ? k : Math.max(0, al.findIndex(a => a.id === 'mars-ill-backbreakanomics')) }); }).catch(() => {});
     fetch('anatomy.json').then(r => r.json()).then(d => this.setState({ digs: (d.digs || []).map(x => x.id) })).catch(() => {});
     fetch(DJ_URL).then(r => r.json()).then(d => this.setState({ djList: d.djs || [] })).catch(() => {});
@@ -113,7 +123,7 @@ class Component extends DCLogic {
       a, hasDig: !!a.landmark && s.digs.indexOf(a.id) >= 0, plainMark: !!a.landmark && s.digs.indexOf(a.id) < 0, digHref: 'dig-' + (a.id || '') + '.html', noCover: !a.cover, liveMsg: s.live || '', closeHref: (from && from.href) || 'Home-2-FieldGuide.dc.html', closeLabel: 'Close and go back to ' + ((from && from.label) || 'the Archive'), animal: (a.era || 'bear').toLowerCase(), markSrc: 'media/' + (({bison: 'mark480-bison.png', coyote: 'mark480-coyote.png', bear: 'mark480-bear.png', wolf: 'mark480-wolf.png', armadillo: 'mark480-armadillo.png', rhino: 'mark480-rhino.png', eagle: 'mark480-eagle.png'})[(a.era || 'bear').toLowerCase()] || 'mark480-bear.png'), no: a.kind === 'single' ? 'Single' : 'Specimen ' + String(s.i + 1).padStart(3, '0'),
       prev: () => step(-1),
       next: () => step(1),
-      hasDJ: djs.length > 0, djs, hasProducers: !!(a.producers && a.producers.length), labelText: a.label && !/^\[?no label\]?$/i.test(a.label.trim()) ? ' · ' + a.label : '', hasDesc: !!a.description && !/^Released\b/.test(a.description.trim()), descHead: a.description && !/^Released\b/.test(a.description.trim()) ? 'On this record' : 'Find this record', hasFeat: !!(a.features && a.features.length), hasPv: (a.previews || []).length > 0, pvs: (a.previews || []).map(p => ({ t: p.t, u: p.u })), platforms: (() => { const q = encodeURIComponent(String(a.artist || '').split(' & ')[0].split(' feat')[0].split(' ft.')[0].split(' and ')[0] + ' ' + String(a.title || '').split(' (')[0].split(' [')[0]), L = a.link || '', apple = L.indexOf('music.apple.com') >= 0 ? L : 'https://music.apple.com/us/search?term=' + q;
+      hasDJ: djs.length > 0, djs, hasProducers: !!(a.producers && a.producers.length), labelText: a.label && !/^\[?no label\]?$/i.test(a.label.trim()) ? ' · ' + a.label : '', hasDesc: !!a.description && !/^Released\b/.test(a.description.trim()), descHead: a.description && !/^Released\b/.test(a.description.trim()) ? 'On this record' : 'Find this record', hasFeat: !!(a.features && a.features.length), hasPv: (a.previews || []).length > 0, pvs: (a.previews || []).map(p => { const on = s.pv === p.u; return { t: p.t, cls: on ? 'pv on' : 'pv', icon: on ? '\u25A0\uFE0E' : '\u25B6\uFE0E', label: (on ? 'Stop the preview of ' : 'Play 30 seconds of ') + p.t, play: () => this.pvPlay(p.u) }; }), pvStopped: this.pvStopped, pvFailed: this.pvFailed, pvNote: s.pvErr ? "That clip isn't playing right now. Try another, or use the Apple Music button above." : 'Tap a clip to play it here, tap again to stop. Previews courtesy of Apple Music.', platforms: (() => { const q = encodeURIComponent(String(a.artist || '').split(' & ')[0].split(' feat')[0].split(' ft.')[0].split(' and ')[0] + ' ' + String(a.title || '').split(' (')[0].split(' [')[0]), L = a.link || '', apple = L.indexOf('music.apple.com') >= 0 ? L : 'https://music.apple.com/us/search?term=' + q;
         return [...(/bandcamp\.com/.test(L) ? [{ name: 'Bandcamp', url: L }] : []), { name: 'Spotify', url: L.indexOf('open.spotify.com') >= 0 ? L : 'https://open.spotify.com/search/' + q }, { name: 'YouTube Music', url: 'https://music.youtube.com/search?q=' + q }, { name: 'Apple Music', url: apple }, { name: 'Discogs', url: 'https://www.discogs.com/search/?q=' + q + '&type=release' }]; })(), yearText: a.releaseYear > 0 ? a.releaseYear : 'Year unknown', featuresText: list(a.features), producersText: list(a.producers),
       noTracks: !(a.tracklist && a.tracklist.length),
       tracks: a.trackArtists && a.trackArtists.length
