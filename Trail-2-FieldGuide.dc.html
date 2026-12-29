@@ -122,7 +122,7 @@ class Component extends DCLogic {
   componentWillUnmount() { if (this.recheck) { window.removeEventListener('storage', this.recheck); window.removeEventListener('focus', this.recheck); document.removeEventListener('pointerdown', this.away); } }
   go(name) { try { localStorage.setItem('orhh-trail', name); } catch (e) {} this.setState({ sel: name, q: '', open: false }); }
   renderVals() {
-    const s0 = this.state, ER = {}; s0.eras.forEach(e => ER[e.name] = e.title);
+    const s0 = this.state, ER = {}; s0.eras.forEach(e => ER[e.name] = e.from + '–' + e.to);
     // one artist per name, whatever the capital letters: the mixed-case spelling wins
     if (this._ca !== s0.artists) { this._ca = s0.artists; const pick = {}, nice = n => n !== n.toUpperCase() && n !== n.toLowerCase(); s0.artists.forEach(a => { const k = a.name.toLowerCase(), o = pick[k]; if (!o || (!nice(o.name) && nice(a.name)) || (!o.era && a.era)) pick[k] = { ...a, era: a.era || (o && o.era) || '' }; }); this._canon = pick; this._artists = Object.values(pick); }
     const C = n => { const p = this._canon && this._canon[String(n).toLowerCase()]; return p ? p.name : n; };
@@ -179,7 +179,7 @@ class Component extends DCLogic {
       inner: first.map(n => ({ name: n, label: cut(n, 18).toUpperCase(), tip: eraOf(n) + ' · ' + deg(n) + (deg(n) === 1 ? ' link' : ' links'), tipText: n + ' · ' + eraOf(n) + ' · ' + deg(n) + (deg(n) === 1 ? ' link' : ' links'), r: 9, ...P[n], side: first.length > 22 ? { ...P[n].side, fontSize: '1.55cqw' } : P[n].side, pick: () => this.go(n) })),
       outer: outerNames.map(n => ({ name: n, label: cut(n, 14), tip: 'via ' + two[n].join(', '), tipText: n + ' · via ' + two[n].join(', '), ...P[n], pick: () => this.go(n) })),
       sel, selKey: me && ER[me.era] ? me.era.toLowerCase() : 'bison', hasMark: !!(me && ER[me.era]),
-      selEra: me && ER[me.era] ? me.era + ' territory · ' + ER[me.era] : 'Undated',
+      selEra: me && ER[me.era] ? (s0.albums.some(x => x.artist === me.name) ? 'Entered the trail in ' : 'Found in ') + me.era + ', ' + ER[me.era] : 'Undated',
       selSpan: recs.length + (recs.length === 1 ? ' record' : ' records') + (yrs.length ? ' · ' + (Math.min(...yrs) === Math.max(...yrs) ? yrs[0] : Math.min(...yrs) + '–' + Math.max(...yrs)) : '') + ' · ' + first.length + ' crossed paths',
       covers: (art.length ? art : recs).slice(0, 4).map(r => ({ src: r.cover, title: r.title + (r.releaseYear > 0 ? ' (' + r.releaseYear + ')' : ''), href: 'Detail-2-FieldGuide.dc.html#' + r.id, open: openRec(r.id) })),
       palsHead: first.length ? 'Crossed paths with (' + first.length + ')' : 'Crossed paths with',

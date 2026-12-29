@@ -73,7 +73,7 @@ a{color:#2b2420;text-decoration-color:#8a3f22}a:hover{color:#8a3f22}
           </div>
           <div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{c.covers}}" as="v" hint-placeholder-count="4"><a class="cv" href="{{v.href}}" onClick="{{v.open}}" title="{{v.title}}"><img src="{{v.src}}" alt="{{v.title}}" loading="lazy"></a></sc-for><sc-if value="{{c.hasX}}" hint-placeholder-val="{{ true }}"><button type="button" class="cv xt" onClick="{{c.tog}}" aria-expanded="{{c.ex}}" aria-label="{{c.xLabel}}" title="{{c.xLabel}}">{{c.xText}}</button></sc-if></div>
           <div style="display: flex; flex-direction: column; gap: 4px">
-            <div class="row"><span class="lbl">Territory</span><span>{{c.terr}}</span></div>
+            <div class="row"><span class="lbl">{{c.terrLbl}}</span><span>{{c.terr}}</span></div>
             <sc-if value="{{c.hasHab}}" hint-placeholder-val="{{ true }}"><div class="row"><span class="lbl">Habitat</span><span>{{c.hab}}</span></div></sc-if>
             <sc-if value="{{c.hasPack}}" hint-placeholder-val="{{ true }}"><div class="row"><span class="lbl">Pack</span><span>{{c.pack}}</span></div></sc-if>
             <sc-if value="{{c.hasWhy}}" hint-placeholder-val="{{ true }}"><div class="row"><span class="lbl">Known for</span><span>{{c.why}}</span></div></sc-if>
@@ -104,7 +104,7 @@ class Component extends DCLogic {
   componentDidUpdate() { if (!this.listening) { this.listening = true; this.recheck = () => { try { const g = localStorage.getItem('orhh-guide-q'); if (g) { localStorage.removeItem('orhh-guide-q'); this.setState({ q: g, era: null, n: PAGE }); } } catch (e) {} }; window.addEventListener('storage', this.recheck); window.addEventListener('focus', this.recheck); } }
   componentWillUnmount() { if (this.recheck) { window.removeEventListener('storage', this.recheck); window.removeEventListener('focus', this.recheck); } }
   renderVals() {
-    const s = this.state, ER = {}; s.eras.forEach(e => ER[e.name] = e.title);
+    const s = this.state, ER = {}; s.eras.forEach(e => ER[e.name] = e.from + '–' + e.to);
     const by = {}; s.albums.forEach(a => { (a.credits || [a.artist]).forEach(n => { (by[n] = by[n] || []).push(a); }); });
     const isVA = n => /^various( artists)?$/i.test(String(n).trim()), people = s.artists.filter(a => !isVA(a.name));
     const NO = {}; people.map(a => a.name).sort((x, y) => x.localeCompare(y)).forEach((n, i) => { NO[n] = i + 1; });
@@ -133,7 +133,7 @@ class Component extends DCLogic {
         const ka = a.keyAlbums || [];
         const cross = a.crossedPaths || [];
         return {
-          name: a.name, photo: a.photo, no: String(no).padStart(3, '0'), key: ER[a.era] ? a.era.toLowerCase() : 'bison', era: a.era || 'Undated', terr: ER[a.era] ? a.era + ' · ' + ER[a.era] : 'Undated: no release year on file',
+          name: a.name, photo: a.photo, no: String(no).padStart(3, '0'), key: ER[a.era] ? a.era.toLowerCase() : 'bison', era: a.era || 'Undated', terrLbl: s.albums.some(x => x.artist === a.name) ? 'Entered the trail in' : 'Found in', terr: ER[a.era] ? a.era + ', ' + ER[a.era] : 'Undated: no release year on file',
           markBox: { width: '96px', height: '62px', flex: 'none', display: a.photo ? 'none' : 'block' },
           span: recs.length + (recs.length === 1 ? ' record' : ' records') + (first < 9999 ? ' · ' + (first === last ? first : first + '–' + last) : ''),
           hasX: extra > 0, ex: isOpen ? 'true' : 'false', xText: isOpen ? 'Fewer' : '+' + extra, xLabel: isOpen ? 'Show fewer records' : 'Show all ' + recs.length + ' records by ' + a.name,
